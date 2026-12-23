@@ -1,1 +1,31 @@
-# almancaoyun
+# Endstation Neustadt
+
+A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tarayıcıda çalışır.
+
+**Oyna:** https://hamzakivrak.github.io/almancaoyun/ (Settings > Pages > Branch: `main`, klasör `/ (root)` seçildikten sonra)
+
+## İçinde ne var
+- 24 bölümlük hikâye: A1, A2 ve B1 için sekizer bölüm
+- Yaklaşık 2.400 kelime, 120 örnek cümle, 144 ek dilbilgisi sorusu, 24 okuma/dinleme parçası
+- Taksi, artikel yarışı, kovalamaca, dedektiflik, eşleştirme, mikrofonla tekrar
+- Her konu için ayrıntılı, tablolu dilbilgisi dersi
+- Goethe-Zertifikat B1 biçiminde iki tam deneme sınavı (sorular bu oyun için yazıldı, resmî değildir)
+
+## Kontroller
+Telefon: sol çubuk yürüme/sürüş, ekranı sürükle etrafa bak.
+Bilgisayar: W A S D, E (etkileşim), Shift (koş/turbo), Space (el freni), H (korna), R (tarifi tekrarla), M (menü).
+
+## Dosyalar
+| Dosya | İş |
+|---|---|
+| `content.js` | Hikâye, diyaloglar, temel kelimeler (biçimi dosyanın başında) |
+| `extra.js` | Tema kelimeleri, okuma parçaları, alıştırmalar, ayrıntılı dersler |
+| `exam.js` | Deneme sınavları |
+| `world.js`, `people.js` | Şehir, arabalar, insan modelleri |
+| `game.js`, `learn.js` | Oyun döngüsü, tekrar sistemi, telaffuz, sınav merkezi |
+
+Dosya değiştirince `sw.js` içindeki sürümü (`neustadt-v2`) artır, yoksa telefon eski modelleri gösterebilir.
+
+## Lisanslar
+- İnsan modelleri ve hareketler: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT, bkz. `models/LICENSE.md`. Modeller web için küçültüldü.
+- [three.js](https://threejs.org) r128, MIT, bkz. `vendor/LICENSE`.

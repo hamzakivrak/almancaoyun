@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Endstation Neustadt</title>
+<meta name="claude:search" content="Endstation Neustadt is a 3D open-world browser game that teaches German from A1 to B1 to Turkish speakers. The player walks and drives around a fictional German city, does story missions, taxi rides by spoken directions, article gate races, chases spaced-repetition quizzes, pronunciation practice and Goethe-style B1 mock exams. It looks like a small GTA-style city with road-sign blue and yellow panels.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a4da2">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--blau:#0a4da2;--tief:#07336d;--gelb:#ffd200;--rot:#c1121c;--gruen:#0c7a43;--ink:#10151c;--k:1}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#8fb4d8;color:var(--ink);font:500 17px/1.4 "Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gelb);outline-offset:2px}
+[hidden]{display:none!important}
+.der{color:#0a4da2}.die{color:#c1121c}.das{color:#0c7a43}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D şehir"></canvas>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff}
+#hud button{pointer-events:auto}
+#map{position:absolute;left:10px;top:10px;width:clamp(92px,24vmin,150px);height:clamp(92px,24vmin,150px);border-radius:10px;border:3px solid #fff;background:#444;pointer-events:auto}
+#stat{position:absolute;left:calc(clamp(92px,24vmin,150px) + 22px);top:8px;font-weight:700;text-shadow:0 1px 3px #000b;line-height:1.25}
+#euro{font-size:24px}#stars{color:var(--gelb);letter-spacing:2px;font-size:20px;min-height:24px}
+#lv{display:flex;align-items:center;gap:7px}#lv b{background:var(--blau);border:2px solid #fff;border-radius:5px;padding:0 7px}
+#lv i{display:block;width:70px;height:8px;border-radius:4px;background:#0007;overflow:hidden}#lv i u{display:block;height:100%;background:var(--gelb)}
+#tr{position:absolute;right:10px;top:10px;display:flex;gap:8px}
+.rb{width:50px;height:50px;border-radius:10px;background:var(--blau);border:2px solid #fff;display:grid;place-items:center;color:#fff}
+.rb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rb.off{background:#5c6570}
+#obj{position:absolute;left:10px;right:10px;top:calc(clamp(92px,24vmin,150px) + 20px);display:flex;justify-content:center}
+#obj>div{background:var(--gelb);color:#111;border:3px solid #111;border-radius:9px;padding:5px 14px;max-width:560px;text-align:center;font-weight:700;font-size:18px;line-height:1.22;pointer-events:auto}
+#obj small{display:block;font-weight:500;font-size:15px}
+#sub{position:absolute;left:12px;right:12px;bottom:calc(200px*var(--k) + 12px);text-align:center;text-shadow:0 0 4px #000,0 1px 3px #000;font-weight:700;font-size:20px;line-height:1.25}
+#sub small{display:block;font-weight:500;font-size:16px;color:#ffeaa0}
+@media(orientation:landscape) and (max-height:560px){#sub{bottom:16px;left:calc(170px*var(--k));right:calc(210px*var(--k))}#obj{top:8px;left:250px;right:135px}}
+#pop{position:absolute;left:0;right:0;top:38%;text-align:center;font-weight:800;font-size:32px;text-shadow:0 0 6px #000,0 2px 4px #000;transition:opacity .3s,transform .3s;opacity:0;transform:translateY(12px)}
+#pop.on{opacity:1;transform:none}#pop small{display:block;font-size:19px;font-weight:600}
+#pop .der{color:#8ec5ff}#pop .die{color:#ff9b9b}#pop .das{color:#8df0b4}
+#hud.talk>#obj,#hud.talk>#sub,#hud.talk>#stick,#hud.talk>#btns,#hud.talk>#tr{visibility:hidden}
+#tags span{position:absolute;transform:translate(-50%,-100%);background:var(--blau);border:2px solid #fff;border-radius:6px;padding:0 8px;font-weight:700;white-space:nowrap;font-size:15px}
+#tags span.p{background:none;border:0;text-shadow:0 0 4px #000,0 1px 2px #000}
+#stick{position:absolute;left:18px;bottom:22px;width:calc(136px*var(--k));height:calc(136px*var(--k));border-radius:50%;background:#0b16258c;border:2px solid #ffffffa0}
+#knob{position:absolute;left:50%;top:50%;width:44%;height:44%;margin:-22% 0 0 -22%;border-radius:50%;background:#fff;opacity:.9}
+#btns{position:absolute;right:14px;bottom:18px;width:calc(178px*var(--k));height:calc(178px*var(--k))}
+#btns button{position:absolute;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:700;line-height:1.05;padding:2px;font-size:calc(15px*var(--k))}
+#bA{right:0;bottom:0;width:58%;height:58%;background:var(--rot)}#bA.idle{background:#0b16258c}
+#bB{left:0;bottom:0;width:39%;height:39%;background:var(--blau)}#bC{right:0;top:0;width:39%;height:39%;background:var(--blau)}
+</style>
+<div id="hud" hidden>
+  <div id="tags"></div>
+  <canvas id="map" width="300" height="300" aria-label="Harita"></canvas>
+  <div id="stat"><div id="euro">0 €</div><div id="lv"><b>A1</b><i><u></u></i></div><div id="stars"></div></div>
+  <div id="tr">
+    <button class="rb" id="bRadio" aria-label="Radyo"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 8l11-5M7 16h5"/><circle cx="16" cy="14" r="2.5"/></svg></button>
+    <button class="rb" id="bMenu" aria-label="Telefon menüsü"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg></button>
+  </div>
+  <div id="obj" hidden><div><span id="objd"></span><small id="objt"></small></div></div>
+  <div id="pop" aria-live="polite"></div><div id="sub"></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="btns"><button id="bC">Korna</button><button id="bB">Koş</button><button id="bA" class="idle"></button></div>
+</div>
+
+<style>
+#sheet{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none}
+#sheet>div{pointer-events:auto;width:min(640px,100%);max-height:74vh;overflow-y:auto;touch-action:pan-y;background:#fff;border-top:7px solid var(--blau);padding:12px 16px 18px;border-radius:14px 14px 0 0}
+.who{font-weight:800;color:var(--blau);font-size:16px}
+.de{font-size:22px;font-weight:700;line-height:1.25;margin:2px 0}.tr{color:#4b5563;margin:2px 0 8px}
+.tr.blur{filter:blur(5px);cursor:pointer}
+.op{display:block;width:100%;text-align:left;background:#eaf1fa;border:2px solid #b9cfe9;border-radius:10px;padding:9px 13px;margin-top:8px;font-weight:600;font-size:18px;line-height:1.25}
+.op.ok{background:#d3f3df;border-color:var(--gruen)}.op.no{background:#fbdcdc;border-color:var(--rot)}
+.go{display:block;width:100%;background:var(--blau);color:#fff;border-radius:10px;font-weight:700;font-size:19px;margin-top:12px;padding:8px 14px}
+.go.alt{background:#e3e7ec;color:var(--ink)}
+.why{background:#fff3b8;border-radius:9px;padding:8px 12px;margin-top:10px;line-height:1.35}
+.tiles{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.tiles button{background:#eaf1fa;border:2px solid #b9cfe9;border-radius:8px;padding:4px 12px;font-weight:600;font-size:18px}
+.line{min-height:56px;border-bottom:3px solid #b9cfe9;padding-bottom:7px}
+#sheet input,#menu input,#title input{width:100%;font-size:19px;padding:9px 12px;border:2px solid var(--blau);border-radius:9px;margin-top:8px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.spk{background:var(--blau);color:#fff;border-radius:9px;width:46px;height:44px;flex:none;display:grid;place-items:center}
+.spk svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:7px;background:#dfe5ec;border-radius:4px;overflow:hidden;margin-bottom:9px}.bar i{display:block;height:100%;background:var(--gelb)}
+.gram{background:#eef4fb;border-radius:10px;padding:10px 14px;line-height:1.5}.gram h3{margin:0 0 4px;font-size:19px}
+.gram table,.lesson table,#mb table{border-collapse:collapse;margin:8px 0;font-size:16px}.gram th,.gram td,#mb th,#mb td{border:1px solid #b9cfe9;padding:4px 9px;text-align:left}.gram th,#mb th{background:#dce8f6}.scroll{overflow-x:auto;touch-action:pan-x pan-y}.gram p,.lesson p{margin:8px 0}
+.mic{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.mic button{background:#e3e7ec;border-radius:9px;padding:4px 14px;font-weight:700;display:flex;gap:7px;align-items:center}.mic button.on{background:var(--rot);color:#fff}.mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mic p{margin:0;flex-basis:100%;font-weight:700;font-size:19px}.mic .g{color:var(--gruen)}.mic .b{color:var(--rot);text-decoration:underline}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pairs button{background:#eaf1fa;border:2px solid #b9cfe9;border-radius:9px;padding:6px 10px;font-weight:600;line-height:1.2;min-height:52px}.pairs button.s{background:var(--gelb);border-color:#111}.pairs button.ok{background:#d3f3df;border-color:var(--gruen);opacity:.55}.pairs button.no{background:#fbdcdc;border-color:var(--rot)}
+.paper{background:#f6f7f9;border-radius:10px;padding:12px 15px;line-height:1.55;font-size:18px;user-select:text;-webkit-user-select:text;white-space:pre-line}
+@media(orientation:landscape) and (max-height:560px){#sheet{justify-content:flex-end}#sheet>div{width:57%;max-height:96vh}}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px;margin-top:10px}
+.voc button{background:#f4f6f9;border-radius:8px;text-align:left;padding:5px 10px;line-height:1.2}.voc small{display:block;color:#4b5563;font-size:15px}.voc b{overflow-wrap:anywhere}
+</style>
+<div id="sheet" hidden><div></div></div>
+
+<style>
+#menu{position:fixed;inset:0;background:var(--blau);color:#fff;display:flex;flex-direction:column}
+#menu header{display:flex;align-items:center;gap:10px;padding:10px 14px}#menu header h2{flex:1;margin:0;font-size:26px;line-height:1.05}
+#menu nav{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;touch-action:pan-x}#menu nav button{flex:none;background:var(--tief);border-radius:8px;padding:4px 13px;font-weight:700}
+#menu nav button.on{background:var(--gelb);color:#111}
+#mb{flex:1;overflow-y:auto;touch-action:pan-y;background:#fff;color:var(--ink);padding:14px 16px 40px}
+#mb>*{max-width:760px;margin-left:auto;margin-right:auto}#mb h3{margin:16px auto 6px;font-size:21px}
+.card{display:flex;align-items:center;gap:12px;border-bottom:1px solid #d6dce4;padding:9px 0}.card>div{flex:1}.card b{font-size:18px}.card small{display:block;color:#4b5563;font-size:15px;line-height:1.3}
+.card button{background:var(--blau);color:#fff;border-radius:9px;padding:4px 15px;font-weight:700;flex:none}.card.dim{opacity:.5}
+.card button.g{background:#e3e7ec;color:var(--ink)}
+.plate{background:var(--gelb);color:#111;border:2px solid #111;border-radius:6px;font-weight:800;padding:0 8px;flex:none}
+.box{display:flex;gap:3px;flex:none}.box i{width:7px;height:18px;border-radius:2px;background:#dfe5ec}.box i.f{background:var(--gruen)}
+#big{width:100%;border-radius:10px;display:block;margin-top:8px}
+</style>
+<div id="menu" hidden><header><h2>Telefon</h2><button class="go" id="mx" style="width:auto;margin:0;background:#fff;color:#111">Oyuna dön</button></header><nav id="mn"></nav><div id="mb"></div></div>
+
+<style>
+#exam{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column}
+#exam header{display:flex;gap:10px;align-items:center;background:var(--blau);color:#fff;padding:8px 14px}#exam header b{flex:1;font-size:19px;line-height:1.15}#exam header time{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+#exam header button{background:var(--tief);border-radius:8px;padding:4px 13px;font-weight:700}
+#eb{flex:1;overflow-y:auto;touch-action:pan-y;padding:14px 16px 60px}#eb>*{max-width:760px;margin-left:auto;margin-right:auto}#eb h3{font-size:22px;margin:6px auto 8px;line-height:1.15}
+.eq{border-bottom:1px solid #d6dce4;padding:10px 0}.eq p{margin:0 0 7px;font-weight:700}.eq>div{display:flex;flex-wrap:wrap;gap:7px}.eq button{background:#eaf1fa;border:2px solid #b9cfe9;border-radius:9px;padding:4px 14px;font-weight:600;text-align:left}.eq button.s{background:var(--blau);color:#fff;border-color:var(--blau)}.eq button.ok{background:#d3f3df;border-color:var(--gruen);color:#111}.eq button.no{background:#fbdcdc;border-color:var(--rot);color:#111}
+#exam textarea{width:100%;min-height:210px;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--blau);border-radius:9px;user-select:text;-webkit-user-select:text;touch-action:auto}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.ads div{background:#fff6cc;border-radius:8px;padding:8px 11px;line-height:1.35}
+</style>
+<div id="exam" hidden><header><b id="et"></b><time id="ec"></time><button id="ex0">Çık</button></header><div id="eb"></div></div>
+
+<style>
+#title{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;touch-action:pan-y;background:linear-gradient(#07336d66,#0000 40%,#07336daa)}
+#title form{width:min(430px,100%);margin:auto}
+@media(orientation:landscape) and (max-height:560px){#title form{width:min(780px,100%);display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.post{display:none}}
+.sign{background:var(--gelb);color:#111;border:5px solid #111;border-radius:16px;text-align:center;padding:16px 14px 12px;box-shadow:0 12px 34px #0007}
+.sign h1{font-size:clamp(38px,11vw,54px);line-height:1;margin:0;font-weight:800}.sign p{margin:6px 0 0;font-size:20px;font-weight:600;line-height:1.2}
+.post{height:22px;width:62%;margin:0 auto;border:solid #9aa3ad;border-width:0 11px}
+.under{background:#fff;border-radius:14px;padding:14px 16px 16px}
+.under label{font-weight:700}.under p{margin:10px 0 0;font-size:15px;color:#4b5563;line-height:1.35}
+</style>
+<div id="title"><form>
+  <div class="sign"><h1>Endstation Neustadt</h1><p>A1'den B1'e, direksiyon başında Almanca</p></div><div class="post"></div>
+  <div class="under"><label for="nm">Oyundaki adın</label><input id="nm" maxlength="16" autocomplete="off" value="Deniz">
+  <button class="go" id="start" disabled>Şehir kuruluyor…</button><p id="hint">Sol çubukla yürü ve sür, ekranın boş yerini sürükleyip etrafa bak. Bilgisayarda W A S D, E, Shift, Space.</p></div>
+</form></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="content.js"></script>
+<script src="world.js"></script>
+<script src="people.js"></script>
+<script src="extra.js"></script>
+<script src="exam.js"></script>
+<script src="game.js"></script>
+<script src="learn.js"></script>
+</body>
+</html>
