@@ -64,11 +64,11 @@ class Geo {
 const M4 = (x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new V3(sx, sy, sz));
 
 /* --- Dokular --- */
-const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
+const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d', { willReadFrequently: true }), w, h); return c; }; // yazılım tuvali: telefon ekran kartını boşaltsa da silinmez
 const tex = (c, srgb = 1, rep = 1) => { const t = new THREE.CanvasTexture(c); if (srgb) t.encoding = THREE.sRGBEncoding; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
 const noise = (g, w, h, n, a, c = ['#000', '#fff']) => { for (let i = 0; i < n; i++) { g.globalAlpha = Math.random() * a; g.fillStyle = pick(c); const s = 1 + Math.random() * 2; g.fillRect(Math.random() * w, Math.random() * h, s, s); } g.globalAlpha = 1; };
 function facade(style) { // 4 pencere x 4 kat, 512x512; renk, pürüz/kabartma, gece ışığı
-  const S = 512, B = 128, em = cv(S, S, g => { g.fillStyle = '#000'; g.fillRect(0, 0, S, S); }), ro = cv(S, S, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); }), E = em.getContext('2d'), R = ro.getContext('2d');
+  const S = 512, B = 128, em = cv(S, S, g => { g.fillStyle = '#000'; g.fillRect(0, 0, S, S); }), ro = cv(S, S, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); }), E = em.getContext('2d', { willReadFrequently: true }), R = ro.getContext('2d', { willReadFrequently: true });
   const c = cv(S, S, g => {
     g.fillStyle = ['#f3efe6', '#e9e2d3', '#f4efe2', '#c9ced3', '#a9604a'][style]; g.fillRect(0, 0, S, S);
     if (style === 4) for (let y = 0; y < S; y += 8) for (let x = -(y / 8 % 2) * 8; x < S; x += 16) { g.fillStyle = `hsl(${12 + rnd(8)},${36 + rnd(12)}%,${38 + rnd(12)}%)`; g.fillRect(x + .7, y + .7, 14.6, 6.6); }
@@ -93,7 +93,7 @@ function facade(style) { // 4 pencere x 4 kat, 512x512; renk, pürüz/kabartma, 
 const ART = { der: '#0a4da2', die: '#c2186b', das: '#0c7a43' };
 function shops() {
   const names = [['BÄCKEREI', ART.die], ['BUCHLADEN', ART.der], ['FRISEUR', ART.der], ['BLUMEN', ART.die], ['EISCAFÉ', ART.das], ['METZGEREI', ART.die], ['SCHUHGESCHÄFT', ART.das], ['OPTIKER', ART.der]];
-  const E = cv(2048, 512, g => { g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 512); }), e = E.getContext('2d');
+  const E = cv(2048, 512, g => { g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 512); }), e = E.getContext('2d', { willReadFrequently: true });
   const c = cv(2048, 512, g => names.forEach(([t, col], i) => {
     const x = (i % 4) * 512, y = Math.floor(i / 4) * 256; g.fillStyle = '#d6cfc2'; g.fillRect(x, y, 512, 256); g.fillStyle = col; g.fillRect(x + 10, y + 8, 492, 50); g.fillStyle = '#fff'; g.font = '700 36px "Barlow Semi Condensed",Arial'; g.textAlign = 'center'; g.fillText(t, x + 256, y + 46);
     [[24, 190], [298, 190]].forEach(([a, w], n) => { showcase(g, STOCK[SHOPS[i]], x + a, y + 78, w, 142, n); g.strokeStyle = col; g.lineWidth = 7; g.strokeRect(x + a, y + 78, w, 142); e.drawImage(g.canvas, x + a, y + 78, w, 142, x + a, y + 78, w, 142); });
