@@ -12,6 +12,8 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 - Taksi, artikel yarışı, kovalamaca, dedektiflik, eşleştirme, mikrofonla tekrar
 - Her konu için ayrıntılı, tablolu dilbilgisi dersi
 - Her soruda isteğe bağlı "Neden?" bölümü: cümle çözümlemesi, yanlış şıkların nedeni, 39 dilbilgisi konusu
+- 87 ürün modeli: pazar kasaları, raflar ve vitrinler tamamen 3B, her biri dokununca adını söyler
+- Eşya alma, bırakma ("Ich lege den Apfel auf den Tisch."), yeme, zıplama, yumruk; konuşma ve testten istediğin an çıkış
 - Metinlerde kelimeye dokununca Türkçesi (şıklarda basılı tutunca)
 - Goethe-Zertifikat B1 biçiminde iki tam deneme sınavı (sorular bu oyun için yazıldı, resmî değildir)
 
@@ -29,6 +31,7 @@ Bilgisayar: W A S D, E (etkileşim), Shift (koş/turbo), Space (el freni), H (ko
 | `goods.js`, `tap.js` | Vitrin ürünleri, dokununca nesne adı |
 | `places.js`, `shops.js`, `innen.js` | Mekân konuşmaları, kalıplar, iç mekân kelimeleri |
 | `erklaer.js`, `neden.js` | Ayrıntılı açıklamalar, konu kartları, dokunma sözlüğü |
+| `ware.js`, `action.js` | 3B ürünler, pazar, raflar; alma bırakma, yumruk, zıplama |
 | `inside.js`, `furniture.js` | Kat planları ve mobilyalar |
 | `game.js`, `learn.js` | Oyun döngüsü, tekrar sistemi, telaffuz, sınav merkezi |
 

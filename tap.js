@@ -12,17 +12,18 @@ function nameAt(px, py) { // -> { key, n: [adlar] } ya da { msg }
   if (H) {
     const u = H.object.userData, p = H.point, uv = H.uv, B = 'b' + Math.floor(p.x / 14) + '|' + Math.floor(p.z / 14); let n = null, tag = ''; if (u.tg) for (const [i, a] of u.tg) { if (i > H.faceIndex) break; tag = a; }
     if (u.kind[0] === 'f') { const st = +u.kind[1], X = ((uv.x % 1 + 1) % 1) * 512, Y = (1 - (uv.y % 1 + 1) % 1) * 512, q = Math.floor(X / 128), r = Math.floor(Y / 128), x = X % 128, y = Y % 128, win = st === 3 ? x > 5 && x < 123 && y > 17 && y < 107 : x > 34 && x < 94 && y > 18 && y < 104, h = houseName(p, st); n = st === 0 && q % 2 && r % 2 && x > 20 && x < 108 && y > 68 && y < 108 ? ['der Balkon', h] : win ? ['das Fenster', h] : [h, 'die Wand']; }
-    else if (u.kind === 'shop') { const X = uv.x * 2048, Y = (1 - uv.y) * 512, i = Math.floor(X / 512) + 4 * Math.floor(Y / 256), x = X % 512, y = Y % 256, s = SHOPS[i]; n = [s, 'das Schild']; if (y > 72) { const w = x > 24 && x < 214 ? 0 : x > 298 && x < 488 ? 1 : -1; n = x > 224 && x < 288 ? ['die Tür', 'der Eingang', s] : w >= 0 && y > 78 && y < 220 ? [goodAt(STOCK[s], clamp(Math.floor((x - (w ? 298 : 24)) / 63.4), 0, 2), y > 149 ? 1 : 0, w), 'das Schaufenster', s] : [s, 'die Wand']; } }
+    else if (u.kind === 'shop') { const X = uv.x * 2048, Y = (1 - uv.y) * 512, i = Math.floor(X / 512) + 4 * Math.floor(Y / 256), x = X % 512, y = Y % 256, s = SHOPS[i]; n = [s, 'das Schild']; if (y > 72) { const w = x > 24 && x < 214 ? 0 : x > 298 && x < 488 ? 1 : -1; n = x > 224 && x < 288 ? ['die Tür', 'der Eingang', s] : w >= 0 && y > 78 && y < 220 ? ['das Schaufenster', s] : [s, 'die Wand']; } }
+    else if (u.kind === 'ware') { n = [u.n]; W.lastW = { m: H.object, i: H.instanceId, t: T }; }
     else if (u.kind === 'in') n = (tag || 'die Wand').split('|');
     else if (u.kind === 'stock') n = [goodAt(u.list, Math.floor((uv.x * 3 % 3 + 3) % 3), uv.y % 1 < .5 ? 1 : 0), tag || 'das Regal'];
-    else if (u.kind.startsWith('disp:')) { const k = u.kind.slice(5); n = [goodAt(STOCK[k], clamp(Math.floor(uv.x * 3), 0, 2), uv.y < .5 ? 1 : 0), 'das Schaufenster', PLACES[k].de]; }
+    else if (u.kind.startsWith('disp:')) { const k = u.kind.slice(5); n = ['das Schaufenster', PLACES[k].de]; }
     else if (u.kind === 'plain') n = !tag || tag === '*' ? [houseName(p, 0), 'die Wand'] : tag === 'das Obst' ? ['das Obst', 'der Apfel'] : [tag];
     else if (u.kind === 'glass') n = tag === 'die Tür' ? ['die Tür', 'der Eingang'] : ['das Fenster', houseName(p, 0)];
     else if (u.kind === 'sign') n = [(placeAt(p) || { de: 'das Schild' }).de, 'das Schild'];
     else if (u.kind === 'mark') { const d = v => Math.abs(((v / SP + HALF) % 1 + 1) % 1 - .5) * SP; n = Math.max(d(p.x) < 25.5 ? d(p.x) : 0, d(p.z) < 25.5 ? d(p.z) : 0) > 21.3 ? ['der Zebrastreifen', 'die Straße'] : ['die Straße']; }
     else if (u.kind === 'pave') { const b = blockPlace[[Math.floor(p.x / SP + HALF), Math.floor(p.z / SP + HALF)]]; n = b && (b.open === 'markt') ? ['der Platz', 'der Markt'] : ['der Gehweg']; }
     else n = { roof: ['das Dach', 'der Dachziegel'], road: ['die Straße'], lake: ['der See', 'das Wasser'], clock: ['die Uhr'], grass: ['die Wiese'], hill: ['der Hügel'], tower: ['der Fernsehturm'] }[u.kind];
-    put(H.distance, u.kind + B, n);
+    put(H.distance, u.kind + B + (H.instanceId === undefined ? '' : u.k + H.instanceId), n);
   }
   const who = (p, key, nm0) => { if (!p.o.visible) return; const y0 = p.o.position.y, a = hitV(p.x, p.z, y0 - .05, y0 + 1.9, .36); if (!a) return; const y = tO.y + tD.y * a - y0, w = WEAR[p.a.model] || ['die Kleidung', 'die Hose'], part = y < .14 ? w[2] || 'der Schuh' : y < .92 ? w[1] : y < 1.46 ? w[0] : y > 1.68 && ['p_bau', 'meister', 'sifa', 'arbeiter'].includes(p.a.model) ? 'der Schutzhelm' : y > 1.7 ? 'die Haare' : 'das Gesicht'; put(a, key, [nm0, part, p.a.f ? 'die Passantin' : 'der Passant'].slice(0, key[0] === 'p' ? 3 : 2)); };
   if (W.in) { for (const k in PLAN[W.in].npc) who(npcs[k], 'n' + k, ROLE[k] || (PEOPLE[k].f ? 'die Frau' : 'der Mann')); who(me, 'me', 'der Mann'); if (out) out.d = best; return out || { key: 'w', n: ['die Wand'] }; }

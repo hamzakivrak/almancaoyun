@@ -58,6 +58,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #btns{position:absolute;right:14px;bottom:18px;width:calc(178px*var(--k));height:calc(178px*var(--k))}
 #btns button{position:absolute;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:700;line-height:1.05;padding:2px;font-size:calc(15px*var(--k))}
 #bA{right:0;bottom:0;width:58%;height:58%;background:var(--rot)}#bA.idle{background:#0b16258c}
+#bP{left:0;top:0;width:39%;height:39%;background:#0b1625c8}#bJ{right:0;top:-43%;width:39%;height:39%;background:#0b1625c8}#bG{left:0;top:-43%;width:39%;height:39%;background:var(--gruen,#0c7a43)}#btns button[hidden]{display:none}
+.shx{position:sticky;top:0;float:right;z-index:5;margin:-4px -6px 4px 10px;padding:9px 14px;min-height:42px;border:0;border-radius:10px;background:#e8edf3;color:#1b2430;font-weight:800;font-size:16px}
 #bB{left:0;bottom:0;width:39%;height:39%;background:var(--blau)}#bC{right:0;top:0;width:39%;height:39%;background:var(--blau)}
 </style>
 <div id="hud" hidden>
@@ -71,7 +73,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div id="obj" hidden><div><span id="objd"></span><small id="objt"></small></div></div>
   <div id="tapn" hidden aria-live="polite"></div><div id="pop" aria-live="polite"></div><div id="sub"></div>
   <div id="stick"><div id="knob"></div></div>
-  <div id="btns"><button id="bC">Korna</button><button id="bB">Koş</button><button id="bA" class="idle"></button></div>
+  <div id="btns"><button id="bG" hidden>Al</button><button id="bJ">Zıpla</button><button id="bP">Yumruk</button><button id="bC">Korna</button><button id="bB">Koş</button><button id="bA" class="idle"></button></div>
 </div>
 
 <style>
@@ -169,6 +171,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <script src="learn.js"></script>
 <script src="tap.js"></script>
 <script src="furniture.js"></script>
+<script src="ware.js"></script>
 <script src="inside.js"></script>
+<script src="action.js"></script>
 </body>
 </html>
