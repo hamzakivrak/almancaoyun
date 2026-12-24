@@ -49,6 +49,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #pop.on{opacity:1;transform:none}#pop small{display:block;font-size:19px;font-weight:600}
 #pop .der{color:#8ec5ff}#pop .die{color:#ff9fd0}#pop .das{color:#8df0b4}
 #hud.talk>#obj,#hud.talk>#sub,#hud.talk>#stick,#hud.talk>#btns,#hud.talk>#tr{visibility:hidden}
+#tapn{position:absolute;transform:translate(-50%,calc(-100% - 16px));background:#fff;border:3px solid;border-radius:10px;padding:3px 13px 5px;text-align:center;font-weight:800;font-size:23px;line-height:1.15;white-space:nowrap;color:var(--ink)}#tapn.der{color:var(--blau)}#tapn.die{color:#c2186b}#tapn.das{color:var(--gruen)}#tapn small{display:block;color:#374151;font-weight:600;font-size:16px}#tapn::after{content:'';position:absolute;left:50%;top:100%;border:9px solid #0000;border-top-color:currentColor;margin-left:-9px}
 #tags span{position:absolute;transform:translate(-50%,-100%);background:var(--blau);border:2px solid #fff;border-radius:6px;padding:0 8px;font-weight:700;white-space:nowrap;font-size:15px}
 #tags span.adie{background:#c2186b}#tags span.adas{background:var(--gruen)}
 #tags span.p{background:none;border:0;text-shadow:0 0 4px #000,0 1px 2px #000}
@@ -68,7 +69,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <button class="rb" id="bMenu" aria-label="Telefon menüsü"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg></button>
   </div>
   <div id="obj" hidden><div><span id="objd"></span><small id="objt"></small></div></div>
-  <div id="pop" aria-live="polite"></div><div id="sub"></div>
+  <div id="tapn" hidden aria-live="polite"></div><div id="pop" aria-live="polite"></div><div id="sub"></div>
   <div id="stick"><div id="knob"></div></div>
   <div id="btns"><button id="bC">Korna</button><button id="bB">Koş</button><button id="bA" class="idle"></button></div>
 </div>
@@ -142,18 +143,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <div id="title"><form>
   <div class="sign"><h1>Endstation Neustadt</h1><p>A1'den B1'e, direksiyon başında Almanca</p></div><div class="post"></div>
   <div class="under"><label for="nm">Oyundaki adın</label><input id="nm" maxlength="16" autocomplete="off" value="Deniz">
-  <button class="go" id="start" disabled>Şehir kuruluyor…</button><p id="hint">Sol çubukla yürü ve sür, ekranın boş yerini sürükleyip etrafa bak. Bilgisayarda W A S D, E, Shift, Space.</p></div>
+  <button class="go" id="start" disabled>Şehir kuruluyor…</button><p id="hint">Sol çubukla yürü ve sür, ekranı sürükleyip etrafa bak. Bir nesneye kısa dokun, Almanca adını gör. Bilgisayarda W A S D, E, Shift, Space.</p></div>
 </form></div>
 
 </div>
 <script src="vendor/three.min.js"></script>
 <script src="version.js"></script>
 <script src="content.js"></script>
+<script src="goods.js"></script>
 <script src="world.js"></script>
 <script src="people.js"></script>
 <script src="extra.js"></script>
 <script src="exam.js"></script>
 <script src="game.js"></script>
 <script src="learn.js"></script>
+<script src="tap.js"></script>
 </body>
 </html>
