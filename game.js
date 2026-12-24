@@ -61,6 +61,7 @@ if (window.claude && claude.use) claude.use('tts').then(t => ctts = t).catch(() 
 function speak(t, who, slow) { // önce cihazın Almanca sesi, yoksa Claude sesi
   if (!S.set.voice) return Promise.resolve(); t = t.replace(/\{n\}/g, S.name).replace(/___/g, '…').replace(/\(.*?\)/g, ''); const p = PEOPLE[who] || { pitch: 1, f: 1 }, rate = S.set.rate * (slow ? .7 : 1), my = ++speaking;
   if (synth && voices.length) return new Promise(r => { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; const f = voices.filter(v => p.f ? /anna|petra|helena|katja|hedda|female|vicki|marlene|seraphina|amala/i.test(v.name) : /markus|stefan|yannick|conrad|male|hans|killian|florian/i.test(v.name) && !/female/i.test(v.name)); u.voice = f[0] || voices[0]; u.pitch = p.pitch; u.rate = rate; const done = () => { if (my === speaking) speaking = 0; r(); }; u.onend = u.onerror = done; setTimeout(done, 1500 + t.length * 130); synth.speak(u); });
+  if (ctts) document.body.classList.add('cv'); // Claude'un kendi ses düğmesine altta yer aç
   if (ctts) return ctts.speak(t, { language: 'de', voice: p.f ? 'airy' : 'rounded', rate: clamp(rate, .7, 1.5) }).catch(() => { }).then(() => { if (my === speaking) speaking = 0; });
   speaking = 0; return Promise.resolve();
 }
