@@ -24,7 +24,7 @@ Bilgisayar: W A S D, E (etkileşim), Shift (koş/turbo), Space (el freni), H (ko
 | `world.js`, `people.js` | Şehir, arabalar, insan modelleri |
 | `game.js`, `learn.js` | Oyun döngüsü, tekrar sistemi, telaffuz, sınav merkezi |
 
-Dosya değiştirince `sw.js` içindeki sürümü (`neustadt-v6`) artır, yoksa telefon eski modelleri gösterebilir.
+Dosya değiştirince `version.js` içindeki sayıyı bir artır; telefonlar yeni sürümü buradan anlar. Model dosyası değişirse `sw.js` içindeki `neustadt-media-1` sayısını da artır. Oyun ilk açılıştan sonra internetsiz çalışır.
 
 ## Lisanslar
 - İnsan modelleri ve hareketler: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT, bkz. `models/LICENSE.md`. Modeller web için küçültüldü.

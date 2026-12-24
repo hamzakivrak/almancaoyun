@@ -13,7 +13,7 @@ function scoreSay(target, heard) {
   } best.html = T.map((t, i) => `<span class="${best.ok && best.ok[i] ? 'g' : 'b'}">${esc(t)}</span>`).join(' '); return best;
 }
 function bindMic(done) {
-  SB.querySelectorAll('[data-say]').forEach(b => { const p = b.parentNode.querySelector('p'), s = b.querySelector('span'); let tries = 0; b.onclick = async () => { if (b.classList.contains('on')) return; b.classList.add('on'); s.textContent = 'Dinliyorum…'; const h = await listen(); b.classList.remove('on'); s.textContent = 'Tekrar et'; if (!h) { p.textContent = 'Mikrofona izin verilmedi ya da bu tarayıcı desteklemiyor.'; return; } if (!h.length) { p.textContent = 'Ses gelmedi, bir daha dene.'; return; } const r = scoreSay(b.dataset.say, h); tries++; p.innerHTML = r.html + `<br><small>${r.r >= .99 ? 'Mükemmel!' : r.r >= .7 ? 'Çok iyi, altı çizilileri bir daha söyle.' : 'Önce dinle, sonra parça parça söyle.'}</small>`; r.r >= .7 ? good() : bad(); done && done(r.r, tries); }; });
+  SB.querySelectorAll('[data-say]').forEach(b => { const p = b.parentNode.querySelector('p'), s = b.querySelector('span'); let tries = 0; b.onclick = async () => { if (b.classList.contains('on')) return; b.classList.add('on'); s.textContent = 'Dinliyorum…'; const h = await listen(); b.classList.remove('on'); s.textContent = 'Tekrar et'; if (!h) { p.textContent = 'Mikrofona izin verilmedi ya da bu tarayıcı desteklemiyor.'; return; } if (!h.length) { p.textContent = navigator.onLine ? 'Ses gelmedi, bir daha dene.' : 'Mikrofonla kontrol internet ister. Şimdilik dinleyip yüksek sesle tekrar et.'; return; } const r = scoreSay(b.dataset.say, h); tries++; p.innerHTML = r.html + `<br><small>${r.r >= .99 ? 'Mükemmel!' : r.r >= .7 ? 'Çok iyi, altı çizilileri bir daha söyle.' : 'Önce dinle, sonra parça parça söyle.'}</small>`; r.r >= .7 ? good() : bad(); done && done(r.r, tries); }; });
 }
 async function sayStep(list) {
   busy++; let pts = 0; for (let k = 0; k < list.length; k++) {
@@ -105,4 +105,16 @@ async function exSpeak(e, n, live) {
   const pts = Math.round(sum); saveEx(n, 'P', pts); page('Sprechen, sonuç', `<h3>${pts} puan, ${note(pts)}</h3>${ai < 3 ? '<p>Bu puan kaba bir tahmindir. Uzunluk, bağlaç ve kelime çeşitliliğine bakar, telaffuzu ölçmez.</p>' : '<p>Telaffuz bu puana dahil değildir.</p>'}${H0}<button class="go alt" id="cp">Konuşmamı Claude’a sormak için kopyala</button>`); copyB('cp', 'Goethe B1 konuşma sınavı çalışmamı değerlendir, hatalarımı Türkçe açıkla ve 100 üzerinden puan ver:\n\n' + out.map(o => o[0] + '\n' + o[1]).join('\n\n')); await nextB('Bitir'); award(n);
 }
 /* çevrimdışı kullanım (GitHub Pages) */
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.claude) navigator.serviceWorker.register('sw.js').catch(() => { });
+const SWK = 'serviceWorker' in navigator && isSecureContext && !window.claude; let swReg = null;
+if (SWK) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { swReg = r; const had = navigator.serviceWorker.controller; r.addEventListener('updatefound', () => { const w = r.installing; w && w.addEventListener('statechange', () => { if (w.state === 'activated' && had) { newVer = 1; if (started && !paused()) pop('Yeni sürüm indi', 'Ayarlar > Oyunu güncelle ile hemen geçebilirsin'); } }); }); }).catch(() => { });
+let newVer = 0;
+const updHTML = () => SWK ? `<h3>Sürüm</h3><p>Yüklü sürüm: ${VER}.${newVer ? ' Yeni sürüm indi, geçmek için güncelle.' : ''} Güncelleme ilerlemeni silmez.</p><button class="go" id="up">Oyunu güncelle</button><p id="upm"></p>` : '';
+function bindUpd() {
+  const b = $('up'), m = $('upm'); if (!b) return; let force = 0; const say = t => m.textContent = t, off = () => say('İnternet yok ya da GitHub’a ulaşılamadı. Oyun çevrimdışı çalışmaya devam eder.'), go = () => { save(); say('Güncellendi, oyun yeniden açılıyor…'); setTimeout(() => location.reload(), 500); };
+  b.onclick = async () => { b.disabled = true; try {
+    say('GitHub kontrol ediliyor…'); const t = await fetch('version.js?neu' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }), v = +(/VER = (\d+)/.exec(t) || [])[1]; if (!v) throw 0; swReg = swReg || await navigator.serviceWorker.ready;
+    if (v === VER && !force) { force = 1; say(`En güncel sürümdesin (${v}). Bir sorun görüyorsan dosyaları baştan indirebilirsin.`); b.textContent = 'Dosyaları yeniden indir'; b.disabled = false; return; }
+    say('İndiriliyor…'); if (v !== VER) { const ch = new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', () => r(1), { once: true })); await swReg.update(); if (!swReg.installing && !swReg.waiting) return go(); if (await Promise.race([ch, sleep(90000)])) return go(); throw 0; }
+    const w = swReg.active; if (!w) throw 0; const c = new MessageChannel(), ok = await Promise.race([new Promise(r => { c.port1.onmessage = e => r(e.data); w.postMessage('refresh', [c.port2]); }), sleep(60000)]); if (!ok) throw 0; go();
+  } catch (e) { off(); b.disabled = false; } };
+}
