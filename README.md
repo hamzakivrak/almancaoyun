@@ -6,7 +6,8 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 
 ## İçinde ne var
 - 24 bölümlük hikâye: A1, A2 ve B1 için sekizer bölüm
-- Yaklaşık 2.500 kelime, 120 örnek cümle, 144 ek dilbilgisi sorusu, 24 okuma/dinleme parçası
+- Şehirdeki 221 kapının hepsi açılıyor: kafe, otel, ev, okul, belediye, hastane (radyoterapi bölümü dahil), fabrika, süpermarket, eczane ve diğerleri; 26 mekânda 54 karşılıklı konuşma
+- Yaklaşık 2.900 kelime, 120 örnek cümle, 144 ek dilbilgisi sorusu, 24 okuma/dinleme parçası
 - Şehirdeki her nesneye dokununca Almanca adı, artikel renginde
 - Taksi, artikel yarışı, kovalamaca, dedektiflik, eşleştirme, mikrofonla tekrar
 - Her konu için ayrıntılı, tablolu dilbilgisi dersi
@@ -24,6 +25,8 @@ Bilgisayar: W A S D, E (etkileşim), Shift (koş/turbo), Space (el freni), H (ko
 | `exam.js` | Deneme sınavları |
 | `world.js`, `people.js` | Şehir, arabalar, insan modelleri |
 | `goods.js`, `tap.js` | Vitrin ürünleri, dokununca nesne adı |
+| `places.js`, `shops.js`, `innen.js` | Mekân konuşmaları, kalıplar, iç mekân kelimeleri |
+| `inside.js`, `furniture.js` | Kat planları ve mobilyalar |
 | `game.js`, `learn.js` | Oyun döngüsü, tekrar sistemi, telaffuz, sınav merkezi |
 
 Dosya değiştirince `version.js` içindeki sayıyı bir artır; telefonlar yeni sürümü buradan anlar. Model dosyası değişirse `sw.js` içindeki `neustadt-media-1` sayısını da artır. Oyun ilk açılıştan sonra internetsiz çalışır.

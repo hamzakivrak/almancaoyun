@@ -16,6 +16,7 @@ const PLACES = {
   park: { b: [2, 3], de: 'der Park', tr: 'park', open: 'park' },
   rathaus: { b: [3, 2], de: 'das Rathaus', tr: 'belediye', sign: 'RATHAUS', h: 13, col: '#c9836a', tower: 2 },
   kirche: { b: [3, 3], de: 'die Kirche', tr: 'kilise', kirche: 1 },
+  fabrik: { b: [5, 4], de: 'die Fabrik', tr: 'fabrika', sign: 'FABRIK NORD', h: 9.6, col: '#b9c0c4', mod: 1 },
   bank: { b: [4, 2], de: 'die Bank', tr: 'banka', sign: 'STADTBANK', h: 19.2, col: '#d9dde2', mod: 1 },
   supermarkt: { b: [4, 0], de: 'der Supermarkt', tr: 'süpermarket', sign: 'SUPERMARKT', h: 6.4, col: '#e8e4da', mod: 1 },
   wohnung: { b: [1, 3], de: 'die Wohnung', tr: 'ev (Lena)', sign: 'HAUSNUMMER 7', h: 16, col: '#e7c7bd' },
@@ -101,10 +102,11 @@ function shops() {
   return new THREE.MeshStandardMaterial({ map: tex(c, 1, 0), emissiveMap: tex(E, 1, 0), emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, roughness: .6 });
 }
 
-const W = { scan: [], things: [], rects: {}, night: 0, nightMats: [], envMats: [] };
+const W = { doors: [], in: null, scan: [], things: [], rects: {}, night: 0, nightMats: [], envMats: [] };
 function rectAdd(x0, x1, z0, z1) { const i = Math.floor((x0 + x1) / 2 / SP + HALF), j = Math.floor((z0 + z1) / 2 / SP + HALF); (W.rects[i + ',' + j] = W.rects[i + ',' + j] || []).push([x0, x1, z0, z1]); }
 /* çember–dikdörtgen: köşelerde kayarak geçer, takılmaz */
 function collide(o, r) {
+  if (W.in) return inCollide(o, r);
   let hit = 0; const i = Math.floor(o.x / SP + HALF), j = Math.floor(o.z / SP + HALF), L = W.rects[i + ',' + j];
   if (L) for (let pass = 0; pass < 2; pass++) for (const [a, b, c, d] of L) {
     const px = clamp(o.x, a, b), pz = clamp(o.z, c, d); let dx = o.x - px, dz = o.z - pz; const q = dx * dx + dz * dz; if (q >= r * r) continue; hit = 1;
@@ -114,7 +116,7 @@ function collide(o, r) {
   const L2 = HALF * SP + 11; for (const k of ['x', 'z']) if (Math.abs(o[k]) > L2) { o[k] = Math.sign(o[k]) * L2; hit = 1; o.nx = k === 'x' ? -Math.sign(o.x) : 0; o.nz = k === 'z' ? -Math.sign(o.z) : 0; }
   return hit;
 }
-const groundY = (x, z) => { const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : 0; };
+const groundY = (x, z) => { if (W.in) return 0; const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : 0; };
 
 function signMesh(text, w, h, bg = '#0a4da2', fg = '#fff') {
   const c = cv(1024, Math.round(1024 * h / w), (g, W1, H) => { g.fillStyle = bg; g.fillRect(0, 0, W1, H); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = H * .74; do { g.font = `800 ${s}px "Barlow Semi Condensed",Arial`; s *= .94; } while (g.measureText(text).width > W1 * .93); g.fillText(text, W1 / 2, H * .54); });
@@ -140,6 +142,7 @@ function buildCity(scene) {
   const tint = ['#fff4e0', '#f7dcc4', '#e9efdc', '#f3d7d0', '#fff', '#dfe6ee', '#fbe7a9'], tiles = ['#a4492f', '#8d3d2a', '#7a4636', '#5d5f66'];
   const trees = [], firs = [], lamps = [], farT = [], farF = [];
   const shopFront = (x0, x1, z0, z1, side) => { const i = Math.floor(sr() * 8), u0 = (i % 4) / 4 + .002, u1 = u0 + .246, v1 = 1 - Math.floor(i / 4) / 2 - .004, v0 = v1 - .492, U = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], o = .18, H = 3.5, q = (a, b) => { SH.quad([a[0], .16, a[1]], [b[0], .16, b[1]], [b[0], H, b[1]], [a[0], H, a[1]], U, white); };
+    const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; W.doors.push(side === 's' ? { i, x: mx, z: z1 + .9, nx: 0, nz: .6 } : side === 'n' ? { i, x: mx, z: z0 - .9, nx: 0, nz: -.6 } : side === 'e' ? { i, x: x1 + .9, z: mz, nx: .6, nz: 0 } : { i, x: x0 - .9, z: mz, nx: -.6, nz: 0 });
     if (side === 's') q([x0, z1 + o], [x1, z1 + o]); if (side === 'n') q([x1, z0 - o], [x0, z0 - o]); if (side === 'e') q([x1 + o, z1], [x1 + o, z0]); if (side === 'w') q([x0 - o, z0], [x0 - o, z1]); };
   const house = (x0, x1, z0, z1, old, h, col, st) => { st = st ?? (old ? (sr() < .65 ? 2 : 1) : sp([0, 1, 4, 0, 3])); h = h || (old ? 6.4 + 3.2 * Math.floor(sr() * 2) : st === 3 ? 12.8 + 3.2 * Math.floor(sr() * 6) : 9.6 + 3.2 * Math.floor(sr() * 4)); const c = LIN(col || (st === 4 || st === 3 ? '#fff' : sp(tint)));
     F[st].walls(x0, x1, z0, z1, .16, h, 13.6, 12.8, c, Math.floor(sr() * 4) / 4); rectAdd(x0, x1, z0, z1);
