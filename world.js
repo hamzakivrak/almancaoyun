@@ -87,8 +87,10 @@ function facade(style) { // 4 pencere x 4 kat, 512x512; renk, pürüz/kabartma, 
   });
   return new THREE.MeshStandardMaterial({ map: tex(c), roughnessMap: tex(ro, 0), bumpMap: tex(ro, 0), bumpScale: .06, emissiveMap: tex(em), emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, metalness: 0, roughness: .92 });
 }
+/* tabela rengi = artikel: der mavi, die kırmızı (çoğul da), das yeşil */
+const ART = { der: '#0a4da2', die: '#c1121c', das: '#0c7a43' };
 function shops() {
-  const names = [['BÄCKEREI', '#8a4b22'], ['BUCHLADEN', '#1f4d3a'], ['FRISEUR', '#7a2340'], ['BLUMEN', '#2c6e49'], ['EISDIELE', '#c24d72'], ['METZGEREI', '#8f1d22'], ['SCHUHE', '#2b3d63'], ['OPTIKER', '#28566b']];
+  const names = [['BÄCKEREI', ART.die], ['BUCHLADEN', ART.der], ['FRISEUR', ART.der], ['BLUMEN', ART.die], ['EISCAFÉ', ART.das], ['METZGEREI', ART.die], ['SCHUHGESCHÄFT', ART.das], ['OPTIKER', ART.der]];
   const E = cv(2048, 512, g => { g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 512); }), e = E.getContext('2d');
   const c = cv(2048, 512, g => names.forEach(([t, col], i) => {
     const x = (i % 4) * 512, y = Math.floor(i / 4) * 256; g.fillStyle = '#d6cfc2'; g.fillRect(x, y, 512, 256); g.fillStyle = col; g.fillRect(x + 10, y + 8, 492, 50); g.fillStyle = '#fff'; g.font = '700 36px "Barlow Semi Condensed",Arial'; g.textAlign = 'center'; g.fillText(t, x + 256, y + 46);
@@ -167,7 +169,7 @@ function buildCity(scene) {
         plain.box(cx - 1, cx + 1, cz + 9, cz + 9.06, .16, 3.2, LIN('#4b2f1e')); for (const s of [-1, 1]) for (let k = 0; k < 3; k++) plain.box(cx + s * 6.02 - .05, cx + s * 6.02 + .05, cz - 5 + k * 3.4, cz - 3.6 + k * 3.4, 3, 7.4, LIN('#29435c')); const cl = clock(); cl.position.set(cx, 16, cz + 9.05); scene.add(cl); rectAdd(cx - 6, cx + 6, cz - 7, cz + 5); rectAdd(cx - 2.6, cx + 2.6, cz + 4, cz + 9);
       } else {
         const z1 = cz + 6, st = p.mod ? 3 : p.k === 'schule' ? 4 : 0; house(cx - 15, cx + 15, cz - 7, z1, 0, p.h, p.k === 'schule' ? '#fff' : p.col, st);
-        plain.box(cx - 15.3, cx + 15.3, z1, z1 + .5, 3.5, 5.1, LIN('#f1eee6')); const s = signMesh(p.sign, Math.min(14, 3 + p.sign.length * .95), 1.5, p.k === 'apotheke' ? '#fff' : p.k === 'werkstatt' ? '#ffd200' : '#0a4da2', p.k === 'apotheke' ? '#c1121c' : p.k === 'werkstatt' ? '#111' : '#fff'); s.position.set(cx, 4.3, z1 + .56); scene.add(s);
+        plain.box(cx - 15.3, cx + 15.3, z1, z1 + .5, 3.5, 5.1, LIN('#f1eee6')); const s = signMesh(p.sign, Math.min(14, 3 + p.sign.length * .95), 1.5, ART[p.de.slice(0, 3)], '#fff'); s.position.set(cx, 4.3, z1 + .56); scene.add(s);
         plain.box(cx - 1.65, cx + 1.65, z1, z1 + .14, .16, 3.2, LIN('#3a2f28')); for (const [u, v] of [[-1.45, -.06], [.06, 1.45]]) glass.box(cx + u, cx + v, z1 + .14, z1 + .17, .3, 3, white); plain.box(cx - .16, cx - .1, z1 + .17, z1 + .26, 1.1, 1.7, LIN('#c9a24a')); plain.box(cx + .1, cx + .16, z1 + .17, z1 + .26, 1.1, 1.7, LIN('#c9a24a')); plain.box(cx - 1.9, cx + 1.9, z1, z1 + 1, .16, .24, LIN('#b5afa4')); for (const a of [-11, -7, 4, 8]) { plain.box(cx + a - .12, cx + a + 3.12, z1, z1 + .1, .78, 3.12, LIN('#f4f1e9')); plain.box(cx + a - .2, cx + a + 3.2, z1, z1 + .28, .66, .8, LIN('#cfc8ba')); for (const [u, v] of [[0, 1.46], [1.54, 3]]) glass.box(cx + a + u, cx + a + v, z1 + .1, z1 + .13, .9, 3, white); }
         if (p.aw) for (let q = 0; q < 20; q++) plain.quad([cx - 12 + q * 1.2, 2.9, z1 + 2.2], [cx - 10.8 + q * 1.2, 2.9, z1 + 2.2], [cx - 10.8 + q * 1.2, 3.5, z1], [cx - 12 + q * 1.2, 3.5, z1], null, LIN(q % 2 ? '#f3f0e8' : p.aw));
         if (p.k === 'cafe') for (const a of [-9, -5, 6, 10]) { plain.add(new THREE.CylinderGeometry(.45, .45, .06, 14), '#f0ece2', M4(cx + a, .95, z1 + 5)); plain.add(new THREE.CylinderGeometry(.05, .05, .8, 6), '#333', M4(cx + a, .55, z1 + 5)); plain.add(new THREE.ConeGeometry(1.7, .7, 8), '#b3262a', M4(cx + a, 2.8, z1 + 5)); plain.add(new THREE.CylinderGeometry(.04, .04, 2.4, 6), '#ddd', M4(cx + a, 1.5, z1 + 5)); }
