@@ -87,8 +87,8 @@ function facade(style) { // 4 pencere x 4 kat, 512x512; renk, pürüz/kabartma, 
   });
   return new THREE.MeshStandardMaterial({ map: tex(c), roughnessMap: tex(ro, 0), bumpMap: tex(ro, 0), bumpScale: .06, emissiveMap: tex(em), emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, metalness: 0, roughness: .92 });
 }
-/* tabela rengi = artikel: der mavi, die kırmızı (çoğul da), das yeşil */
-const ART = { der: '#0a4da2', die: '#c1121c', das: '#0c7a43' };
+/* tabela rengi = artikel: der mavi, die pembe (çoğul da), das yeşil */
+const ART = { der: '#0a4da2', die: '#c2186b', das: '#0c7a43' };
 function shops() {
   const names = [['BÄCKEREI', ART.die], ['BUCHLADEN', ART.der], ['FRISEUR', ART.der], ['BLUMEN', ART.die], ['EISCAFÉ', ART.das], ['METZGEREI', ART.die], ['SCHUHGESCHÄFT', ART.das], ['OPTIKER', ART.der]];
   const E = cv(2048, 512, g => { g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 512); }), e = E.getContext('2d');
