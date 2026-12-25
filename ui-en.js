@@ -38,6 +38,7 @@ Otur = Sit
 Uzan = Lie down
 Kalk = Stand up
 Ver = Give
+Atla! = Jump!
 Araba direksiyonu = Car steering
 Yumuşak = Soft
 Yukarı çık = Go up
