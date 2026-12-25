@@ -40,6 +40,7 @@ Kalk = Stand up
 Ver = Give
 Atla! = Jump!
 Birlikte = Together
+Karakter = Character
 Araba direksiyonu = Car steering
 Yumuşak = Soft
 Yukarı çık = Go up
