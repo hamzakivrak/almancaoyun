@@ -2,7 +2,7 @@
 const NEDL = { S: ['özne', 'kim, ne?'], V: ['çekimli fiil', ''], F: ['fiilin 2. parçası', 'sonda'], K: ['nesne', 'neyi, kimi?'], D: ['Dativ', 'kime?'], P: ['edatlı öbek', ''], O: ['yer, yön', 'nerede, nereye?'], Z: ['zaman', 'ne zaman?'], W: ['soru kelimesi', ''], R: ['zarf', 'nasıl?'], B: ['bağlaç', ''], N: ['olumsuzluk', ''], J: ['ilgi zamiri', '-en, -dığı'], H: ['dönüşlü zamir', 'kendini'], G: ['Genitiv', 'kimin?'], Y: ['yüklem', 'ne, nasıl?'], X: ['ünlem, selam', ''] };
 const NED = {}, KONU = {}, SOZ = {}, SOZL = {};
 for (const l of NED_TXT.split('\n')) { const p = l.split('|'); if (NED[p[0]]) continue; NED[p[0]] = { t: p[1].split(','), a: p[2], w: p[3] ? { [p[3]]: p[4], [p[5]]: p[6] } : {} }; }
-{ let k; for (const l of KONU_TXT.split('\n')) { if (l[0] === '@') { const [a, t] = l.slice(2).split('|'); k = KONU[a] = { t, l: [] }; } else k.l.push([l[0], l.slice(2)]); } }
+{ let k; for (const l of (KONU_TXT + '\n' + GO_KONU_TXT).split('\n').filter(Boolean)) { if (l[0] === '@') { const [a, t] = l.slice(2).split('|'); k = KONU[a] = { t, l: [] }; } else k.l.push([l[0], l.slice(2)]); } }
 for (const l of SOZ_TXT.split('\n')) { const n = l.lastIndexOf(':'), [lem, tr] = l.slice(0, n).split(/=(.*)/); const e = { l: lem.replace(' (iyelik)', ''), tr }; SOZL[e.l] = SOZL[e.l] || e; l.slice(n + 1).trim().split(/\s+/).forEach(f => { if (f && !SOZ[f]) SOZ[f] = e; }); }
 const NOMEN = {}; for (const i of ALLW) { const a = art(i.de); if (a) NOMEN[i.de.slice(4)] = NOMEN[i.de.slice(4)] || i; }
 /* ---------- sözlük ---------- */

@@ -28,12 +28,13 @@ if (KURZ) baueKurs(); else parseCourse();
 /* mekânlar: m = 99, çünkü yalnız oraya gidince öğrenilir */
 for (const k in ORTE) { const O = ORTE[k]; if (KURZ) O.w = O.w.map(x => { words(x[1], x[0], 99); return ['A1', '']; }), O.p = []; O.items = { w: O.w.flatMap(([l, t]) => words(t, l, 99)), p: O.p.map(([d, r]) => addItem(d, r, 's', 'A2', 99)) }; for (const c of O.sc) for (const l of c.lines) addItem(l.o[0], l.tr, 'q', c.lv, 99, { o: l.o, why: l.why, npc: l.de, who: c.who }); }
 for (const l in INNEN) words(INNEN[l], l, 99);
+if (!KURZ) goetheVor();
 if (!KURZ) MIS.forEach((m, i) => { // bölüm ekleri (extra.js)
   m.x = words(VOCAB[i], m.lv, i).filter(w => w.m === i && !m.w.includes(w)); m.read = READ[i]; m.les = LESSON[i];
   m.d = DRILL[i].map(d => addItem(/___/.test(d.q) ? d.q.replace('___', d.o[0]) : d.q.replace('?', d.o[0]), '', 'q', m.lv, i, { o: d.o, why: d.why, npc: d.q, gap: 1 }));
   const mid = Math.ceil(m.steps.length / 2); m.steps.splice(m.steps.length - 1, 0, { k: 'read' }, { k: 'drill' }); m.steps.splice(mid, 0, { k: 'say' }); m.steps.splice(1, 0, { k: 'match' }); for (const [a, at, n] of STORY_ORT) if (a === i) m.steps.splice(m.steps.length - 1, 0, { k: 'ort', at, i: n });
 });
-if (KURZ) fertigKurs();
+if (KURZ) fertigKurs(); else goetheNach();
 const ALLW = Object.values(ITEM).filter(i => i.kind === 'w'), ALL = Object.values(ITEM).filter(i => !KURZ || i.m >= 0 && i.m < 99 && (!KID || i.kind !== 'q')), WORDS = ALL.filter(i => i.kind === 'w');
 
 /* ---------- Kayıt ---------- */
