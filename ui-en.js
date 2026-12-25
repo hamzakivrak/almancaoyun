@@ -39,6 +39,7 @@ Uzan = Lie down
 Kalk = Stand up
 Ver = Give
 Atla! = Jump!
+Birlikte = Together
 Araba direksiyonu = Car steering
 Yumuşak = Soft
 Yukarı çık = Go up
