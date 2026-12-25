@@ -10,6 +10,8 @@ const HUE = { red: '#b3262a', blue: '#2b5fb0', green: '#2f7d46', yellow: '#e0b52
 
 /* --- Yerler: eski 6x6 blok ortada, çevresinde yeni mahalle; aşağıdaki b değerleri eski şehre göre --- */
 const GRENZE = 476, MW = 480;
+/* güneyde deniz: kum yüksekliği ve su düzeyi */
+const WL = .35, meerY = z => { if (z <= 448) return 0; if (z < 458) { const t = (z - 448) / 10; return .9 * t * t * (3 - 2 * t); } return z < 475 ? .9 - (z - 458) / 17 * .62 : Math.max(-.75, .28 - (z - 475) * .06); };
 const PLACES = {
   bahnhof: { b: [0, 2], de: 'der Bahnhof', tr: 'istasyon', sign: 'BAHNHOF', h: 12, col: '#d8b98f', tower: 1 },
   cafe: { b: [2, 1], de: 'das Café', tr: 'kafe', sign: 'CAFÉ MURAT', h: 9.6, col: '#efd9b4', aw: '#b3262a' },
@@ -124,10 +126,10 @@ function collide(o, r) {
     else { const e = [o.x - a, b - o.x, o.z - c, d - o.z], m = e.indexOf(Math.min(...e)); if (m === 0) o.x = a - r; if (m === 1) o.x = b + r; if (m === 2) o.z = c - r; if (m === 3) o.z = d + r; o.nx = m === 0 ? -1 : m === 1 ? 1 : 0; o.nz = m === 2 ? -1 : m === 3 ? 1 : 0; }
   }
   { const Q = W.circs[i + ',' + j]; if (Q) for (const [a, b, c] of Q) { const dx = o.x - a, dz = o.z - b, q = dx * dx + dz * dz, m = c + r; if (q >= m * m) continue; const l = Math.sqrt(q) || 1; hit = 1; o.x = a + dx / l * m; o.z = b + dz / l * m; o.nx = dx / l; o.nz = dz / l; } }
-  const L2 = GRENZE; for (const k of ['x', 'z']) if (Math.abs(o[k]) > L2) { o[k] = Math.sign(o[k]) * L2; hit = 1; o.nx = k === 'x' ? -Math.sign(o.x) : 0; o.nz = k === 'z' ? -Math.sign(o.z) : 0; }
+  const L2 = GRENZE; for (const k of ['x', 'z']) if (k === 'z' && o.z > 0 ? o.z > (r < 1 ? 660 : 468) : Math.abs(o[k]) > L2) { if (k === 'z' && o.z > 0) { o.z = r < 1 ? 660 : 468; hit = 1; o.nx = 0; o.nz = -1; continue; } o[k] = Math.sign(o[k]) * L2; hit = 1; o.nx = k === 'x' ? -Math.sign(o.x) : 0; o.nz = k === 'z' ? -Math.sign(o.z) : 0; }
   return hit;
 }
-const groundY = (x, z) => { if (W.in) return 0; const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : z < -270 ? Math.max(brY(x, z), podY(x, z)) : 0; };
+const groundY = (x, z) => { if (W.in) return 0; const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : z < -270 ? Math.max(brY(x, z), podY(x, z)) : z > 448 ? podY(x, z) || meerY(z) : 0; };
 
 function signMesh(text, w, h, bg = '#0a4da2', fg = '#fff') {
   const c = cv(1024, Math.round(1024 * h / w), (g, W1, H) => { g.fillStyle = bg; g.fillRect(0, 0, W1, H); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = H * .74; do { g.font = `800 ${s}px "Barlow Semi Condensed",Arial`; s *= .94; } while (g.measureText(text).width > W1 * .93); g.fillText(text, W1 / 2, H * .54); });
@@ -277,11 +279,14 @@ const CARS = {
   kombi: { n: 'Kombi', tr: 'station vagon', L: 4.6, H: 1.48, hood: 1.15, back: .18, vmax: 25, ac: 11, price: 600 },
   bulli: { n: 'Kleinbus', tr: 'minibüs', L: 4.5, H: 1.95, hood: .35, back: .08, vmax: 21, ac: 9, price: 900 },
   limo: { n: 'Limousine', tr: 'sedan', L: 4.8, H: 1.42, hood: 1.3, back: .95, vmax: 29, ac: 14, price: 1500 },
+  suv: { n: 'Geländewagen', tr: 'arazi aracı', L: 4.6, H: 1.82, hood: 1.15, back: .1, vmax: 26, ac: 13, price: 1900, belt: 1.02 },
+  van: { n: 'Lieferwagen', tr: 'panelvan', L: 5.3, H: 2.25, hood: .55, back: .06, vmax: 21, ac: 9, price: 1100, belt: 1.12 },
+  elektro: { n: 'Elektroauto', tr: 'elektrikli araba', L: 4.2, H: 1.52, hood: .8, back: .3, vmax: 30, ac: 19, price: 2600 },
   sport: { n: 'Sportwagen', tr: 'spor araba', L: 4.4, H: 1.22, hood: 1.35, back: .6, vmax: 37, ac: 20, price: 3500 }
 };
 function carGeo(type, col, sp1) {
   const key = type + col + (sp1 || ''); if (carG[key]) return carG[key];
-  const c = CARS[type], L = c.L / 2, W1 = .82, wh = .32, ax = L - .78, belt = type === 'bulli' ? 1.05 : type === 'sport' ? .74 : .86, g = new Geo(), paint = LIN(col), glass = LIN('#11181f'), dark = LIN('#16181b');
+  const c = CARS[type], L = c.L / 2, W1 = .82, wh = .32, ax = L - .78, belt = c.belt ? c.belt : type === 'bulli' ? 1.05 : type === 'sport' ? .74 : .86, g = new Geo(), paint = LIN(col), glass = LIN('#11181f'), dark = LIN('#16181b');
   const s = new THREE.Shape(); s.moveTo(-L + .06, .26); s.lineTo(-ax - .39, .26); s.absarc(-ax, .3, .39, Math.PI, 0, true); s.lineTo(ax - .39, .26); s.absarc(ax, .3, .39, Math.PI, 0, true); s.lineTo(L - .05, .26); s.quadraticCurveTo(L + .04, .45, L - .03, .6); s.quadraticCurveTo(L - .12, belt - .1, L - c.hood * .55, belt - .03); s.lineTo(L - c.hood, belt); s.lineTo(-L + .1, belt + .02); s.quadraticCurveTo(-L - .04, belt - .1, -L + .02, .5);
   const ex = (sh, w, b) => { const e = new THREE.ExtrudeGeometry(sh, { depth: w * 2 - b * 2, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 3, curveSegments: 10 }); e.translate(0, 0, -(w - b)); e.rotateY(-Math.PI / 2); return e; };
   g.add(ex(s, W1 + .06, .07), paint);
