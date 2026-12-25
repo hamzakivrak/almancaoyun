@@ -38,7 +38,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #tr{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;width:108px}#bFoto{order:3}
 .rb{width:50px;height:50px;border-radius:10px;background:var(--blau);border:2px solid #fff;display:grid;place-items:center;color:#fff}
 .rb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rb.off{background:#5c6570}
+.rb[hidden]{display:none}.rb.off{background:#5c6570}
 #obj{position:absolute;left:10px;right:10px;top:calc(var(--map) + 20px);display:flex;justify-content:center}
 #obj>div{background:var(--gelb);color:#111;border:3px solid #111;border-radius:9px;padding:5px 14px;max-width:560px;text-align:center;font-weight:700;font-size:18px;line-height:1.22;pointer-events:auto}
 #obj small{display:block;font-weight:500;font-size:15px}
@@ -68,6 +68,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div id="stat"><div id="euro">0 €</div><div id="lv"><b>A1</b><i><u></u></i></div><div id="stars"></div></div>
   <div id="tr">
     <button class="rb" id="bFoto" aria-label="Fotoğraf çek"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+    <button class="rb" id="bView" hidden aria-label="Araç içi ya da dışı görünüm"><svg viewBox="0 0 24 24"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <button class="rb" id="bRadio" aria-label="Radyo"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 8l11-5M7 16h5"/><circle cx="16" cy="14" r="2.5"/></svg></button>
     <button class="rb" id="bMenu" aria-label="Telefon menüsü"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg></button>
   </div>
@@ -171,9 +172,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <script src="sprache.js"></script>
 <script src="content.js"></script>
 <script src="shops.js"></script>
+<script src="laden.js"></script>
 <script src="places.js"></script>
 <script src="goods.js"></script>
 <script src="world.js"></script>
+<script src="umland.js"></script>
+<script src="umland2.js"></script>
 <script src="auto.js"></script>
 <script src="people.js"></script>
 <script src="extra.js"></script>
@@ -190,13 +194,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <script src="tap.js"></script>
 <script src="furniture.js"></script>
 <script src="ware.js"></script>
+<script src="waren2.js"></script>
 <script src="inside.js"></script>
 <script src="action.js"></script>
 <script src="tun.js"></script>
+<script src="laden2.js"></script>
 <script src="kurz2.js"></script>
 <script src="goethe2.js"></script>
 <script src="yedek.js"></script>
 <script src="frei.js"></script>
 <script src="klang.js"></script>
+<script src="fenster.js"></script>
+<script src="stoff.js"></script>
+<script src="erlebnis.js"></script>
+<script src="arbeit.js"></script>
 </body>
 </html>
