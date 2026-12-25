@@ -15,6 +15,7 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 - 87 ürün modeli: pazar kasaları, raflar ve vitrinler tamamen 3B, her biri dokununca adını söyler
 - Eşya alma, bırakma ("Ich lege den Apfel auf den Tisch."), yeme, zıplama, yumruk; konuşma ve testten istediğin an çıkış
 - Kıyafet giyme, sandalyeye oturma, yatakta uyuma, yeme içme ve eşya verme ("Ich gebe der Frau den Apfel."); 17 görevde ve Besorgung yan işinde getir, yerleştir, giy adımları
+- Kurs seçimi (giriş ekranı ve Ayarlar): yetişkin ya da ilkokul (6-9 yaş); Türkçeden Almanca, Türkçeden İngilizce, İngilizceden Almanca. Her kursun kaydı ayrı
 - Metinlerde kelimeye dokununca Türkçesi (şıklarda basılı tutunca)
 - Goethe-Zertifikat B1 biçiminde iki tam deneme sınavı (sorular bu oyun için yazıldı, resmî değildir)
 
@@ -33,6 +34,9 @@ Bilgisayar: W A S D, E (etkileşim), Shift (koş/turbo), Space (el freni), H (ko
 | `places.js`, `shops.js`, `innen.js` | Mekân konuşmaları, kalıplar, iç mekân kelimeleri |
 | `erklaer.js`, `neden.js` | Ayrıntılı açıklamalar, konu kartları, dokunma sözlüğü |
 | `ware.js`, `action.js` | 3B ürünler, pazar, raflar; alma bırakma, yumruk, zıplama |
+| `sprache.js`, `woerter-en.js`, `ui-en.js` | Dil katmanı, İngilizce kelimeler ve arayüz |
+| `kurs.js`, `kurs2.js` | Çocuk kursu ve kısa yetişkin kursu metinleri |
+| `kurz.js`, `kurz2.js` | Bu kursları oyuna bağlayan kod, çocuk alıştırmaları |
 | `tun.js` | Kıyafet, oturma, yeme içme, verme, yumruk, getir götür görevleri |
 | `inside.js`, `furniture.js` | Kat planları ve mobilyalar |
 | `game.js`, `learn.js` | Oyun döngüsü, tekrar sistemi, telaffuz, sınav merkezi |
