@@ -96,6 +96,7 @@ Grafik = Graphics
 Türkçe çeviriler = Translations
 Almanca ses = German voice
 Konuşma hızı = Speaking speed
+Oyun sesleri = Game sounds
 Radyo müziği = Radio music
 Mikrofon düğmeleri = Microphone buttons
 Çevirileri sesli oku = Read translations aloud

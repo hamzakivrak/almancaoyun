@@ -51,3 +51,8 @@ Dosya değiştirince `version.js` içindeki sayıyı bir artır; telefonlar yeni
 ## Lisanslar
 - İnsan modelleri ve hareketler: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT, bkz. `models/LICENSE.md`. Modeller web için küçültüldü.
 - [three.js](https://threejs.org) r128, MIT, bkz. `vendor/LICENSE`.
+
+## Sesler ve dokular
+
+- Yüzey dokuları (`tex/`) ve motor, korna, siren, kapı sesleri bu proje için hesaplanarak üretildi.
+- Şehir, yağmur, kuş, kalabalık, fren, çarpma ve ayak sesleri CC0 kayıtlardır: Kenney, OpenGameArt ve Freesound (npm paketi `game-sound-effects`).

@@ -22,7 +22,7 @@ function nameAt(px, py) { // -> { key, n: [adlar] } ya da { msg }
     else if (u.kind === 'sign') n = [(placeAt(p) || { de: 'das Schild' }).de, 'das Schild'];
     else if (u.kind === 'mark') { const d = v => Math.abs(((v / SP + HALF) % 1 + 1) % 1 - .5) * SP; n = Math.max(d(p.x) < 25.5 ? d(p.x) : 0, d(p.z) < 25.5 ? d(p.z) : 0) > 21.3 ? ['der Zebrastreifen', 'die Straße'] : ['die Straße']; }
     else if (u.kind === 'pave') { const b = blockPlace[[Math.floor(p.x / SP + HALF), Math.floor(p.z / SP + HALF)]]; n = b && (b.open === 'markt') ? ['der Platz', 'der Markt'] : ['der Gehweg']; }
-    else n = { roof: ['das Dach', 'der Dachziegel'], road: ['die Straße'], lake: ['der See', 'das Wasser'], clock: ['die Uhr'], grass: ['die Wiese'], hill: ['der Hügel'], tower: ['der Fernsehturm'] }[u.kind];
+    else n = { giebel: ['das Haus', 'die Wand'], roof: ['das Dach', 'der Dachziegel'], road: ['die Straße'], lake: ['der See', 'das Wasser'], clock: ['die Uhr'], grass: ['die Wiese'], hill: ['der Hügel'], tower: ['der Fernsehturm'] }[u.kind];
     put(H.distance, u.kind + B + (H.instanceId === undefined ? '' : u.k + H.instanceId), n);
   }
   const who = (p, key, nm0) => { if (!p.o.visible) return; const y0 = p.o.position.y, a = hitV(p.x, p.z, y0 - .05, y0 + 1.9, .36); if (!a) return; const y = tO.y + tD.y * a - y0, w = WEAR[p.a.model] || ['die Kleidung', 'die Hose'], part = y < .14 ? w[2] || 'der Schuh' : y < .92 ? w[1] : y < 1.46 ? w[0] : y > 1.68 && ['p_bau', 'meister', 'sifa', 'arbeiter'].includes(p.a.model) ? 'der Schutzhelm' : y > 1.7 ? 'die Haare' : 'das Gesicht'; put(a, key, [nm0, part, p.a.f ? 'die Passantin' : 'der Passant'].slice(0, key[0] === 'p' ? 3 : 2)); };
