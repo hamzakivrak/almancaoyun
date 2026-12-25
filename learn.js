@@ -12,8 +12,21 @@ function scoreSay(target, heard) {
     const ok = []; let i = 0, j = 0; while (i < n && j < m) { if (eq(A[i], B[j])) { ok[i] = 1; i++; j++; } else D[i + 1][j] >= D[i][j + 1] ? i++ : j++; } const joined = norm(h).replace(/ /g, '') === A.join(''), r = joined ? 1 : D[0][0] / n; if (r > best.r) best = { r, ok: joined ? A.map(() => 1) : ok, h };
   } best.html = T.map((t, i) => `<span class="${best.ok && best.ok[i] ? 'g' : 'b'}">${esc(t)}</span>`).join(' '); return best;
 }
+/* sunucu gerekmeyen yol: sesini kaydeder, doğrusuyla arka arkaya çalar. Kayıt cihazda kalır, hiçbir yere gönderilmez */
+const recOk = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+function recCmp(box, text, done) {
+  if (!recOk()) return; const B = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; return b; }, d = document.createElement('span'); d.className = 'mic'; let url = '', au = null, busy1 = 0; const say = t => { d.replaceChildren(document.createTextNode(t)); }, stopAu = () => { try { au && au.pause(); } catch (e) { } };
+  const play = () => new Promise(r => { stopAu(); au = new Audio(url); au.onended = au.onerror = r; au.play().catch(r); });
+  const start = async () => {
+    if (busy1) return; busy1 = 1; stopSay(); stopAu(); say('Bekle…'); let st = null; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { busy1 = 0; say('Mikrofon açılamadı. Tarayıcı ayarından mikrofon izni ver.'); d.append(B('Tekrar dene', start)); return; } if (!d.isConnected) return st.getTracks().forEach(t => t.stop());
+    const L = [], m = new MediaRecorder(st); m.ondataavailable = e => e.data.size && L.push(e.data); const cut = setTimeout(() => m.state !== 'inactive' && m.stop(), 12000), gone = setInterval(() => { if (!d.isConnected && m.state !== 'inactive') m.stop(); }, 400);
+    m.onstop = async () => { clearTimeout(cut); clearInterval(gone); st.getTracks().forEach(t => t.stop()); busy1 = 0; if (!d.isConnected) return; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(L, { type: m.mimeType || 'audio/webm' })); d.replaceChildren(B('Benim sesim', () => { stopSay(); play(); }), B('Doğrusu', () => { stopAu(); speak(text); }), B('Tekrar kaydet', start), B('İyi oldu', () => { stopAu(); stopSay(); say('Tamam, sayıldı.'); good(); done && done(.75, 1); })); await play(); if (d.isConnected && !busy1) speak(text); };
+    m.start(); d.replaceChildren(B('Şimdi konuş, bitince bas', () => m.state !== 'inactive' && m.stop())); d.firstChild.classList.add('on');
+  };
+  d.append(B('Sesimi kaydet ve karşılaştır', start)); box.append(d);
+}
 function bindMic(done) {
-  SB.querySelectorAll('[data-say]').forEach(b => { const p = b.parentNode.querySelector('p'), s = b.querySelector('span'); let tries = 0; b.onclick = async () => { if (b.classList.contains('on')) return; b.classList.add('on'); s.textContent = 'Bekle…'; p.textContent = ''; const h = await listen(o => s.textContent = o ? 'Şimdi konuş' : 'Bekle…'); b.classList.remove('on'); s.textContent = 'Tekrar et'; if (!h) { p.textContent = 'Mikrofona izin verilmedi ya da bu tarayıcı desteklemiyor.'; return; } if (!h.length) { p.textContent = micErr(); return; } const r = scoreSay(b.dataset.say, h); tries++; p.innerHTML = r.html + `<br><small>${r.r >= .99 ? 'Mükemmel!' : r.r >= .7 ? 'Çok iyi, altı çizilileri bir daha söyle.' : 'Önce dinle, sonra parça parça söyle.'}</small>`; r.r >= .7 ? good() : bad(); done && done(r.r, tries); }; });
+  SB.querySelectorAll('[data-say]').forEach(b => { const p = b.parentNode.querySelector('p'), s = b.querySelector('span'); let tries = 0; if (netBad > 1) { p.textContent = ''; recCmp(p, b.dataset.say, done); } b.onclick = async () => { if (b.classList.contains('on')) return; b.classList.add('on'); s.textContent = 'Bekle…'; p.textContent = ''; const h = await listen(o => s.textContent = micTxt(o)); b.classList.remove('on'); s.textContent = 'Tekrar et'; if (!h) { p.textContent = 'Mikrofona izin verilmedi ya da bu tarayıcı desteklemiyor.'; return; } if (!h.length) { p.textContent = micErr(); recCmp(p, b.dataset.say, done); return; } const r = scoreSay(b.dataset.say, h); tries++; p.innerHTML = r.html + `<br><small>${r.r >= .99 ? 'Mükemmel!' : r.r >= .7 ? 'Çok iyi, altı çizilileri bir daha söyle.' : 'Önce dinle, sonra parça parça söyle.'}</small>`; r.r >= .7 ? good() : bad(); done && done(r.r, tries); }; });
 }
 async function sayStep(list) {
   busy++; let pts = 0; for (let k = 0; k < list.length; k++) {
