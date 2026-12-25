@@ -177,7 +177,7 @@ function buildCity(scene) {
       continue;
     }
     if (p && p.open === 'markt') {
-      plain.tag('der Brunnen'); plain.add(new THREE.CylinderGeometry(3, 3.2, .8, 28), '#b9ae9b', M4(cx, .5, cz)); plain.add(new THREE.CylinderGeometry(2.7, 2.7, .1, 28), '#3f7f94', M4(cx, .9, cz)); plain.add(new THREE.CylinderGeometry(.25, .4, 2.6, 12), '#a99d88', M4(cx, 1.7, cz)); plain.add(new THREE.SphereGeometry(.5, 14, 10), '#a99d88', M4(cx, 3.2, cz)); rectAdd(cx - 2.6, cx + 2.6, cz - 2.6, cz + 2.6);
+      plain.tag('der Brunnen'); plain.add(new THREE.CylinderGeometry(3, 3.2, .8, 28), '#b9ae9b', M4(cx, .5, cz)); plain.add(new THREE.CylinderGeometry(2.7, 2.7, .1, 28), '#3f7f94', M4(cx, .9, cz)); plain.add(new THREE.CylinderGeometry(.25, .4, 2.6, 12), '#a99d88', M4(cx, 1.7, cz)); plain.add(new THREE.SphereGeometry(.5, 14, 10), '#a99d88', M4(cx, 3.2, cz)); circAdd(cx, cz, 3.3);
       ['#b3262a', '#2f7d46', '#e0b52c', '#2b5fb0', '#b3262a', '#2f7d46'].forEach((c, k) => { const x = cx - 14 + (k % 3) * 14, z = cz + (k < 3 ? -15 : -7.5) + (k % 3 === 1 && k > 2 ? -1 : 0); plain.tag('der Marktstand'); plain.box(x - 2, x + 2, z - 1, z + 1, .16, 1.1, LIN('#8a6240')); for (const [a, b] of [[-2, -1.2], [2, -1.2], [-2, 1.4], [2, 1.4]]) plain.box(x + a - .05, x + a + .05, z + b - .05, z + b + .05, .16, 2.6, LIN('#5d4430')); for (let s = 0; s < 8; s++) plain.quad([x - 2.4 + s * .6, 2.3, z + 1.8], [x - 1.8 + s * .6, 2.3, z + 1.8], [x - 1.8 + s * .6, 3, z - 1.3], [x - 2.4 + s * .6, 3, z - 1.3], null, LIN(s % 2 ? '#f3f0e8' : c)); for (let q = 0; q < 14; q++) sp([0, 1]); rectAdd(x - 2, x + 2, z - 1, z + 1); });
       continue;
     }

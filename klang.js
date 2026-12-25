@@ -34,5 +34,5 @@ const KLANG = {"m0":[0,90352,0,45176,1],"m1":[90352,87162,0,43581,1],"m2":[17751
   }, 33);
   /* adımlar */
   let ph = 0; const o = walk; walk = dt => { o(dt); schritt(); }; const oi = insideTick; insideTick = dt => { oi(dt); schritt(); };
-  const schritt = () => { if (P.car || me.v < .5 || me.y > .02 || me.seat) return; const c = me.H ? me.H.cy || 0 : (me.ph / 6.2832) % 1, n = Math.floor(c * 2 + .15) % 2; if (n === ph) return; ph = n; const pk = PLACES.park, wiese = !W.in && Math.abs(P.x - pk.x) < 21 && Math.abs(P.z - pk.z) < 21 && !(Math.abs(P.x - pk.x) < 2 && P.z > pk.z + 3), a = W.in ? 'h' : weather === 'snow' ? 'n' : wiese ? 'g' : 's'; W.snd(a + (Math.random() * 4 | 0), (me.v > 4 ? .3 : .15) * (a === 'h' ? .8 : 1), { rate: rnd(.92, 1.08) }); };
+  const schritt = () => { if (P.car || me.v < .5 || me.y > .02 || me.seat) return; const c = me.H ? me.H.cy || 0 : (me.ph / 6.2832) % 1, n = Math.floor(c * 2 + .15) % 2; if (n === ph) return; ph = n; const pk = PLACES.park, wiese = !W.in && Math.abs(P.x - pk.x) < 21 && Math.abs(P.z - pk.z) < 21 && !(Math.abs(P.x - pk.x) < 2 && P.z > pk.z + 3) || !W.in && Math.max(Math.abs(P.x), Math.abs(P.z)) > 268 && [0, 5].includes(UM.at(P.x, P.z)), a = W.in ? 'h' : weather === 'snow' ? 'n' : wiese ? 'g' : 's'; W.snd(a + (Math.random() * 4 | 0), (me.v > 4 ? .3 : .15) * (a === 'h' ? .8 : 1), { rate: rnd(.92, 1.08) }); };
 }
