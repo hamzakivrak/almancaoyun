@@ -95,27 +95,30 @@ const tap = sel => halt(r => { SB.querySelectorAll(sel).forEach(b => b.onclick =
 const norm = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?…:;"'’–-]/g, ' ').replace(/\s+/g, ' ').trim();
 const near1 = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = t; } } return d[b.length] <= 1; };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let srOk = !!SR;
-let netBad = 0; const micTxt = o => o === 1 ? 'Şimdi konuş' : o === 2 ? 'Bağlantı koptu, bekle…' : 'Bekle…';
-/* cb(1): mikrofon açıldı, konuşulabilir. Ses gelmezse kendiliğinden yeniden dener. listen.err: son denemenin nedeni */
-function listen(cb) {
+const micTxt = o => o === 1 ? 'Şimdi konuş' : o === 2 ? 'Bağlanıyor…' : o === 3 ? 'Koptu, bağlanıyor…' : 'Bekle…';
+/* cb(1): mikrofon açıldı, konuşulabilir. Kopma ve sessizlikte kendiliğinden yeniden dener. listen.err: son denemenin nedeni */
+let micEnd = 0; function listen(cb) {
   return new Promise(r => {
-    let done = 0, x = null, part = '', heard = 0, n = 0; const t0 = Date.now(), e = v => { if (done) return; done = 1; clearTimeout(cut); try { x && x.abort(); } catch (q) { } r(v); }, cut = setTimeout(() => e(part ? [part] : []), 20000); listen.err = '';
+    let done = 0, x = null, part = '', heard = 0, quietN = 0, netN = 0, tm = 0; const t0 = Date.now(), e = v => { if (done) return; done = 1; clearTimeout(cut); clearTimeout(tm); micEnd = Date.now(); try { x && x.abort(); } catch (q) { } r(v); }, cut = setTimeout(() => e(part ? [part] : []), 40000); listen.err = '';
     const go = () => {
-      if (done) return; n++; let err = ''; try {
+      if (done) return; let err = ''; try {
         x = new SR(); const me1 = x; x.lang = ZE ? 'en-GB' : 'de-DE'; x.maxAlternatives = 5; x.interimResults = true;
-        x.onaudiostart = () => { if (!done) cb && cb(1); }; x.onspeechstart = () => { heard = 1; };
-        x.onresult = q => { const L = [...q.results], f = L.find(a => a.isFinal); heard = 1; if (f) netBad = 0, e([...f].map(a => a.transcript).filter(Boolean)); else part = L.map(a => a[0].transcript).join(' ').trim() || part; };
+        /* bağlantı çoğu kez hemen kopar; yazı kısa bir beklemeden sonra çıkar ki boşuna konuşulmasın */
+        x.onaudiostart = () => { clearTimeout(tm); tm = setTimeout(() => { if (!done && x === me1) cb && cb(1); }, netN ? 500 : 250); }; x.onspeechstart = () => { heard = 1; };
+        x.onresult = q => { const L = [...q.results], f = L.find(a => a.isFinal); heard = 1; if (f) e([...f].map(a => a.transcript).filter(Boolean)); else part = L.map(a => a[0].transcript).join(' ').trim() || part; };
         x.onerror = q => { err = q.error; }; x.onend = () => {
-          if (done || x !== me1) return; if (part) return e([part]); listen.err = err || (heard ? 'nomatch' : 'no-speech');
-          if (err === 'not-allowed') { srOk = false; return e(null); } if (err === 'network') { if (n >= 3) { netBad++; return e([]); } cb && cb(2); return setTimeout(go, n * 700); } if (err === 'language-not-supported' || err === 'service-not-allowed' || heard || n >= 3 || Date.now() - t0 > 9000) return e([]); cb && cb(0); setTimeout(go, 300);
+          if (done || x !== me1) return; clearTimeout(tm); micEnd = Date.now(); if (part) return e([part]); listen.err = err || (heard ? 'nomatch' : 'no-speech');
+          if (err === 'not-allowed') { srOk = false; return e(null); }
+          if (err === 'network' || err === 'aborted') { if (++netN >= 7) return e([]); cb && cb(heard ? 3 : 2); heard = 0; return setTimeout(go, 200 + netN * 150); }
+          if (err === 'language-not-supported' || err === 'service-not-allowed' || heard || ++quietN >= 3 || Date.now() - t0 > 20000) return e([]); cb && cb(0); setTimeout(go, 300);
         }; x.start();
-      } catch (q) { listen.err = 'start'; n < 3 ? setTimeout(go, 400) : e([]); }
+      } catch (q) { listen.err = 'start'; ++netN < 7 ? setTimeout(go, 400) : e([]); }
     };
-    /* hoparlörden okunan ses bitmeden mikrofon açılırsa telefon ikisini karıştırır */
-    const talking = speaking || synth && synth.speaking; stopSay(); mutN++; setTimeout(go, talking ? 450 : 60);
+    /* hoparlör susmadan ya da önceki dinleme kapanmadan başlamak kopmaya yol açabilir */
+    const talking = speaking || synth && synth.speaking; stopSay(); mutN++; setTimeout(go, Math.max(talking ? 450 : 60, 500 - (Date.now() - micEnd)));
   });
 }
-const micErr = () => !navigator.onLine ? 'Mikrofonla kontrol internet ister. Şimdilik dinleyip yüksek sesle tekrar et.' : { network: 'Tarayıcının ses tanıma sunucusu üç kez cevap vermedi. Sesini kaydedip kendin karşılaştırabilirsin.', 'audio-capture': 'Mikrofon kullanılamadı. Başka bir uygulama kullanıyor olabilir.', nomatch: 'Sesini duydum ama anlayamadım. Biraz daha yavaş ve net söyle.', 'service-not-allowed': 'Bu tarayıcı ses tanımaya izin vermiyor. Chrome ile dene.', 'language-not-supported': 'Bu telefonda bu dil için ses tanıma yok. Chrome ile dene.' }[listen.err] || 'Ses gelmedi. "Şimdi konuş" yazısını görünce söyle.';
+const micErr = () => !navigator.onLine ? 'Mikrofonla kontrol internet ister. Şimdilik dinleyip yüksek sesle tekrar et.' : { network: 'Yedi kez denedim, bağlanamadı. Biraz bekleyip yeniden dene.', aborted: 'Dinleme yarıda kesildi. Yeniden dene.', start: 'Mikrofon başlatılamadı. Yeniden dene.', 'audio-capture': 'Mikrofon kullanılamadı. Başka bir uygulama kullanıyor olabilir.', nomatch: 'Sesini duydum ama anlayamadım. Biraz daha yavaş ve net söyle.', 'service-not-allowed': 'Bu tarayıcı ses tanımaya izin vermiyor. Chrome ile dene.', 'language-not-supported': 'Bu telefonda bu dil için ses tanıma yok. Chrome ile dene.' }[listen.err] || 'Ses gelmedi. "Şimdi konuş" yazısını görünce söyle.';
 const feedback = async (ok, de, why, who, it = cur, mine = '') => { ok ? good() : bad(); gPre = 0; hideG(); SB.querySelectorAll('.op').forEach(x => { const d = document.createElement('div'); d.className = x.className + ' off'; d.innerHTML = x.innerHTML; x.querySelectorAll('.g').forEach((s, i) => d.querySelectorAll('.g')[i]._g = s._g); x.replaceWith(d); }); const h = nedenHTML(it, mine); SB.insertAdjacentHTML('beforeend', (ok ? (why ? `<div class="why">${esc(why)}</div>` : '') : `<div class="why"><b class="gt">Doğrusu: ${col(nm(de))}</b>${why ? '<br>' + esc(why) : ''}</div>`) + micRow(nm(de), who) + (h ? '<button class="go alt" data-les>Neden? Ayrıntılı açıkla</button><div class="gram ned" data-lesb hidden></div>' : '') + '<button class="go" data-n>Devam</button>'); bindMic(); gloss(SB); if (h) SB.querySelector('[data-les]').onclick = e => { const q = SB.querySelector('[data-lesb]'); q.innerHTML = h; q.hidden = false; gloss(q, '.gt, .lesson b'); e.target.remove(); q.scrollIntoView({ block: 'start' }); }; SB.scrollTop = 1e4; speak(nm(de), who); await tap('[data-n]'); };
 /* şıklı soru */
 async function choose(head, opts, right, de, why, who, it = cur) {
