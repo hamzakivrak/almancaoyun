@@ -1,7 +1,11 @@
 /* Kurs seçimi (öğrenilen dil, ana dil, yaş) ve ekran çevirisi. Oyun içeride hep Almanca anahtarlarla çalışır; burada gösterilen ve okunan metin çevrilir. */
-const KURS = (() => { const d = { z: 'de', m: 'tr', kid: 0 }; try { Object.assign(d, JSON.parse(localStorage.getItem('neustadt-kurs') || '{}')); } catch (e) { } if (d.z === 'en') d.m = 'tr'; return d; })();
+/* Oyuncular: her birinin kaydı ve kurs seçimi ayrı. İlk oyuncunun kimliği boştur, böylece eski kayıtlar aynen onun olur. */
+const SPL = (() => { let o = null; try { o = JSON.parse(localStorage.getItem('neustadt-spieler') || 'null'); } catch (e) { } if (!o || !Array.isArray(o.l) || !o.l.length) o = { cur: '', l: [{ id: '', name: '' }], weg: [] }; o.weg = o.weg || []; if (!o.l.some(p => p.id === o.cur)) o.cur = o.l[0].id; return o; })();
+const SPI = SPL.l.find(p => p.id === SPL.cur), PSUF = id => id ? '_' + id : '', KURSE = ['', '-ent', '-entk', '-dee', '-deek', '-detk'], kursOf = id => { const d = { z: 'de', m: 'tr', kid: 0 }; try { Object.assign(d, JSON.parse(localStorage.getItem('neustadt-kurs' + PSUF(id)) || '{}')); } catch (e) { } if (d.z === 'en') d.m = 'tr'; return d; }, ksufOf = k => k.kid || k.z === 'en' || k.m === 'en' ? '-' + k.z + (k.m === 'en' ? 'e' : 't') + (k.kid ? 'k' : '') : '';
+const splSave = () => { try { localStorage.setItem('neustadt-spieler', JSON.stringify(SPL)); return true; } catch (e) { return false; } };
+const KURS = kursOf(SPL.cur);
 const KID = !!KURS.kid, ZE = KURS.z === 'en', ME = KURS.m === 'en', KURZ = KID || ZE || ME;
-const setKurs = o => { try { localStorage.setItem('neustadt-kurs', JSON.stringify(Object.assign({}, KURS, o))); } catch (e) { return false; } return true; };
+const setKurs = o => { try { localStorage.setItem('neustadt-kurs' + PSUF(SPL.cur), JSON.stringify(Object.assign({}, KURS, o))); } catch (e) { return false; } return true; };
 document.documentElement.lang = ME ? 'en' : 'tr'; document.documentElement.classList.toggle('kid', KID); document.documentElement.classList.toggle('ze', ZE); document.documentElement.classList.toggle('kurz', KURZ);
 const EN = Object.create(null), ENN = Object.create(null), NEU = [];
 for (const p of EN_TXT.split(';')) { const i = p.indexOf('='); EN[p.slice(0, i)] = p.slice(i + 1); }

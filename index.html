@@ -146,15 +146,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .post{height:22px;width:62%;margin:0 auto;border:solid #9aa3ad;border-width:0 11px}
 .under{background:#fff;border-radius:14px;padding:14px 16px 16px}
 .under label{font-weight:700}.under p{margin:10px 0 0;font-size:15px;color:#4b5563;line-height:1.35}
-.kurs{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-bottom:10px}.kurs label{font-weight:700;font-size:15px}.kurs select{width:100%;min-height:46px;font-size:17px;border:2px solid var(--blau);border-radius:9px;background:#fff;color:var(--ink);padding:0 6px}.kurs label:first-child{grid-column:1/-1}
+.spk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}#start{margin:0 0 14px}.spk2 button{background:#eaf1fa;border:2px solid #b9cfe9;border-radius:12px;padding:7px 13px;font-weight:800;font-size:18px;line-height:1.15;text-align:left;color:var(--ink);min-height:50px;max-width:100%;overflow-wrap:anywhere}.spk2 button small{display:block;font-weight:600;font-size:14px;color:#4b5563}.spk2 button.on{background:var(--gelb);border-color:#111}.spk2 button.neu{background:#fff;border-style:dashed;border-color:var(--blau);color:var(--blau)}.spn{display:flex;gap:8px;margin:-4px 0 12px}.spn input{margin:0!important;flex:1;min-width:0}.spn button{background:var(--blau);color:#fff;border-radius:9px;padding:4px 18px;font-weight:800;font-size:17px;flex:none}.spe{color:var(--rot);font-weight:700;margin:-4px 0 10px!important}.kurs{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-bottom:10px}.kurs label{font-weight:700;font-size:15px}.kurs select{width:100%;min-height:46px;font-size:17px;border:2px solid var(--blau);border-radius:9px;background:#fff;color:var(--ink);padding:0 6px}.kurs label:first-child{grid-column:1/-1}
 .ze .der,.ze .die,.ze .das{color:inherit}#gl b,.ze #gl b span{color:#fff}
 .opk{display:flex;gap:8px;align-items:center;margin-top:8px}.opk .op{margin:0;flex:1;font-size:21px}.opk .op small{display:block;color:#4b5563;font-size:15px;font-weight:600}
 .bild{font-size:64px;line-height:1.15;text-align:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.bilder{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:10px}.bilder.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}.bilder button{background:#fff;border:4px solid #b9cfe9;border-radius:18px;font-size:58px;line-height:1.1;padding:10px 4px;color:#111;min-height:104px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.bilder button small{display:block;overflow-wrap:anywhere;margin:4px -7px 0!important;letter-spacing:-.3px;font:700 14px "Barlow Semi Condensed",Arial,sans-serif;margin-top:4px}.bilder .ok{background:#d3f3df;border-color:var(--gruen)}.bilder .no{opacity:.35}
 .sterne{font-size:27px;letter-spacing:3px;text-align:center;overflow-wrap:anywhere}</style>
 <div id="title"><form>
   <div class="sign"><h1>Endstation Neustadt</h1><p>A1'den B1'e, direksiyon başında Almanca</p></div><div class="post"></div>
-  <div class="under"><div id="kw"></div><label for="nm">Oyundaki adın</label><input id="nm" maxlength="16" autocomplete="off" value="Deniz">
-  <button class="go" id="start" disabled>Şehir kuruluyor…</button><p id="hint">Sol çubukla yürü ve sür, ekranı sürükleyip etrafa bak. Bir nesneye kısa dokun, Almanca adını gör. Bilgisayarda W A S D, E, Shift, Space.</p></div>
+  <div class="under"><div id="spw"></div><button class="go" id="start" disabled>Şehir kuruluyor…</button><div id="kw"></div><label for="nm">Oyundaki adın</label><input id="nm" maxlength="16" autocomplete="off" value="Deniz">
+  <p id="hint">Sol çubukla yürü ve sür, ekranı sürükleyip etrafa bak. Bir nesneye kısa dokun, Almanca adını gör. Bilgisayarda W A S D, E, Shift, Space.</p></div>
 </form></div>
 
 </div>
@@ -176,6 +176,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <script src="innen.js"></script>
 <script src="erklaer.js"></script>
 <script src="kurz.js"></script>
+<script src="spieler.js"></script>
 <script src="game.js"></script>
 <script src="neden.js"></script>
 <script src="learn.js"></script>

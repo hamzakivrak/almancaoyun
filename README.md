@@ -16,6 +16,7 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 - Eşya alma, bırakma ("Ich lege den Apfel auf den Tisch."), yeme, zıplama, yumruk; konuşma ve testten istediğin an çıkış
 - Kıyafet giyme, sandalyeye oturma, yatakta uyuma, yeme içme ve eşya verme ("Ich gebe der Frau den Apfel."); 17 görevde ve Besorgung yan işinde getir, yerleştir, giy adımları
 - Kurs seçimi (giriş ekranı ve Ayarlar): yetişkin ya da ilkokul (6-9 yaş); Türkçeden Almanca, Türkçeden İngilizce, İngilizceden Almanca. Her kursun kaydı ayrı
+- Oyuncu seçimi: aynı telefonda herkesin kaydı, dili ve yaş ayarı ayrı (`spieler.js`)
 - Metinlerde kelimeye dokununca Türkçesi (şıklarda basılı tutunca)
 - Goethe-Zertifikat B1 biçiminde iki tam deneme sınavı (sorular bu oyun için yazıldı, resmî değildir)
 
