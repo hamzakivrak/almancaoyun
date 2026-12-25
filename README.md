@@ -15,6 +15,8 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 - 87 ürün modeli: pazar kasaları, raflar ve vitrinler tamamen 3B, her biri dokununca adını söyler
 - Eşya alma, bırakma ("Ich lege den Apfel auf den Tisch."), yeme, zıplama, yumruk; konuşma ve testten istediğin an çıkış
 - Kıyafet giyme, sandalyeye oturma, yatakta uyuma, yeme içme ve eşya verme ("Ich gebe der Frau den Apfel."); 17 görevde ve Besorgung yan işinde getir, yerleştir, giy adımları
+- Gezi sekmesi: mola modu (soru yok), sıcak hava balonu, rehberli şehir turu, e-scooter, süreli turlar, rampa ve drift, futbol, 40 altın simit, fotoğraf albümü, beş radyo seçeneği
+- Yedek: Ayarlar içinden bütün oyuncular ve kurslar tek .txt dosyası olarak iner, aynı yerden geri yüklenir
 - Kurs seçimi (giriş ekranı ve Ayarlar): yetişkin ya da ilkokul (6-9 yaş); Türkçeden Almanca, Türkçeden İngilizce, İngilizceden Almanca. Her kursun kaydı ayrı
 - Oyuncu seçimi: aynı telefonda herkesin kaydı, dili ve yaş ayarı ayrı (`spieler.js`)
 - **Goethe** sekmesi: A1, A2 ve B1 için gereken dilbilgisi konuları, konuşma kalıpları, kelimeler ve her seviyenin deneme sınavı

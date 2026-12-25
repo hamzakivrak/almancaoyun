@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #euro{font-size:24px}#stars{color:var(--gelb);letter-spacing:2px;font-size:20px;min-height:24px}
 #lv{display:flex;align-items:center;gap:7px}#lv b{background:var(--blau);border:2px solid #fff;border-radius:5px;padding:0 7px}
 #lv i{display:block;width:70px;height:8px;border-radius:4px;background:#0007;overflow:hidden}#lv i u{display:block;height:100%;background:var(--gelb)}
-#tr{position:absolute;right:10px;top:10px;display:flex;gap:8px}
+#tr{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;width:108px}#bFoto{order:3}
 .rb{width:50px;height:50px;border-radius:10px;background:var(--blau);border:2px solid #fff;display:grid;place-items:center;color:#fff}
 .rb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rb.off{background:#5c6570}
@@ -60,20 +60,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #bA{right:0;bottom:0;width:58%;height:58%;background:var(--rot)}#bA.idle{background:#0b16258c}
 #bP{left:0;top:0;width:39%;height:39%;background:#0b1625c8}#bJ{right:0;top:-43%;width:39%;height:39%;background:#0b1625c8}#bG{left:0;top:-43%;width:39%;height:39%;background:var(--gruen,#0c7a43)}#btns button[hidden]{display:none}
 .shx{position:sticky;top:0;float:right;z-index:5;margin:-4px -6px 4px 10px;padding:9px 14px;min-height:42px;border:0;border-radius:10px;background:#e8edf3;color:#1b2430;font-weight:800;font-size:16px}
-#bB{left:0;bottom:0;width:39%;height:39%;background:var(--blau)}#bC{right:0;top:0;width:39%;height:39%;background:var(--blau)}
+#bD{left:0;top:0;width:39%;height:39%;background:#0b1625c8}#bB{left:0;bottom:0;width:39%;height:39%;background:var(--blau)}#bC{right:0;top:0;width:39%;height:39%;background:var(--blau)}
 </style>
 <div id="hud" hidden>
   <div id="tags"></div>
   <canvas id="map" width="300" height="300" aria-label="Harita"></canvas>
   <div id="stat"><div id="euro">0 €</div><div id="lv"><b>A1</b><i><u></u></i></div><div id="stars"></div></div>
   <div id="tr">
+    <button class="rb" id="bFoto" aria-label="Fotoğraf çek"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     <button class="rb" id="bRadio" aria-label="Radyo"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 8l11-5M7 16h5"/><circle cx="16" cy="14" r="2.5"/></svg></button>
     <button class="rb" id="bMenu" aria-label="Telefon menüsü"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg></button>
   </div>
   <div id="obj" hidden><div><span id="objd"></span><small id="objt"></small></div></div>
   <div id="tapn" hidden aria-live="polite"></div><div id="pop" aria-live="polite"></div><div id="sub"></div>
   <div id="stick"><div id="knob"></div></div>
-  <div id="btns"><button id="bG" hidden>Al</button><button id="bJ">Zıpla</button><button id="bP">Yumruk</button><button id="bC">Korna</button><button id="bB">Koş</button><button id="bA" class="idle"></button></div>
+  <div id="btns"><button id="bG" hidden>Al</button><button id="bJ">Zıpla</button><button id="bP">Yumruk</button><button id="bD" hidden>Drift</button><button id="bC">Korna</button><button id="bB">Koş</button><button id="bA" class="idle"></button></div>
 </div>
 
 <style>
@@ -150,6 +151,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ze .der,.ze .die,.ze .das{color:inherit}#gl b,.ze #gl b span{color:#fff}
 .opk{display:flex;gap:8px;align-items:center;margin-top:8px}.opk .op{margin:0;flex:1;font-size:21px}.opk .op small{display:block;color:#4b5563;font-size:15px;font-weight:600}
 .bild{font-size:64px;line-height:1.15;text-align:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.bilder{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:10px}.bilder.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}.bilder button{background:#fff;border:4px solid #b9cfe9;border-radius:18px;font-size:58px;line-height:1.1;padding:10px 4px;color:#111;min-height:104px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.bilder button small{display:block;overflow-wrap:anywhere;margin:4px -7px 0!important;letter-spacing:-.3px;font:700 14px "Barlow Semi Condensed",Arial,sans-serif;margin-top:4px}.bilder .ok{background:#d3f3df;border-color:var(--gruen)}.bilder .no{opacity:.35}
+#foto{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-2deg);background:#fff;color:var(--ink);padding:9px 9px 10px;border-radius:5px;box-shadow:0 10px 34px #000a;pointer-events:auto;text-align:center;width:min(300px,78%)}.flat #foto{width:auto}#foto canvas{display:block;width:100%;border-radius:2px}.flat #foto canvas{width:auto;height:calc(52*var(--vh))}#foto b{display:block;font-size:22px;line-height:1.2;margin-top:6px}#foto small{display:block;font-size:16px;color:#4b5563}#foto button{background:var(--blau);color:#fff;border-radius:9px;padding:4px 16px;font-weight:700;margin-top:6px}
+#blitz{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s}#blitz.on{opacity:.9;transition:none}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:8px}.album span{border:2px dashed #b9c4d0;border-radius:8px;padding:5px 9px;font-weight:700;color:#6b7683;line-height:1.2}.album span.ok{border:2px solid var(--gruen);background:#eaf7ef}.album small{display:block;font-weight:500;font-size:14px;color:#4b5563}
 .sterne{font-size:27px;letter-spacing:3px;text-align:center;overflow-wrap:anywhere}</style>
 <div id="title"><form>
   <div class="sign"><h1>Endstation Neustadt</h1><p>A1'den B1'e, direksiyon başında Almanca</p></div><div class="post"></div>
@@ -189,5 +193,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <script src="tun.js"></script>
 <script src="kurz2.js"></script>
 <script src="goethe2.js"></script>
+<script src="yedek.js"></script>
+<script src="frei.js"></script>
 </body>
 </html>
