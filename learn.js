@@ -106,8 +106,16 @@ async function exSpeak(e, n, live) {
 }
 /* çevrimdışı kullanım (GitHub Pages) */
 const SWK = 'serviceWorker' in navigator && isSecureContext && !window.claude; let swReg = null;
-if (SWK) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { swReg = r; const had = navigator.serviceWorker.controller; r.addEventListener('updatefound', () => { const w = r.installing; w && w.addEventListener('statechange', () => { if (w.state === 'activated' && had) { newVer = 1; if (started && !paused()) pop('Yeni sürüm indi', 'Ayarlar > Oyunu güncelle ile hemen geçebilirsin'); } }); }); }).catch(() => { });
 let newVer = 0;
+/* Yeni sürüm açılışta iner ve başlangıç ekranında kendiliğinden açılır. Oyun sırasında araya girmez: sonraki açılışta ya da uzun aradan sonra dönünce geçer. */
+if (SWK) {
+  const info = document.createElement('p'); info.id = 'neu'; info.setAttribute('data-roh', ''); info.setAttribute('role', 'status'); info.style.cssText = 'font-weight:700;margin:8px 0'; $('start').after(info); let weg = 0, t0 = 0, tU = Date.now();
+  const laden = () => { if (weg) return; weg = 1; info.textContent = UT('Güncellendi, oyun yeniden açılıyor…', 'Updated, the game is restarting…'); setTimeout(() => location.reload(), 400); };
+  const tippt = () => /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ''), frei = () => { let z = 0; try { z = ZS.st !== 'aus'; } catch (e) { } return !busy && !active && !z && $('exam').hidden; };
+  const uhr = setInterval(() => { if (started) { clearInterval(uhr); info.remove(); } else if (newVer && !tippt()) laden(); }, 500);
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { swReg = r; const had = !!r.active, seh = w => { if (!w || !had) return; if (!started) info.textContent = UT('Yeni sürüm indiriliyor, bitince kendiliğinden açılır. Beklemeden de oynayabilirsin.', 'Downloading a new version, it will open by itself. You can also play right away.'); w.addEventListener('statechange', () => { if (w.state === 'activated') { newVer = 1; if (started && !paused()) pop(UT('Yeni sürüm indi', 'New version downloaded'), UT('Oyunu bir daha açtığında kendiliğinden gelir', 'It opens by itself next time you start the game')); } else if (w.state === 'redundant' && !newVer && !weg) info.textContent = ''; }); }; seh(r.installing); r.addEventListener('updatefound', () => seh(r.installing)); }).catch(() => { });
+  document.addEventListener('visibilitychange', () => { const n = Date.now(); if (document.hidden) { t0 = n; return; } if (newVer && started && t0 && n - t0 > 3e5 && frei()) { S.pos = W.in ? [W.back.x, W.back.z] : [P.x, P.z]; save(); laden(); } else if (swReg && !newVer && n - tU > 18e5) { tU = n; swReg.update().catch(() => { }); } });
+}
 const updHTML = () => SWK ? `<h3>Sürüm</h3><p>Yüklü sürüm: ${VER}.${newVer ? ' Yeni sürüm indi, geçmek için güncelle.' : ''} Güncelleme ilerlemeni silmez.</p><button class="go" id="up">Oyunu güncelle</button><p id="upm"></p>` : '';
 function bindUpd() {
   const b = $('up'), m = $('upm'); if (!b) return; let force = 0; const say = t => m.textContent = t, off = () => say('İnternet yok ya da GitHub’a ulaşılamadı. Oyun çevrimdışı çalışmaya devam eder.'), go = () => { save(); say('Güncellendi, oyun yeniden açılıyor…'); setTimeout(() => location.reload(), 500); };
