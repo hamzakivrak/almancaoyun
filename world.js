@@ -34,7 +34,7 @@ const PLACES = {
   hotel: { b: [2, 0], de: 'das Hotel', tr: 'otel', sign: 'HOTEL', h: 22.4, col: '#ead9b8', aw: '#1c2f57' }
 };
 for (const k in PLACES) { const b = PLACES[k].b; b[0]++; b[1]++; } for (const k in NEU_P) { const [b, de, tr, sign, h, col, mod] = NEU_P[k]; PLACES[k] = { b, de, tr, sign, h, col, mod }; }
-const blockPlace = {}, SPIELB = { '3,5': 0, '4,2': 1, '1,4': 2, '6,3': 3, '2,5': 4, '4,5': 5, '5,2': 6 }; /* evlerin yerine çocuk parkı ve spor alanı yapılan adalar */
+const blockPlace = {}, SPIELB = { '3,5': 0, '4,2': 1, '1,4': 2, '6,3': 3, '2,5': 4, '4,5': 5, '5,2': 6, '6,6': 7 }; /* evlerin yerine çocuk parkı ve spor alanı yapılan adalar */
 for (const k in PLACES) { const p = PLACES[k]; p.k = k; p.x = BC(p.b[0]); p.z = BC(p.b[1]); p.m = { x: p.x, z: p.z + (p.open ? 15 : 13) }; blockPlace[p.b] = p; }
 
 /* --- Geometri biriktirici --- */
