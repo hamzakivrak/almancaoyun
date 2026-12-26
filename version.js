@@ -1,2 +1,2 @@
 /* Her yayında bu sayıyı artır; telefonlar yeni sürümü buradan anlar. */
-self.VER = 29;
+self.VER = 30;
