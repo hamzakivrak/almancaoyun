@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0a4da2">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 #ui{position:fixed;left:0;top:0;width:100%;height:100%;transform-origin:0 0;pointer-events:none}#ui>#menu,#ui>#exam,#ui>#title{pointer-events:auto}
 :root{color-scheme:only light;--vh:1vh;--map:110px;--blau:#0a4da2;--tief:#07336d;--gelb:#ffd200;--rot:#c1121c;--gruen:#0c7a43;--ink:#10151c;--k:1}
@@ -171,6 +171,26 @@ html.hoch #sub{left:0;right:0;bottom:calc(var(--u)*49.5);width:fit-content;max-w
 </form></div>
 
 </div>
+<script>
+/* açılış bekçisi: dosya inmezse ya da 3B açılmazsa ekranda takılı kalmaz, kendini onarır, olmazsa söyler. Kayıtlara dokunmaz. */
+(function () {
+  var st = document.getElementById('start'), t0 = Date.now(), fehlt = '', fehler = '', n = 0, ende = 0, box, KEY = 'neustadt-acilis', zahl = 0;
+  try { zahl = +sessionStorage.getItem(KEY) || 0; } catch (e) { }
+  function merk(v) { try { sessionStorage.setItem(KEY, v); } catch (e) { } }
+  function sag(t, knopf) { if (!box) { box = document.createElement('div'); box.id = 'acilis'; box.setAttribute('role', 'status'); box.setAttribute('data-roh', ''); box.style.cssText = 'margin:0 0 14px;font-weight:700;line-height:1.35'; st.after(box); } box.textContent = t; if (knopf) { var b = document.createElement('button'); b.type = 'button'; b.className = 'go'; b.style.marginTop = '10px'; b.textContent = 'Yeniden dene'; b.onclick = function () { b.disabled = true; merk(0); neu(1); }; box.append(b); } }
+  function neu(tief) { var los = function () { location.reload(); }; if (!tief || !window.caches || !navigator.serviceWorker) return los(); /* yalnız internet varsa program dosyaları baştan iner, modeller ve ilerleme kalır */
+    var uhr = setTimeout(los, 12000); fetch('version.js?neu' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return caches.keys(); }).then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('neustadt-v') === 0; }).map(function (x) { return caches.delete(x); })); }).then(function () { return navigator.serviceWorker.getRegistrations(); }).then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }).catch(function () { }).then(function () { clearTimeout(uhr); los(); }); }
+  addEventListener('error', function (e) { var z = e.target; if (z && z.tagName === 'SCRIPT') { if (z.src) fehlt = fehlt || z.src.split('/').pop().split('?')[0]; } else if (e.message && !fehler) fehler = e.message; }, true);
+  addEventListener('load', function (e) { if (e.target && e.target.tagName === 'SCRIPT') { n++; t0 = Date.now(); } }, true); /* süre, son inen dosyadan sayılır */
+  var uhr = setInterval(function () {
+    if (!st.disabled) { clearInterval(uhr); merk(0); if (box) box.remove(); return; } if (ende) return; var fertig = document.readyState !== 'loading', s = (Date.now() - t0) / 1000;
+    if (fertig && (fehlt || fehler)) { ende = 1; if (/webgl/i.test(fehler)) return sag('Tarayıcı 3B görüntüyü açamadı. Tarayıcıyı tamamen kapatıp yeniden aç. Düzelmezse cihazı yeniden başlat.', 1); if (zahl < 2) { merk(zahl + 1); sag('Bir dosya eksik geldi, yeniden deneniyor…'); return setTimeout(function () { neu(zahl > 0); }, 1200); } return sag('Oyun açılamadı. ' + (navigator.onLine === false ? 'İnternet yok görünüyor.' : 'İnternetini kontrol et.') + ' İlerlemen duruyor. (' + (fehlt || fehler).slice(0, 80) + ')', 1); }
+    if (fertig && s > 60) { ende = 1; return sag('Açılış çok uzun sürdü. İlerlemen duruyor.', 1); }
+    if (!fertig && s > 45) { ende = 1; return sag('Dosyalar inmiyor (' + n + ' / ' + document.scripts.length + '). İnternetini kontrol et.', 1); }
+    if (!fertig && s > 10) sag('Dosyalar iniyor, internet yavaş görünüyor… (' + n + ')');
+  }, 500);
+})();
+</script>
 <script src="vendor/three.min.js"></script>
 <script src="flott.js"></script>
 <script src="version.js"></script>

@@ -6,10 +6,10 @@ const MEDIA = 'karte/sat.jpg klang/schritt.bin models/tiere.bin vendor/three.min
 /* önce hepsini indir, hepsi tamamsa yaz */
 const fill = async (name, list) => { const R = await Promise.all(list.map(async u => { const r = await fetch(u, { cache: 'reload' }); if (!r.ok) throw new Error(u); return [u, r]; })); const c = await caches.open(name); await Promise.all(R.map(([u, r]) => c.put(u, r))); };
 const media = async () => { const c = await caches.open(MV), miss = []; for (const u of MEDIA) if (!await c.match(u)) miss.push(u); for (let i = 0; i < miss.length; i += 6) await fill(MV, miss.slice(i, i + 6)); };
-self.addEventListener('install', e => e.waitUntil(media().then(() => fill(V, CORE)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(media().then(() => fill(V, CORE)).then(async () => { /* açılmakta olan sayfa eski dosyalarını bitirsin, sürümler karışmasın */ if ((await self.clients.matchAll({ includeUncontrolled: true })).length) await new Promise(r => setTimeout(r, 12000)); }).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('neustadt-') && x !== V && x !== MV).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('message', e => { if (e.data === 'refresh') e.waitUntil(fill(V, CORE).then(() => e.ports[0].postMessage(1), () => e.ports[0].postMessage(0))); });
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || u.search.startsWith('?neu')) return; const own = u.origin === location.origin, font = /fonts\.(googleapis|gstatic)\.com$/.test(u.host); if (!own && !font) return;
-  e.respondWith((async () => { const hit = await caches.match(q, { ignoreSearch: own }) || q.mode === 'navigate' && await caches.match('index.html'); if (hit) return hit; const r = await fetch(q); if (font && (r.ok || r.type === 'opaque')) { const c = r.clone(); caches.open(MV).then(k => k.put(q, c)); } return r; })());
+  e.respondWith((async () => { const hit = await caches.match(q, { ignoreSearch: own }) || q.mode === 'navigate' && await caches.match('index.html'); if (hit) return hit; const r = await fetch(q).catch(async x => { if (!own) throw x; await new Promise(k => setTimeout(k, 800)); return fetch(q.url, { cache: 'reload' }); }); if (font && (r.ok || r.type === 'opaque')) { const c = r.clone(); caches.open(MV).then(k => k.put(q, c)); } return r; })());
 });
