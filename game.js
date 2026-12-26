@@ -219,7 +219,7 @@ function resize() { fitUI(); R.setPixelRatio(pr); R.setSize(innerWidth, innerHei
 
 /* ---------- Oyuncu ve dünya nesneleri ---------- */
 let started = 0, busy = 0, T = 0, slow = 1; const want = { n: 0, t: 0, away: 0 };
-const paused = () => sheetOn || !$('menu').hidden || !$('exam').hidden || !started;
+let pauseOn = 0; const paused = () => sheetOn || pauseOn || !$('menu').hidden || !$('exam').hidden || !started;
 const P = { x: PLACES.bahnhof.m.x + 2, z: PLACES.bahnhof.m.z + 4, h: Math.PI, v: 0, car: null, body: null }; if (S.pos) { P.x = S.pos[0]; P.z = S.pos[1]; }
 const me = P.body = new Person({ f: 0, top: '#2b4a6b', hair: 'black', leg: '#2b3548', bag: 'brown', skin: '#dcaa84', model: 'player' }); scene.add(me.o); me.x = P.x; me.z = P.z;
 const cars = [], peds = [], npcs = {}, CC = ['#8f1d22', '#1f3f74', '#d9dadb', '#22252a', '#8d949b', '#2b5b45', '#c9a227', '#6b2f1f', '#3c6d8f'];
