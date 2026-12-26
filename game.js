@@ -223,9 +223,9 @@ let pauseOn = 0; const paused = () => sheetOn || pauseOn || !$('menu').hidden ||
 const P = { x: PLACES.bahnhof.m.x + 2, z: PLACES.bahnhof.m.z + 4, h: Math.PI, v: 0, car: null, body: null }; if (S.pos) { P.x = S.pos[0]; P.z = S.pos[1]; }
 const me = P.body = new Person({ f: 0, top: '#2b4a6b', hair: 'black', leg: '#2b3548', bag: 'brown', skin: '#dcaa84', model: 'player' }); scene.add(me.o); me.x = P.x; me.z = P.z;
 const cars = [], peds = [], npcs = {}, CC = ['#8f1d22', '#1f3f74', '#d9dadb', '#22252a', '#8d949b', '#2b5b45', '#c9a227', '#6b2f1f', '#3c6d8f'];
-const mkCar = (t, c, s) => { const k = new Car(t, c, s); scene.add(k.o); cars.push(k); return k; };
-let myCar = null; const CAROL = { kompakt: '#8f1d22', kombi: '#1f3f74', bulli: '#c9a227', limo: '#22252a', sport: '#e0b52c' };
-function setMyCar() { if (myCar) { if (P.car === myCar) return; scene.remove(myCar.o); cars.splice(cars.indexOf(myCar), 1); } myCar = mkCar(S.car, S.frei && S.frei.gold ? '#d9a514' : CAROL[S.car]); myCar.mine = 1; myCar.free = 1; }
+const mkCar = (t, c, s) => { if (!CARS[t]) t = 'kompakt'; c = c || CAROL[t] || '#8f1d22'; const k = new Car(t, c, s); scene.add(k.o); cars.push(k); return k; };
+let myCar = null; const CAROL = { kompakt: '#8f1d22', kombi: '#1f3f74', bulli: '#c9a227', limo: '#22252a', sport: '#e0b52c', suv: '#2f5d4a', van: '#d9dcdd', elektro: '#3a8fc4' };
+function setMyCar() { if (myCar) { if (P.car === myCar) return; scene.remove(myCar.o); cars.splice(cars.indexOf(myCar), 1); } if (!CARS[S.car]) S.car = 'kompakt'; myCar = mkCar(S.car, S.frei && S.frei.gold ? '#d9a514' : CAROL[S.car]); myCar.mine = 1; myCar.free = 1; }
 function parkNear(k, p) { k.x = p.x + 6; k.z = p.z + 32 - 5.4; k.h = -Math.PI / 2; k.v = k.vx = k.vz = 0; k.ai = null; k.o.position.y = 0; for (const c of cars) if (c !== k && c.parked && Math.hypot(c.x - k.x, c.z - k.z) < 6) { c.x = 999; c.gone = 1; } }
 for (let i = 0; i < 38; i++) { const k = mkCar(pick(['kompakt', 'kombi', 'limo', 'bulli', 'kompakt', 'sport', 'suv', 'van', 'elektro', 'suv']), pick(CC)), a = Math.floor(rnd(N)), b = Math.floor(rnd(N - 1)), s = rnd() < .5 ? 1 : -1, o = rnd(-14, 14); k.parked = 1; if (rnd() < .5) { k.x = NODE(a) + s * 5.7; k.z = BC(b) + o; k.h = s > 0 ? Math.PI : 0; } else { k.z = NODE(a) + s * 5.7; k.x = BC(b) + o; k.h = s > 0 ? Math.PI / 2 : -Math.PI / 2; } if (cars.some(c => c !== k && Math.hypot(c.x - k.x, c.z - k.z) < 6.5)) { k.x = 999; k.gone = 1; } }
 /* yol ağı */
