@@ -179,7 +179,7 @@ async function ask(who, de, tr, o, why, it) { // doğruyu bulana kadar
 }
 
 /* ---------- 3B sahne ---------- */
-const mobile = matchMedia('(pointer:coarse)').matches, R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' });
+const mobile = matchMedia('(pointer:coarse)').matches, R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: (() => { try { return S.set.q !== 'low' && !(JSON.parse(localStorage.getItem('neustadt-leistung') || '{}').s >= 4); } catch (e) { return true; } })(), powerPreference: 'high-performance' });
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, .15, 1400); scene.fog = new THREE.Fog(0xbfd3e4, 120, 620);
 const sun = new THREE.DirectionalLight(0xffffff, 3), hemi = new THREE.HemisphereLight(0xbfd8f2, 0x6a6458, .8); sun.castShadow = true; sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; const sc = sun.shadow.camera; sc.left = sc.bottom = -62; sc.right = sc.top = 62; sc.far = 320; scene.add(sun, sun.target, hemi);
@@ -469,7 +469,7 @@ let lbl = '', lblB = '', lblC = ''; function frame(now) {
   if (auto && started && !document.hidden) { ftA = lerp(ftA, raw * 1000, .03); if (++fr % 90 === 0) { if (ftA > 30 && W.post && W.post.st > 2 && W.post.less()) ftA = 22; else if (ftA > 32 && pr <= .76 / UIZ && W.post && W.post.aus()) ftA = 22; else if (ftA > 30 && pr > .75 / UIZ) { pr = Math.max(.75 / UIZ, pr * .85); resize(); if (pr * UIZ < 1.05 && sun.shadow.mapSize.x > 1024) { sun.shadow.mapSize.set(1024, 1024); sun.shadow.map && sun.shadow.map.dispose(); sun.shadow.map = null; } } } } else fr++;
 }
 function tick(raw) {
-  dtG = paused() ? 0 : Math.min(.05, raw) * slow; if (started && dtG) { world(dtG); context(); } else if (!started) { T += raw; for (const k of traffic) { aiCar(k, raw, null, k.ai.v); k.sync(raw); } } else if (sheetOn) { me.v = 0; me.sync(raw); for (const w in npcs) if (npcs[w].on) npcs[w].sync(raw); tickAbort(); }
+  dtG = paused() ? 0 : Math.min(.1, raw) * slow; if (started && dtG) { if (dtG > .05) { world(dtG / 2); world(dtG / 2); } else world(dtG); context(); } else if (!started) { T += raw; for (const k of traffic) { aiCar(k, raw, null, k.ai.v); k.sync(raw); } } else if (sheetOn) { me.v = 0; me.sync(raw); for (const w in npcs) if (npcs[w].on) npcs[w].sync(raw); tickAbort(); }
   daylight(paused() ? (started ? 0 : raw * .2) : dtG); camera(Math.min(.05, raw)); sky.position.copy(cam.position); sky.material.uniforms = skyU;
   if (started) { if (fr % 3 === 0) mini(); if (fr % 2 === 0) tagTick(); const l = act ? act.l : ''; if (l !== lbl) { lbl = l; $('bA').textContent = l; $('bA').classList.toggle('idle', !l); } const bb = P.car ? P.car.fly ? 'Yüksel' : 'Turbo' : 'Koş', cc = repeat ? 'Tekrar' : 'Korna'; if (lblB !== bb) $('bB').textContent = lblB = bb; if (lblC !== cc) $('bC').textContent = lblC = cc; $('bC').style.visibility = P.car && !P.car.fly && !P.car.auto || repeat ? '' : 'hidden'; if (engine && !W.klang && S.set.fx) { const lt = P.car && !P.car.r && !P.car.fly && !paused(), v = lt ? Math.abs(P.car.v) : 0, g = lt ? .035 + v * .0009 : 0, f = 48 + (v % 11) * 5.5 + v * 1.7, t = AC.currentTime; engine.g.gain.setTargetAtTime(g, t, .08); engine.a.frequency.setTargetAtTime(f, t, .05); engine.b.frequency.setTargetAtTime(f / 2, t, .05); engine.f.frequency.setTargetAtTime(230 + v * 17, t, .1); } }
 }
