@@ -2,7 +2,7 @@
 {
   const kind = k => W.scan.filter(m => m.userData.kind === k), low = () => S.set.q === 'low', cap = low() ? 1024 : mobile && S.set.q !== 'high' ? 1536 : 2048, maxA = Math.min(8, R.capabilities.getMaxAnisotropy());
   const bild = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'tex/' + u + '.webp'; });
-  const T = async (u, srgb, rep, lim = cap) => { let i = await bild(u); if (i.width > lim) { const c = document.createElement('canvas'); c.width = c.height = lim; c.getContext('2d').drawImage(i, 0, 0, lim, lim); i = c; } const t = new THREE.Texture(i); if (srgb) t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rep) t.repeat.set(rep, rep); t.anisotropy = maxA; t.needsUpdate = true; return t; };
+  const T = async (u, srgb, rep, lim = cap) => { let i = await bild(u); if (i.width > lim) { const c = document.createElement('canvas'); c.width = c.height = lim; c.getContext('2d', { willReadFrequently: true }).drawImage(i, 0, 0, lim, lim); i = c; } const t = new THREE.Texture(i); if (srgb) t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rep) t.repeat.set(rep, rep); t.anisotropy = maxA; t.needsUpdate = true; return t; };
   const weg = (m, L) => L.forEach(k => { if (m[k]) { m[k].dispose(); m[k] = null; } });
   /* iri ölçekli değişim: aynı karo tekrar tekrar görünmesin */
   const makro = (m, f, a) => { m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\n{float q=texture2D(map,vUv*${f}).g,w=texture2D(map,vUv*${(f * .37).toFixed(5)}+.31).g;diffuseColor.rgb*=1.+${a.toFixed(2)}*(q+w-2.*texture2D(map,vUv,9.).g);}`); }; m.customProgramCacheKey = () => 'mk' + f + a; };
