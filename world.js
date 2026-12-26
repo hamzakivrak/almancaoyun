@@ -133,7 +133,7 @@ function collide(o, r) {
 let groundY = (x, z) => { if (W.in) return W.cur && W.cur.hy ? W.cur.hy(x - W.cur.ox, z) : 0; if (W.schw && z < -260 && Math.abs(x - W.schw[0]) < 2.5 && Math.abs(z - W.schw[1]) < 2.5) return 0; const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : z < -270 ? Math.max(brY(x, z), podY(x, z)) : z > 448 ? podY(x, z) || meerY(z) : 0; };
 
 function signMesh(text, w, h, bg = '#0a4da2', fg = '#fff') {
-  const c = cv(1024, Math.round(1024 * h / w), (g, W1, H) => { g.fillStyle = bg; g.fillRect(0, 0, W1, H); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = H * .74; do { g.font = `800 ${s}px "Barlow Semi Condensed",Arial`; s *= .94; } while (g.measureText(text).width > W1 * .93); g.fillText(text, W1 / 2, H * .54); });
+  const PX = matchMedia('(pointer:coarse)').matches ? 512 : 1024, c = cv(PX, Math.round(PX * h / w), (g, W1, H) => { g.fillStyle = bg; g.fillRect(0, 0, W1, H); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = H * .74; do { g.font = `800 ${s}px "Barlow Semi Condensed",Arial`; s *= .94; } while (g.measureText(text).width > W1 * .93); g.fillText(text, W1 / 2, H * .54); });
   const t = tex(c, 1, 0), m = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: .12, roughness: .5 }); m.userData.sign = 1; W.nightMats.push(m); return new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
 }
 /* yaprak kartlı ağaç: binlerce yaprak tek dokudan, normaller dışa bakar */
