@@ -106,7 +106,7 @@ punch = function () {
   if (this.eatT > 0 && H) { this.eatT -= dt; if (!this.dri) { const u = (2.4 - this.eatT) / .8 % 1, k = key(u, [[0, 0], [.35, 1], [.6, 1], [1, 0]]); aim(H, 23, 24, lerp(-.16, -.2, k), lerp(-.9, -.62, k), lerp(.34, .78, k), 1); aim(H, 24, 25, lerp(.3, .42, k), lerp(.12, .88, k), lerp(1, -.2, k), 1); aim(H, 25, 28, lerp(.2, .5, k), lerp(.1, .55, k), lerp(1, -.6, k), .9); turn(H, 4, 1, 0, 0, .14 * k); H.bones[6].quaternion.multiply(_qc.setFromEuler(_e.set(0, 0, k > .9 ? Math.abs(Math.sin(this.eatT * 14)) * .1 : 0))); } }
   if (this.dress > 0 && H) { this.dress -= dt; const k = Math.sin(clamp(1 - this.dress / .9, 0, 1) * Math.PI); for (const [a, b, c, s] of [[10, 11, 12, 1], [23, 24, 25, -1]]) { if (this.dressH) { aim(H, a, b, s * .7, .25, .5, k); aim(H, b, c, s * -.45, .85, -.1, k); } else { aim(H, a, b, s * .35, -.8, .4, k); aim(H, b, c, s * -.75, .35, .5, k); } } }
   if (this.gibT > 0 && H) { this.gibT -= dt; const k = Math.sin(clamp(1 - this.gibT / .9, 0, 1) * Math.PI); aim(H, 23, 24, -.05, -.35, .95, k); aim(H, 24, 25, .08, .06, 1, k); }
-  if (this.seat && this.seat.lie) { o.rotation.x = -Math.PI / 2; o.position.y = this.seat.y + .1; }
+  if (this.seat && this.seat.lie) { o.rotation.x = -Math.PI / 2; o.position.y = this.seat.y + .1 + (W.in ? groundY(this.x, this.z) : 0); }
   if (this === me) dressMe();
 }; }
 /* ---------- yeme içme ---------- */

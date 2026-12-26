@@ -3,7 +3,7 @@ const ZUR = { i: 0, N: 8, exT: 0, d: document.createElement('div') }; ZUR.d.hidd
 const zurSag = t => { ZUR.d.textContent = t; ZUR.d.hidden = false; clearTimeout(ZUR.t); ZUR.t = setTimeout(() => ZUR.d.hidden = true, 2600); };
 /* bir katman kapandıysa true */
 function zurueck() {
-  if (pauseOn) { pauseZu(); return true; }
+  if (pauseOn) { pauseZu(); return true; } if (zurueck0()) return true;
   if (!gB.hidden) { hideG(); return true; } if (!fotoE.hidden) { fotoE.hidden = true; return true; }
   const c = $('zch'); if (!c.hidden) { if (c.classList.contains('s')) zUnten(); else { const x = c.querySelector('[data-x]'); x ? x.click() : c.hidden = true; } return true; }
   if (zF) { zFilmZu(); return true; }

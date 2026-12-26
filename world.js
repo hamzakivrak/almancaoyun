@@ -115,21 +115,22 @@ function rectAdd(x0, x1, z0, z1, pod = 0) { const c = v => Math.floor(v / SP + H
 const PODEST = []; function podAdd(x0, x1, z0, z1, h) { PODEST.push([x0, x1, z0, z1, h]); rectAdd(x0, x1, z0, z1, 1); }
 const podY = (x, z) => { let y = 0; for (const p of PODEST) if (x > p[0] && x < p[1] && z > p[2] && z < p[3]) y = Math.max(y, typeof p[4] === 'function' ? p[4](x, z) : p[4]); return y; };
 /* yuvarlak engel: ağaç gövdesi, su; değdiği her hücreye yazılır */
-function circAdd(x, z, r) { const c = v => Math.floor(v / SP + HALF), e = r + 1.5; for (let i = c(x - e); i <= c(x + e); i++) for (let j = c(z - e); j <= c(z + e); j++) (W.circs[i + ',' + j] = W.circs[i + ',' + j] || []).push([x, z, r]); }
+function circAdd(x, z, r, w = 0) { /* w: 1 su, yaya geçer; 2 köprü ayağı, yüzen geçer */ const c = v => Math.floor(v / SP + HALF), e = r + 1.5; for (let i = c(x - e); i <= c(x + e); i++) for (let j = c(z - e); j <= c(z + e); j++) (W.circs[i + ',' + j] = W.circs[i + ',' + j] || []).push([x, z, r, w]); }
 /* çember–dikdörtgen: köşelerde kayarak geçer, takılmaz */
 function collide(o, r) {
   if (W.in) return inCollide(o, r);
+  if (o.dk > .5 && r < .5) r = .22; /* eğilen dar aralıktan geçer */
   let hit = 0; const i = Math.floor(o.x / SP + HALF), j = Math.floor(o.z / SP + HALF), L = W.rects[i + ',' + j];
   if (L) for (let pass = 0; pass < 2; pass++) for (const [a, b, c, d, pod] of L) { if (pod && r < .5) continue;
     const px = clamp(o.x, a, b), pz = clamp(o.z, c, d); let dx = o.x - px, dz = o.z - pz; const q = dx * dx + dz * dz; if (q >= r * r) continue; hit = 1;
     if (q > 1e-6) { const l = Math.sqrt(q); o.x = px + dx / l * r; o.z = pz + dz / l * r; o.nx = dx / l; o.nz = dz / l; }
     else { const e = [o.x - a, b - o.x, o.z - c, d - o.z], m = e.indexOf(Math.min(...e)); if (m === 0) o.x = a - r; if (m === 1) o.x = b + r; if (m === 2) o.z = c - r; if (m === 3) o.z = d + r; o.nx = m === 0 ? -1 : m === 1 ? 1 : 0; o.nz = m === 2 ? -1 : m === 3 ? 1 : 0; }
   }
-  { const Q = W.circs[i + ',' + j]; if (Q) for (const [a, b, c] of Q) { const dx = o.x - a, dz = o.z - b, q = dx * dx + dz * dz, m = c + r; if (q >= m * m) continue; const l = Math.sqrt(q) || 1; hit = 1; o.x = a + dx / l * m; o.z = b + dz / l * m; o.nx = dx / l; o.nz = dz / l; } }
+  { const Q = W.circs[i + ',' + j]; if (Q) for (const [a, b, c, w] of Q) { if (w === 1 && r < .5 || w === 2 && o.swm > .3) continue; const dx = o.x - a, dz = o.z - b, q = dx * dx + dz * dz, m = c + r; if (q >= m * m) continue; const l = Math.sqrt(q) || 1; hit = 1; o.x = a + dx / l * m; o.z = b + dz / l * m; o.nx = dx / l; o.nz = dz / l; } }
   const L2 = GRENZE; for (const k of ['x', 'z']) if (k === 'z' && o.z > 0 ? o.z > (r < 1 ? 660 : 468) : Math.abs(o[k]) > L2) { if (k === 'z' && o.z > 0) { o.z = r < 1 ? 660 : 468; hit = 1; o.nx = 0; o.nz = -1; continue; } o[k] = Math.sign(o[k]) * L2; hit = 1; o.nx = k === 'x' ? -Math.sign(o.x) : 0; o.nz = k === 'z' ? -Math.sign(o.z) : 0; }
   return hit;
 }
-const groundY = (x, z) => { if (W.in) return 0; const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : z < -270 ? Math.max(brY(x, z), podY(x, z)) : z > 448 ? podY(x, z) || meerY(z) : 0; };
+const groundY = (x, z) => { if (W.in) return W.cur && W.cur.hy ? W.cur.hy(x - W.cur.ox, z) : 0; if (W.schw && z < -260 && Math.abs(x - W.schw[0]) < 2.5 && Math.abs(z - W.schw[1]) < 2.5) return 0; const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : z < -270 ? Math.max(brY(x, z), podY(x, z)) : z > 448 ? podY(x, z) || meerY(z) : 0; };
 
 function signMesh(text, w, h, bg = '#0a4da2', fg = '#fff') {
   const c = cv(1024, Math.round(1024 * h / w), (g, W1, H) => { g.fillStyle = bg; g.fillRect(0, 0, W1, H); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = H * .74; do { g.font = `800 ${s}px "Barlow Semi Condensed",Arial`; s *= .94; } while (g.measureText(text).width > W1 * .93); g.fillText(text, W1 / 2, H * .54); });

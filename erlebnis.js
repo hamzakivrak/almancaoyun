@@ -2,7 +2,7 @@
 /* ---------- akış ve dönüş ---------- */
 const RIDE = { on: 0 }; { UM.wm.wrapS = UM.wm.wrapT = THREE.RepeatWrapping; }
 const zugAt = (s, o) => { const C = UM.coast.c, L = UM.coast.L, u = ((s / L) % 1 + 1) % 1, p = C.getPointAt(u), d = C.getTangentAt(u); o.position.copy(p); o.position.y += .1; const M = new THREE.Matrix4().lookAt(new V3().addVectors(p, d), p, new V3(0, 1, 0)); o.quaternion.setFromRotationMatrix(M); return d; };
-let zugS = 0, zugV = 4, erlT = 0, rauchL = null; const dMe = (x, z) => Math.hypot(x - P.x, z - P.z);
+let zugTick = null, zugS = 0, zugV = 4, erlT = 0, rauchL = null; const dMe = (x, z) => Math.hypot(x - P.x, z - P.z);
 { const L = []; for (const [x, y, z] of UM.rauch) for (let i = 0; i < 9; i++) L.push([x, y, z, i / 9]); const t = tex(cv(64, 64, g => { const G = g.createRadialGradient(32, 32, 0, 32, 32, 32); G.addColorStop(0, '#ffffffaa'); G.addColorStop(1, '#ffffff00'); g.fillStyle = G; g.fillRect(0, 0, 64, 64); }), 1, 0); rauchL = L.map(q => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, color: '#c9ccd0', transparent: true, opacity: .5, depthWrite: false })); s.q = q; scene.add(s); return s; }); }
 const setz = (o, x, z) => o.position.set(x, 0, z);
 function erlebnisTick(dt) {
@@ -13,7 +13,7 @@ function erlebnisTick(dt) {
   if (dMe(UM.park.x, UM.park.z) > 330 && !RIDE.on) return;
   const R1 = UM.rad, ra = t * .11, M = new THREE.Matrix4(); R1.m.rotation.z = -ra; for (let i = 0; i < 16; i++) { const a = ra + i * Math.PI / 8; R1.k.setMatrixAt(i, M.makeTranslation(R1.x + Math.sin(a) * R1.r, R1.h + Math.cos(a) * R1.r, R1.z)); } R1.k.instanceMatrix.needsUpdate = true;
   UM.kar.m.rotation.y = t * .55; UM.kar.pf.forEach((o, i) => o.position.y = .82 + Math.sin(t * 2.2 + i * 1.7) * .22); UM.kett.m.rotation.y = -t * .9; UM.kett.s.forEach(o => o.rotation.x = -.72 - Math.sin(t * .7) * .06); UM.schau.m.rotation.z = Math.sin(t * 1.15) * .95;
-  const y = UM.coast.c.getPointAt(((zugS / UM.coast.L) % 1 + 1) % 1).y; zugV = lerp(zugV, clamp(Math.sqrt(Math.max(9, 2 * 7.5 * (19 - y))), 4.5, 17), Math.min(1, dt * 1.4)); zugS += zugV * dt; UM.zug.forEach((o, i) => zugAt(zugS - i * 2.15, o));
+  zugTick(dt); /* rummel.js */
   UM.bulbM.color.setScalar(.7 + W.night * .5);
 }
 /* ---------- binmek ---------- */
@@ -55,7 +55,7 @@ const COCK = {}; function cockpit(col, sp1) {
   bx('die Motorhaube', -.36, -.43, 1.62, 1.46, .1, 1.35, col, .07, 0, 0, .08); for (const [x, a] of [[.16, .22], [-.62, .22]]) bx('der Scheibenwischer', x, -.2, .99, .52, .012, .014, '#0c0e10', 0, 0, a);
   if (sp1 === 'taxi') bx('das Taxameter', -.36, -.19, .7, .16, .07, .05, '#111');
   const vm1 = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62 }), m = new THREE.Mesh(g.build(), vm1); m.userData = { kind: 'in', tg: g.tg }; o.add(m); W.scan.push(m); m.frustumCulled = false;
-  const w = new Geo(); w.tag('das Lenkrad').add(new THREE.TorusGeometry(.185, .017, 8, 34), '#16181c'); w.tag('die Hupe|das Lenkrad').add(S, '#23262b', M4(0, 0, 0, .062, .05, .03)); w.tag('das Lenkrad'); for (const a of [0, Math.PI, Math.PI * 1.5]) w.add(rbox(.13, .03, .016, .006), '#2c3036', M4(Math.cos(a) * .11, Math.sin(a) * .11, 0, 1, 1, 1, 0, 0, a)); for (const e of [-1, 1]) { w.tag('die Hand|das Lenkrad').add(S, '#c48f69', M4(e * .19, .03, -.008, .024, .042, .026)); for (let i = 0; i < 4; i++) w.add(S, '#c48f69', M4(e * .176, .0 + i * .018, -.024, .02, .0095, .011)); w.tag('der Arm').add(new THREE.CylinderGeometry(.028, .05, .34, 10), '#23304a', M4(e * .225, -.08, -.19, 1, 1, 1, 1.25, 0, e * -.22)); }
+  const w = new Geo(); w.tag('das Lenkrad').add(new THREE.TorusGeometry(.185, .017, 8, 34), '#16181c'); w.tag('die Hupe|das Lenkrad').add(S, '#23262b', M4(0, 0, 0, .062, .05, .03)); w.tag('das Lenkrad'); for (const a of [0, Math.PI, Math.PI * 1.5]) w.add(rbox(.13, .03, .016, .006), '#2c3036', M4(Math.cos(a) * .11, Math.sin(a) * .11, 0, 1, 1, 1, 0, 0, a));
   const lw = new THREE.Group(), lm = new THREE.Mesh(w.build(), vm1); lm.userData = { kind: 'in', tg: w.tg }; lm.frustumCulled = false; W.scan.push(lm); lw.add(lm); lw.position.set(0, -.33, .46); lw.rotation.x = .42; o.add(lw);
   const c = cv(256, 128, () => { }), t = tex(c, 1, 0), tm = new THREE.Mesh(new THREE.PlaneGeometry(.23, .105), new THREE.MeshBasicMaterial({ map: t })); tm.position.set(0, -.158, .592); tm.rotation.set(-.3, Math.PI, 0, 'YXZ'); tm.userData = { kind: 'in', tg: [[0, 'der Tacho']] }; W.scan.push(tm); o.add(tm); o.visible = false; scene.add(o); return COCK[key] = { o, lw, c, t, v: -1 };
 }

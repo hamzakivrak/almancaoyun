@@ -23,6 +23,7 @@ function pauseAuf() {
     B('weiter', UT('Devam et', 'Continue'), '', 'v w') +
     B('auto', UT('Arabamı getir', 'Bring my car'), imAuto ? UT('Zaten arabandasın', 'You are in it') : fest ? UT('Şu an olmaz', 'Not right now') : '', '', imAuto || fest) +
     B('roller', UT('Scooter getir', 'Bring a scooter'), fest ? UT('Şu an olmaz', 'Not right now') : '', '', fest) +
+    B('heim', UT('Evime git', 'Go home'), W.in === 'heim' ? UT('Zaten evdesin', 'You are at home') : inJob ? UT('Önce işi bitir', 'Finish the mission first') : '', '', W.in === 'heim' || inJob) +
     B('karte', UT('Harita', 'Map')) + B('tel', UT('Telefon', 'Phone'), UT('Görevler, kelimeler', 'Missions, words')) +
     B('ton', stumm() ? UT('Sesi aç', 'Sound on') : UT('Sesi kapat', 'Mute')) + B('set', UT('Ayarlar', 'Settings')) +
     B('save', UT('Kaydet', 'Save')) + B('frei', UT('Sıkıştım', 'I am stuck'), UT('Beni yola çıkar', 'Put me on the street'), '', W.in && inJob) +
@@ -32,6 +33,7 @@ function pauseAuf() {
   const A = { weiter: pauseZu, karte: () => { pauseZu(); openMenu('karte'); }, tel: () => { pauseZu(); openMenu(); }, set: () => { pauseZu(); openMenu('set'); },
     auto: () => { pauseZu(); if (autoHolen()) { const m = Math.round(Math.hypot(myCar.x - me.x, myCar.z - me.z)); m > 25 ? pop(UT(`Araban ${m} metre ötede`, `Your car is ${m} metres away`), UT('Daha yakına gelemedi', 'It could not get closer')) : pop(UT('Araban yanında', 'Your car is here'), ''); } else pop(UT('Buraya araba gelemiyor', 'A car cannot get here'), UT('Yola doğru yürüyüp yine dene', 'Walk towards a road and try again')); },
     roller: () => { pauseZu(); if (RIDE.on) aussteigen(); if (me.seat) standUp(); rollerRuf(0); pop(UT('Scooter önünde', 'Your scooter is here'), ''); },
+    heim: () => { pauseZu(); heimGehen(); },
     ton: () => { stummSchalten(); malen(); sag(stumm() ? UT('Bütün sesler kapalı', 'All sound is off') : UT('Sesler açık', 'Sound is on')); },
     save: () => { S.pos = W.in ? [W.back.x, W.back.z] : [P.x, P.z]; save(); sag(UT('Kaydedildi. Oyun ayrıca kendisi de sürekli kaydeder.', 'Saved. The game also saves by itself all the time.')); },
     frei: () => { pauseZu(); retten(); }, ab: () => { pauseZu(); abort(); },
