@@ -1,0 +1,22 @@
+/* Gerçek camlar. Dışarıdan: her pencerenin arkasında derinliği olan bir oda. İçeriden: camın arkasında o an sokakta ne varsa o. */
+const GL_ODA = `
+float gH(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+float gBox(vec3 o,vec3 d,vec3 a,vec3 b,out vec3 n){vec3 i=1./d,t0=(a-o)*i,t1=(b-o)*i,m=min(t0,t1),M=max(t0,t1);float x=max(m.x,max(m.y,m.z)),y=min(M.x,min(M.y,M.z));n=step(vec3(x),m)*-sign(d);return x<y&&x>0.?x:1e5;}
+vec4 gOda(vec2 uv,vec3 d,float gx0,float gx1,float gy0,float gy1,vec3 wo){vec2 c=floor(uv*4.),f=fract(uv*4.);const vec3 R=vec3(3.4,3.2,4.2);vec3 id=vec3(c,floor(wo.x*.07)+floor(wo.z*.07)*7.+floor(wo.y/12.8)*31.);float h=gH(id+3.1),h2=gH(id+17.7),h3=gH(id+41.3);vec3 p=vec3(f*R.xy,0.);d=normalize(d);d.z=max(d.z,.03);vec3 s=sign(d)+step(abs(d),vec3(1e-5));d=s*max(abs(d),vec3(1e-4));
+vec3 t=(step(0.,d)*R-p)/d;float k=min(t.x,min(t.y,t.z));vec3 q=p+d*k,wa=mix(mix(vec3(.80,.70,.54),vec3(.62,.70,.72),step(.4,h)),vec3(.78,.60,.52),step(.78,h)),col;float ao=1.;
+if(k==t.y){if(d.y<0.){col=mix(vec3(.36,.22,.12),vec3(.45,.36,.27),step(.5,h2))*(.8+.2*step(.08,fract(q.x*5.)));}else{col=vec3(.86,.84,.79);col+=vec3(1.4,1.2,.8)*smoothstep(.4,.24,length(q.xz-vec2(1.7,2.)));}}
+else if(k==t.x){col=wa*.82;float b=step(abs(q.z-2.4),.55)*step(abs(q.y-1.75),.38);col=mix(col,mix(vec3(.75,.35,.2),vec3(.2,.4,.55),h3),b*step(.35,h2));}
+else{col=wa;float X=q.x-mix(.9,2.5,h3);float tu=step(abs(X),.42)*step(q.y,2.05);col=mix(col,vec3(.42,.27,.16),tu*step(h2,.55));float re=step(abs(X),.62)*step(q.y,2.1)*step(.55,h2);float br=fract(q.y*2.6);vec3 bu=.25+.6*vec3(gH(vec3(floor(q.x*14.),floor(q.y*2.6),1.)+id),gH(vec3(floor(q.x*14.),floor(q.y*2.6),2.)+id),gH(vec3(floor(q.x*14.),floor(q.y*2.6),3.)+id));col=mix(col,br<.12?vec3(.3,.18,.1):br<.75?bu:vec3(.12,.08,.05),re);}
+vec3 n;float T=k;vec3 a=vec3(.35+h2*.9,0.,1.7+h*.5);float g=gBox(p,d,a,a+vec3(1.45,.44,.75),n);vec3 so=mix(vec3(.24,.40,.44),vec3(.5,.2,.18),step(.5,h3));if(g<T){T=g;col=so*(.7+.35*n.y);}g=gBox(p,d,a+vec3(0.,.4,.52),a+vec3(1.45,.9,.78),n);if(g<T){T=g;col=so*(.62+.35*n.y);}
+g=gBox(p,d,vec3(2.55,0.,2.6),vec3(2.95,.4,3.),n);if(g<T){T=g;col=vec3(.6,.3,.18)*(.7+.3*n.y);}g=gBox(p,d,vec3(2.45,.4,2.5),vec3(3.05,1.35,3.1),n);if(g<T&&h>.3){vec3 w=p+d*g;if(gH(floor(w*11.)+id)>.35){T=g;col=vec3(.16,.34,.13)*(.6+.8*gH(floor(w*17.)));}}
+vec3 e=p+d*T;col*=.55+.45*smoothstep(4.4,.4,e.z);col*=.8+.2*smoothstep(0.,.35,min(e.y,min(e.x,3.4-e.x)));
+float zv=.12,xv=(p+d*(zv/d.z)).x/3.4,cu=.05+.13*h3,vo=(1.-smoothstep(gx0+cu,gx0+cu+.006,xv))+smoothstep(gx1-cu-.006,gx1-cu,xv);if(h2>.22){float fa=.72+.28*sin(xv*150.);col=mix(col,mix(vec3(.92,.88,.80),mix(vec3(.55,.25,.22),vec3(.3,.42,.55),h),step(.6,h3))*fa,clamp(vo,0.,1.));}
+return vec4(col,step(.5,gH(id+7.7)));}`;
+function fensterTiefe(m, st) {
+  const B = 128, x0 = st === 3 ? 6 / B : 38 / B, x1 = st === 3 ? 122 / B : 90 / B, y1 = 1 - (st === 3 ? 18 : 24) / B, y0 = 1 - (st === 3 ? 106 : 100) / B, F = v => v.toFixed(4); m.extensions = { derivatives: true };
+  m.onBeforeCompile = s => { s.uniforms.gN = skyU.night; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 gW,gV;').replace('#include <begin_vertex>', '#include <begin_vertex>\ngW=(modelMatrix*vec4(position,1.)).xyz;gV=normal;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 gW,gV;uniform float gN;vec4 gR=vec4(0.);float gM=0.;\n${GL_ODA}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>\n{vec3 q=gW-cameraPosition,N=normalize(gV),t=vec3(N.z,0.,-N.x);float L=length(q);vec2 px=vec2(dot(dFdx(gW),t),dot(dFdy(gW),t)),pu=vec2(dFdx(vUv.x),dFdy(vUv.x));float ms=length(px)/max(length(pu),1e-7);gM=(1.-smoothstep(.2,.6,texture2D(roughnessMap,vUv).g))*(1.-smoothstep(90.,150.,L))*step(ms,26.)*step(abs(N.y),.5);if(gM>.01){gR=gOda(vUv,vec3(dot(q,t),q.y,-dot(q,N)),${F(x0)},${F(x1)},${F(y0)},${F(y1)},gW-N*2.);diffuseColor.rgb=mix(diffuseColor.rgb,gR.rgb*.10,gM);}}`)
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 l=gR.rgb*gR.rgb;vec3 c=mix(gR.rgb,l,.35);totalEmissiveRadiance=mix(totalEmissiveRadiance,c*(.30*(1.-gN)+gN*mix(.025,.72,gR.a)*vec3(1.,.84,.6)),gM);}')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.06,gM);'); };
+  m.customProgramCacheKey = () => 'tiefe' + st; }

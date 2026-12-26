@@ -86,13 +86,13 @@ function facade(style) { // 4 pencere x 4 kat, 512x512; renk, pürüz/kabartma, 
       if (Math.random() < .5 && style !== 3) { g.fillStyle = '#ffffff55'; g.fillRect(wx, wy, 11, wh); g.fillRect(wx + ww - 11, wy, 11, wh); }
       R.fillStyle = '#1c1c1c'; R.fillRect(wx, wy, ww, wh);
       if (Math.random() < .48) { E.fillStyle = pick(['#ffca74', '#ffdf9e', '#ffb655', '#e8edff']); E.globalAlpha = rnd(.45, 1); E.fillRect(wx, wy, ww, wh); E.globalAlpha = 1; }
-      g.fillStyle = style === 3 ? '#4a525a' : style === 2 ? '#5a3a24' : '#f6f4ee'; g.fillRect(wx + ww / 2 - 2, wy, 4, wh); g.fillRect(wx, wy + wh * .32, ww, 3); g.strokeStyle = g.fillStyle; g.lineWidth = 4; g.strokeRect(wx, wy, ww, wh);
+      g.fillStyle = style === 3 ? '#4a525a' : style === 2 ? '#5a3a24' : '#f6f4ee'; g.fillRect(wx + ww / 2 - 2, wy, 4, wh); g.fillRect(wx, wy + wh * .32, ww, 3); g.strokeStyle = g.fillStyle; g.lineWidth = 4; g.strokeRect(wx, wy, ww, wh); R.fillStyle = R.strokeStyle = '#fff'; R.fillRect(wx + ww / 2 - 2, wy, 4, wh); R.fillRect(wx, wy + wh * .32, ww, 3); R.lineWidth = 4; R.strokeRect(wx, wy, ww, wh);
       if (style === 2) { g.fillStyle = '#4a2f1e'; g.fillRect(x, y, B, 13); g.fillRect(x - 5, y, 11, B); g.fillRect(x + B - 6, y, 11, B); g.fillRect(x, y + 108, B, 9); g.fillRect(x + 26, y, 8, B); g.fillRect(x + 94, y, 8, B); g.strokeStyle = '#4a2f1e'; g.lineWidth = 8; g.beginPath(); if ((q + r) % 2) { g.moveTo(x + 4, y + 108); g.lineTo(x + 28, y + 12); } else { g.moveTo(x + 124, y + 108); g.lineTo(x + 100, y + 12); } g.stroke(); g.fillStyle = pick(['#b8323a', '#c94f6d', '#d8862e']); for (let i = 0; i < 9; i++) g.fillRect(wx + i * 6, wy + wh + rnd(-5, 1), 5, 6); }
       if (style === 0 && r % 2 && q % 2) { g.fillStyle = '#3a4046'; for (let i = 0; i < 17; i++) g.fillRect(wx - 16 + i * 5, wy + 48, 1.6, 34); g.fillRect(wx - 18, wy + 46, 88, 4); }
     }
     if (style < 2) { g.fillStyle = '#0000001c'; for (let r = 0; r < 4; r++) g.fillRect(0, r * B + 122, S, 3); }
   });
-  return new THREE.MeshStandardMaterial({ map: tex(c), roughnessMap: tex(ro, 0), bumpMap: tex(ro, 0), bumpScale: .06, emissiveMap: tex(em), emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, metalness: 0, roughness: .92 });
+  const m = new THREE.MeshStandardMaterial({ map: tex(c), roughnessMap: tex(ro, 0), bumpMap: tex(ro, 0), bumpScale: .06, emissiveMap: tex(em), emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, metalness: 0, roughness: .92 }); if (typeof fensterTiefe === 'function') fensterTiefe(m, style); return m;
 }
 /* tabela rengi = artikel: der mavi, die pembe (çoğul da), das yeşil */
 const ART = { der: '#0a4da2', die: '#c2186b', das: '#0c7a43' };
@@ -130,7 +130,7 @@ function collide(o, r) {
   const L2 = GRENZE; for (const k of ['x', 'z']) if (k === 'z' && o.z > 0 ? o.z > (r < 1 ? 660 : 468) : Math.abs(o[k]) > L2) { if (k === 'z' && o.z > 0) { o.z = r < 1 ? 660 : 468; hit = 1; o.nx = 0; o.nz = -1; continue; } o[k] = Math.sign(o[k]) * L2; hit = 1; o.nx = k === 'x' ? -Math.sign(o.x) : 0; o.nz = k === 'z' ? -Math.sign(o.z) : 0; }
   return hit;
 }
-const groundY = (x, z) => { if (W.in) return W.cur && W.cur.hy ? W.cur.hy(x - W.cur.ox, z) : 0; if (W.schw && z < -260 && Math.abs(x - W.schw[0]) < 2.5 && Math.abs(z - W.schw[1]) < 2.5) return 0; const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : z < -270 ? Math.max(brY(x, z), podY(x, z)) : z > 448 ? podY(x, z) || meerY(z) : 0; };
+let groundY = (x, z) => { if (W.in) return W.cur && W.cur.hy ? W.cur.hy(x - W.cur.ox, z) : 0; if (W.schw && z < -260 && Math.abs(x - W.schw[0]) < 2.5 && Math.abs(z - W.schw[1]) < 2.5) return 0; const f = v => { const m = ((v + HALF * SP) % SP + SP) % SP; return m > 7 && m < SP - 7; }; return Math.abs(x) < HALF * SP && Math.abs(z) < HALF * SP && f(x) && f(z) ? .16 : z < -270 ? Math.max(brY(x, z), podY(x, z)) : z > 448 ? podY(x, z) || meerY(z) : 0; };
 
 function signMesh(text, w, h, bg = '#0a4da2', fg = '#fff') {
   const c = cv(1024, Math.round(1024 * h / w), (g, W1, H) => { g.fillStyle = bg; g.fillRect(0, 0, W1, H); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = H * .74; do { g.font = `800 ${s}px "Barlow Semi Condensed",Arial`; s *= .94; } while (g.measureText(text).width > W1 * .93); g.fillText(text, W1 / 2, H * .54); });

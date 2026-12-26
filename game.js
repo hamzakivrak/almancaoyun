@@ -99,13 +99,13 @@ const micTxt = o => o === 1 ? 'Şimdi konuş' : o === 2 ? 'Bağlanıyor…' : o 
 /* cb(1): mikrofon açıldı, konuşulabilir. Kopma ve sessizlikte kendiliğinden yeniden dener. listen.err: son denemenin nedeni */
 let micEnd = 0; function listen(cb) {
   return new Promise(r => {
-    let done = 0, x = null, part = '', heard = 0, quietN = 0, netN = 0, tm = 0; const t0 = Date.now(), e = v => { if (done) return; done = 1; clearTimeout(cut); clearTimeout(tm); micEnd = Date.now(); try { x && x.abort(); } catch (q) { } r(v); }, cut = setTimeout(() => e(part ? [part] : []), 40000); listen.err = '';
+    let done = 0, x = null, part = '', heard = 0, quietN = 0, netN = 0, tm = 0; const t0 = Date.now(), e = v => { if (done) return; done = 1; clearTimeout(cut); clearTimeout(tm); micEnd = Date.now(); try { x && x.abort(); } catch (q) { } r(v); }, cut = setTimeout(() => e(part ? [part] : []), 40000); listen.err = ''; listen.conf = 0;
     const go = () => {
       if (done) return; let err = ''; try {
         x = new SR(); const me1 = x; x.lang = ZE ? 'en-GB' : 'de-DE'; x.maxAlternatives = 5; x.interimResults = true;
         /* bağlantı çoğu kez hemen kopar; yazı kısa bir beklemeden sonra çıkar ki boşuna konuşulmasın */
         x.onaudiostart = () => { clearTimeout(tm); tm = setTimeout(() => { if (!done && x === me1) cb && cb(1); }, netN ? 500 : 250); }; x.onspeechstart = () => { heard = 1; };
-        x.onresult = q => { const L = [...q.results], f = L.find(a => a.isFinal); heard = 1; if (f) e([...f].map(a => a.transcript).filter(Boolean)); else part = L.map(a => a[0].transcript).join(' ').trim() || part; };
+        x.onresult = q => { const L = [...q.results], f = L.find(a => a.isFinal); heard = 1; if (f) { listen.conf = f[0].confidence || 0; e([...f].map(a => a.transcript).filter(Boolean)); } else part = L.map(a => a[0].transcript).join(' ').trim() || part; };
         x.onerror = q => { err = q.error; }; x.onend = () => {
           if (done || x !== me1) return; clearTimeout(tm); micEnd = Date.now(); if (part) return e([part]); listen.err = err || (heard ? 'nomatch' : 'no-speech');
           if (err === 'not-allowed') { srOk = false; return e(null); }
@@ -410,7 +410,7 @@ const axis = () => [clamp(jx + (keys.d || keys.arrowright ? 1 : 0) - (keys.a || 
 /* ---------- Oyuncu fiziği ---------- */
 S.set.lenk = S.set.lenk || 1; let act = null, radioT = 0, lastBump = 0;
 function drive(k, dt) {
-  const c = k.c, [sx, sy] = axis(), turbo = boost > 0 || sprint || keys.shift; boost -= dt; const vm = c.vmax * (boost > 0 ? 1.35 : turbo ? 1 : .72), hand = keys[' '] || W.hand; let v = k.v;
+  const c = k.c, [sx, sy] = axis(), turbo = boost > 0 || sprint || !!keys.shift !== !!S.set.turbo; boost -= dt; const vm = c.vmax * (boost > 0 ? 1.35 : turbo ? 1 : .72), hand = keys[' '] || W.hand; let v = k.v;
   if (sy > .05) v += c.ac * sy * (1 - Math.max(0, v) / vm) * dt * (v < 0 ? 2.4 : boost > 0 ? 1.9 : 1); else if (sy < -.05) v += (v > .5 ? 24 : 7) * sy * dt; else v -= Math.sign(v) * Math.min(Math.abs(v), 3.2 * dt); if (v > vm) v -= 9 * dt; if (hand) v -= Math.sign(v) * Math.min(Math.abs(v), (keys[' '] ? 13 : 5) * dt); v = Math.max(v, -7);
   /* direksiyon: küçük çubuk hareketi az döndürür, hız arttıkça dönüş yumuşar, bırakınca kendi toplar */
   const lk = S.set.lenk || 1, av = Math.abs(v), sr0 = Math.max(0, Math.abs(sx) - .1) / .9, want1 = Math.sign(sx) * Math.pow(sr0, 1.55); k.st = k.st || 0; { const zu = Math.abs(want1) < Math.abs(k.st) || want1 * k.st < 0, m = dt * (zu ? 6.5 : lerp(4.2, 2.7, clamp(av / 28, 0, 1))) * lk; k.st += clamp(want1 - k.st, -m, m); }
