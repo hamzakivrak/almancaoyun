@@ -138,6 +138,8 @@ Bu cihazda Almanca ses bulunamadı. Telefonun metin okuma ayarından Almanca ses
 Oyundaki adın = Your name in the game
 Şehir kuruluyor… = Building the city…
 Trenden in = Get off the train
+Oyuna başla = Start the game
+Neden doğru? Kuralı göster = Why is it right? Show the rule
 Kaldığın yerden devam et = Continue
 Sol çubukla yürü ve sür, ekranı sürükleyip etrafa bak. Bir nesneye kısa dokun, Almanca adını gör. Bilgisayarda W A S D, E, Shift, Space. Menü için Esc, telefonda iki kez geri. = Walk and drive with the left stick, drag to look around. Tap an object to see its German name. On a computer: W A S D, E, Shift, Space. For the menu press Esc, or back twice on a phone.
 Sarı ışığa git ve göreve başla = Go to the yellow light to start the mission
