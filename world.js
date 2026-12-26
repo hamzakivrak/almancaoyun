@@ -34,7 +34,7 @@ const PLACES = {
   hotel: { b: [2, 0], de: 'das Hotel', tr: 'otel', sign: 'HOTEL', h: 22.4, col: '#ead9b8', aw: '#1c2f57' }
 };
 for (const k in PLACES) { const b = PLACES[k].b; b[0]++; b[1]++; } for (const k in NEU_P) { const [b, de, tr, sign, h, col, mod] = NEU_P[k]; PLACES[k] = { b, de, tr, sign, h, col, mod }; }
-const blockPlace = {};
+const blockPlace = {}, SPIELB = { '3,5': 0, '4,2': 1, '1,4': 2, '6,3': 3 }; /* evlerin yerine çocuk parkı yapılan adalar */
 for (const k in PLACES) { const p = PLACES[k]; p.k = k; p.x = BC(p.b[0]); p.z = BC(p.b[1]); p.m = { x: p.x, z: p.z + (p.open ? 15 : 13) }; blockPlace[p.b] = p; }
 
 /* --- Geometri biriktirici --- */
@@ -110,7 +110,7 @@ function shops() {
 }
 
 const W = { win: [], doors: [], in: null, scan: [], things: [], rects: {}, circs: {}, raum: [], night: 0, nightMats: [], envMats: [] };
-function rectAdd(x0, x1, z0, z1, pod = 0) { const c = v => Math.floor(v / SP + HALF), e = 1.5; for (let i = c(x0 - e); i <= c(x1 + e); i++) for (let j = c(z0 - e); j <= c(z1 + e); j++) (W.rects[i + ',' + j] = W.rects[i + ',' + j] || []).push([x0, x1, z0, z1, pod]); }
+function rectAdd(x0, x1, z0, z1, pod = 0) { if (rectAdd.aus) return; const c = v => Math.floor(v / SP + HALF), e = 1.5; for (let i = c(x0 - e); i <= c(x1 + e); i++) for (let j = c(z0 - e); j <= c(z1 + e); j++) (W.rects[i + ',' + j] = W.rects[i + ',' + j] || []).push([x0, x1, z0, z1, pod]); }
 /* üstüne çıkılan yerler: [x0, x1, z0, z1, yükseklik fonksiyonu]; yaya merdivenden çıkar, kenarından düşer, araba içinse duvardır */
 const PODEST = []; function podAdd(x0, x1, z0, z1, h) { PODEST.push([x0, x1, z0, z1, h]); rectAdd(x0, x1, z0, z1, 1); }
 const podY = (x, z) => { let y = 0; for (const p of PODEST) if (x > p[0] && x < p[1] && z > p[2] && z < p[3]) y = Math.max(y, typeof p[4] === 'function' ? p[4](x, z) : p[4]); return y; };
@@ -202,7 +202,10 @@ function buildCity(scene) {
       }
       continue;
     }
+    /* çocuk parkı: evler yine hesaplanır (şehrin geri kalanı aynı kalsın diye) ama çizilmez */
+    const spB = SPIELB[i + ',' + j] !== undefined, spG = spB ? [...F, SH, roof, plain, glass, ...Object.values(DISP), pave, mark, wg, raum, glas].map(g => [g, g.p.length, g.u.length, g.tg.length]) : 0, spL = spB ? [W.doors, W.raum, W.win].map(l => [l, l.length]) : 0; rectAdd.aus = spB;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const x0 = cx + a * 14 - 7 + .1, z0 = cz + b * 14 - 7 + .1, x1 = x0 + 13.8, z1 = z0 + 13.8; house(x0, x1, z0, z1, old); if (b === 1) shopFront(x0, x1, z0, z1, 's'); if (b === -1) shopFront(x0, x1, z0, z1, 'n'); if (a === 1) shopFront(x0, x1, z0, z1, 'e'); if (a === -1) shopFront(x0, x1, z0, z1, 'w'); }
+    if (spB) { rectAdd.aus = 0; for (const [g, n, u, t] of spG) { g.p.length = g.n.length = g.c.length = n; g.u.length = u; g.tg.length = t; } for (const [l, n] of spL) l.length = n; plain.tag('die Wiese'); plain.top(cx - 21.5, cx + 21.5, cz - 21.5, cz + 21.5, .19, LIN('#6f9a4d')); }
   }
   // yollar
   const E = HALF * SP + 11, asph = tex(cv(512, 512, g => { g.fillStyle = '#54585d'; g.fillRect(0, 0, 512, 512); noise(g, 512, 512, 26000, .22); g.strokeStyle = '#3b3e42'; g.lineWidth = 1.5; for (let i = 0; i < 9; i++) { g.beginPath(); let x = rnd(512), y = rnd(512); g.moveTo(x, y); for (let k = 0; k < 7; k++) g.lineTo(x += rnd(-40, 40), y += rnd(-40, 40)); g.stroke(); } })); asph.repeat.set(36, 36);

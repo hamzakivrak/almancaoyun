@@ -11,12 +11,11 @@ const RAMP = [], RL = 7, RW = 3.4, RH = 1.55; {
   const mt = W.vm.clone(); mt.side = THREE.DoubleSide; const m = inst(scene, g.build(), mt, RAMP.map(r => M4(r.x, .01, r.z, 1, 1, 1, 0, Math.atan2(r.dx, r.dz)))); m.userData = { kind: 'in', tg: [[0, 'die Rampe']] }; W.scan.push(m);
 }
 const rampY = (x, z) => { for (const r of RAMP) { const dx = x - r.x, dz = z - r.z, f = dx * r.dx + dz * r.dz, l = dx * r.dz - dz * r.dx; if (f > 0 && f < RL && Math.abs(l) < RW / 2 + .25) return f / RL * RH; } return 0; };
-/* ---------- fren izi ---------- */
-const SKN = 160, skid = new THREE.InstancedMesh(new THREE.PlaneGeometry(.2, .75).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x14161a, transparent: true, opacity: .42, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }), SKN); skid.frustumCulled = false; for (let i = 0; i < SKN; i++) skid.setMatrixAt(i, M4(0, -9, 0, .001)); scene.add(skid); let skI = 0, skT = 0;
+/* ---------- drift puanı (izler ve duman fahrt.js içinde) ---------- */
 let dPts = 0, dOff = 0; function driftTick(k, dt) {
-  const lat = Math.abs(k.vx * Math.cos(k.h) - k.vz * Math.sin(k.h)), on = lat > 2.6 && Math.abs(k.v) > 6 && !(k.y > 0);
-  if (on) { dOff = 0; dPts += lat * dt * 14; if (T > skT) { skT = T + .035; const a = Math.atan2(k.vx, k.vz), b = k.c.L / 2 - .75; for (const s of [-1, 1]) skid.setMatrixAt(skI++ % SKN, M4(k.x - Math.sin(k.h) * b + Math.cos(k.h) * s * .72, .03 + groundY(k.x, k.z), k.z - Math.cos(k.h) * b - Math.sin(k.h) * s * .72, 1, 1, 1, 0, a)); skid.instanceMatrix.needsUpdate = true; if (!W.klang) noiseN(.035, .07, 2600, 0); } }
-  else if (dPts && (dOff += dt) > .35) { const n = Math.round(dPts); dPts = 0; if (n >= 60) { const e = Math.min(5, 1 + n / 120 | 0), f = FR(), rec = n > (f.d || 0); if (rec) f.d = n; earn(e); const t = L3('Super Drift!', 'Super drift!', 'Süper drift!'); pop(t.z, `${n} ${UT('puan', 'points')}${rec ? UT(', rekor!', ', record!') : ''} +${e} €`); if (n > 160) speak(t.z, 'nina'); } }
+  const f = k.moto === 3 || k.r && !k.moto, lat = Math.abs(k.vx * Math.cos(k.h) - k.vz * Math.sin(k.h)), on = lat > (f ? .9 : 2.2) && Math.abs(k.v) > (f ? 2.5 : 6) && !(k.y > 0);
+  if (on) { dOff = 0; dPts += lat * dt * (f ? 34 : 14); if (!W.klang && T > (driftTick.t || 0)) { driftTick.t = T + .035; noiseN(.035, .07, 2600, 0); } }
+  else if (dPts && (dOff += dt) > .35) { const n = Math.round(dPts); dPts = 0; if (n >= 30) { const e = Math.min(5, 1 + n / 120 | 0), f = FR(), rec = n > (f.d || 0); if (rec) f.d = n; earn(e); const t = L3('Super Drift!', 'Super drift!', 'Süper drift!'); pop(t.z, `${n} ${UT('puan', 'points')}${rec ? UT(', rekor!', ', record!') : ''} +${e} €`); if (n > 160) speak(t.z, 'nina'); } }
 }
 /* ---------- arabanın havası ---------- */
 const nEb = (k, dt) => {
@@ -69,7 +68,7 @@ function aufsteigen() { const k = ballon; want.n = 0; cop.gone = 1; hud(); k.ph 
 /* ---------- mevcut işlevlere bağla ---------- */
 { const o = getIn; getIn = k => { if (k === ballon && active) return pop(UT('Önce görevi bitir', 'Finish the mission first'), UT('Balon seni bekliyor', 'The balloon will wait')); k.o.visible = true; o(k); if (k.stand) me.o.visible = true; if (k.r) { camP = .22; if (!FR().rh) { FR().rh = 1; const t = L3('Ich fahre mit dem E-Scooter.', 'I am riding an e-scooter.', 'Elektrikli scooterla gidiyorum.'); say3(t, ''); } } if (k === ballon) aufsteigen(); }; }
 { const o = getOut; getOut = () => { const k = P.car; if (k) { k.y = k.vy = k.px = 0; k.o.rotation.x = 0; if (k.stand) { me.o.rotation.z = 0; if (me.H && !me.carry) me.H.mesh.geometry = me.H.M.g; } } o(); W.hand = 0; }; }
-{ const o = drive; drive = (k, dt) => { if (k.fly) return fly(k, dt); if (k.auto) return tourFahrt(k, dt); o(k, dt); nEb(k, dt); if (!k.r) driftTick(k, dt); if (k.stand) standOn(k, dt); }; }
+{ const o = drive; drive = (k, dt) => { if (k.fly) return fly(k, dt); if (k.auto) return tourFahrt(k, dt); o(k, dt); nEb(k, dt); if (k.moto !== 2) driftTick(k, dt); if (k.stand) standOn(k, dt); }; }
 { const o = walk; walk = dt => { o(dt); const y = me.seat ? 0 : rampY(me.x, me.z); me.rY = lerp(me.rY || 0, y, Math.min(1, dt * 18)); if (me.rY > .01) me.o.position.y += me.rY; }; }
 { const o = context; context = () => { const k = P.car; if (k && (k.fly || k.auto)) { act = paused() ? null : k.auto ? { l: 'İn', f: () => abort() } : k.ph === 'frei' ? { l: 'İn', f: () => { k.ph = 'heim'; say3(L3('Wir landen jetzt auf dem Markt.', 'We are landing at the market now.', 'Şimdi pazara iniyoruz.'), 'nina'); } } : k.ph === 'heim' || k.ph === 'ab' ? { l: 'Hemen in', f: landen } : null; return; } o(); if (!P.car && act && act.l === 'Bin' && !active && dP(PAD.x, PAD.z) < 3.4) act = { l: 'Uç', f: () => getIn(ballon) }; if (k && k.y > .3) act = null; }; }
 { const o = play; play = (...a) => { if (P.car && P.car.fly) landen(); if (P.car && P.car.r) getOut(); return o(...a); }; const s = side; side = (...a) => { if (P.car && P.car.fly) landen(); return s(...a); }; const b = bring; bring = () => { if (P.car && P.car.fly) landen(); b(); }; const e = enterIn; enterIn = (...a) => { if (P.car && P.car.fly) landen(); return e(...a); }; }
@@ -166,7 +165,7 @@ setInterval(() => {
 }, 90);
 const setRadio = n => { S.set.radio = n; mS = 0; applySet(); save(); pop(SENDER[n][0] === SENDER[0][0] ? UT('Radyo kapalı', 'Radio off') : SENDER[n][0], SENDER[n][1]); }; $('bRadio').onclick = () => { audio(); setRadio(((S.set.radio || 0) + 1) % SENDER.length); };
 /* ---------- düğme ve döngü ---------- */
-const bD = $('bD'); hold(bD, v => W.hand = v); { const o = actTick; actTick = dt => { o(dt); const k = P.car, on = !!k && !k.auto && !k.r, l = k && k.fly ? 'Alçal' : 'Drift'; bD.hidden = !on; if (bD.textContent !== l) bD.textContent = l; $('bB').hidden = !!(k && k.auto); $('bFoto').hidden = false; if (W.in) { goldI.visible = tbB.visible = tbL.visible = tbR.visible = false; return; } goldI.visible = tbB.visible = tbL.visible = tbR.visible = true; goldTick(); taubenTick(dt); ballTick(dt); }; }
+const bD = $('bD'); hold(bD, v => W.hand = v); { const o = actTick; actTick = dt => { o(dt); const k = P.car, on = !!k && !k.auto && k.moto !== 2, l = k && k.fly ? 'Alçal' : 'Drift'; bD.hidden = !on; if (bD.textContent !== l) bD.textContent = l; $('bB').hidden = !!(k && k.auto); $('bFoto').hidden = false; if (W.in) { goldI.visible = tbB.visible = tbL.visible = tbR.visible = false; return; } goldI.visible = tbB.visible = tbL.visible = tbR.visible = true; goldTick(); taubenTick(dt); ballTick(dt); }; }
 /* ---------- menü ---------- */
 TABS_ADD('gezi', 'Gezi'); MENU.gezi = b => {
   const f = FR(), n = BILD.filter(q => f.f[q.k]).length, T3 = (d, e, t) => { const o = L3(d, e, t); return `<b>${esc(o.z)}</b><small>${esc(o.n)}</small>`; }, card = (h, bt, cls = '') => `<div class="card"><div>${h}</div>${active ? '' : `<button data-f="${bt[0]}" class="${cls}">${bt[1]}</button>`}</div>`, go = UT('Başla', 'Start'), way = UT('Yol', 'Way');

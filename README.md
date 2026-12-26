@@ -55,4 +55,4 @@ Dosya değiştirince `version.js` içindeki sayıyı bir artır; telefonlar yeni
 ## Sesler ve dokular
 
 - Yüzey dokuları (`tex/`) ve motor, korna, siren, kapı sesleri bu proje için hesaplanarak üretildi.
-- Şehir, yağmur, kuş, kalabalık, fren, çarpma ve ayak sesleri CC0 kayıtlardır: Kenney, OpenGameArt ve Freesound (npm paketi `game-sound-effects`).
+- Şehir, yağmur, kuş, kalabalık, fren, çarpma ve ayak sesleri CC0 kayıtlardır: Kenney, OpenGameArt ve Freesound (npm paketi `game-sound-effects`). Adım, düşme ve su sesleri (`klang/schritt.bin`) aynı CC0 kayıtlardan katmanlanıp hazırlandı.
