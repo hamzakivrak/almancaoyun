@@ -1,7 +1,7 @@
 /* Gerçekçi yüzeyler: boyalı düz renkler ahşap damarı, fırça izi, sıva ve kir kazanır; zeminler ve su da gerçek doku alır. */
 {
   const low = S.set.q === 'low', bild = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; ok(t); }; i.onerror = no; i.src = 'tex/' + u + '.webp'; }), det = { value: null }, zeit = { value: 0 }; W.stoffZeit = zeit;
-  const PN = `vec3 stN(vec3 P,vec3 N,float h,float k){vec3 a=dFdx(P),b=dFdy(P);vec2 d=vec2(dFdx(h),dFdy(h))*k;vec3 r1=cross(b,N),r2=cross(N,a);float D=dot(a,r1);D*=float(gl_FrontFacing)*2.-1.;vec3 g=sign(D)*(d.x*r1+d.y*r2);return normalize(abs(D)*N-g);}`;
+  const PN = `vec3 stN(vec3 P,vec3 N,float h,float k){vec3 a=dFdx(P),b=dFdy(P);vec2 d=vec2(dFdx(h),dFdy(h))*k;vec3 r1=cross(b,N),r2=cross(N,a);float D=dot(a,r1);D*=float(gl_FrontFacing)*2.-1.;vec3 g=sign(D)*(d.x*r1+d.y*r2);vec3 v=abs(D)*N-g;float l=length(v);return l>1e-12?v/l:N;}`;
   /* art: 0 eşya ve yapı, 1 duvar, 2 parlak eşya */
   const stoff = (m, art) => {
     if (!m || m.userData.stoff) return; m.userData.stoff = 1; m.extensions = { derivatives: true }; m.onBeforeCompile = s => { s.uniforms.stD = det; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 stP,stM;varying vec2 stH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nstP=position;stM=normal;stH=uv;');
