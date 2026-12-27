@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #euro{font-size:24px}#stars{color:var(--gelb);letter-spacing:2px;font-size:20px;min-height:24px}
 #lv{display:flex;align-items:center;gap:7px}#lv b{background:var(--blau);border:2px solid #fff;border-radius:5px;padding:0 7px}
 #lv i{display:block;width:70px;height:8px;border-radius:4px;background:#0007;overflow:hidden}#lv i u{display:block;height:100%;background:var(--gelb)}
-#tr{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;width:108px}#bFoto{order:3}
+#tr{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;width:108px}#bFoto{order:1}#bMenu{order:2}#bView{order:3}#bRadio{order:4}
 .rb{width:50px;height:50px;border-radius:10px;background:var(--blau);border:2px solid #fff;display:grid;place-items:center;color:#fff}
 .rb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rb[hidden]{display:none}.rb.off{background:#5c6570}
@@ -73,7 +73,7 @@ html.hoch #sub{left:0;right:0;bottom:calc(var(--u)*49.5);width:fit-content;max-w
     <button class="rb" id="bFoto" aria-label="Fotoğraf çek"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     <button class="rb" id="bView" hidden aria-label="Araç içi ya da dışı görünüm"><svg viewBox="0 0 24 24"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <button class="rb" id="bRadio" aria-label="Radyo"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 8l11-5M7 16h5"/><circle cx="16" cy="14" r="2.5"/></svg></button>
-    <button class="rb" id="bMenu" aria-label="Telefon menüsü"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg></button>
+    <button class="rb" id="bMenu" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
   <div id="obj" hidden><div><span id="objd"></span><small id="objt"></small></div></div>
   <div id="tapn" hidden aria-live="polite"></div><div id="pop" aria-live="polite"></div><div id="sub"></div>
