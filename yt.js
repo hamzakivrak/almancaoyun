@@ -13,13 +13,15 @@ class YTPlayer {
   raus(m) { try { this.f.contentWindow.postMessage(JSON.stringify(m), '*'); } catch (e) { } }
   tu(func, ...args) { this.raus({ event: 'command', func, args, id: 1, channel: 'widget' }); }
   ein(m) {
-    const i = m.info; if (!this.da && /onReady|initialDelivery|infoDelivery/.test(m.event)) { this.da = 1; clearInterval(this.iv); this.tu('addEventListener', 'onStateChange'); this.tu('addEventListener', 'onError'); this.tu('playVideo'); if (this.o.ready) this.o.ready(this); this.kt = setTimeout(() => { if (this.weg || [1, 2, 3, 0].includes(this.s)) return; this.tu('mute'); this.tu('playVideo'); this.leise = 1; if (this.o.leise) this.o.leise(); }, 2600); }
+    const i = m.info; if (!this.da && /onReady|initialDelivery|infoDelivery/.test(m.event)) { this.da = 1; clearInterval(this.iv); this.tu('addEventListener', 'onStateChange'); this.tu('addEventListener', 'onError'); this.tu('playVideo'); this.pegel(); if (this.o.ready) this.o.ready(this); this.kt = setTimeout(() => { if (this.weg || [1, 2, 3, 0].includes(this.s)) return; this.tu('mute'); this.tu('playVideo'); this.leise = 1; if (this.o.leise) this.o.leise(); }, 2600); }
     if (m.event === 'onError') return this.o.error && this.o.error(typeof i === 'number' ? i : 0); if (m.event === 'onStateChange') return this.st(typeof i === 'number' ? i : i && i.playerState); if (i && typeof i === 'object') { if (typeof i.currentTime === 'number') { this.t = i.currentTime; this.tt = Date.now(); } if (typeof i.playerState === 'number') this.st(i.playerState); if (i.videoData && i.videoData.title && this.o.titel) this.o.titel(i.videoData.title); }
   }
   st(n) { if (typeof n !== 'number' || n === this.s) return; this.s = n; if (this.o.state) this.o.state(n); }
   gesperrt() { if (this.weg || this.gs) return; this.gs = 1; clearInterval(this.iv); if (this.o.zu) this.o.zu(); }
   getCurrentTime() { return this.t + (this.s === 1 && this.tt ? (Date.now() - this.tt) / 1000 : 0); }
-  seekTo(p) { this.t = p; this.tt = Date.now(); this.tu('seekTo', p, true); } playVideo() { this.tu('playVideo'); } pauseVideo() { this.tu('pauseVideo'); } laut() { this.leise = 0; this.tu('unMute'); this.tu('setVolume', 100); }
+  seekTo(p) { this.t = p; this.tt = Date.now(); this.tu('seekTo', p, true); } playVideo() { this.tu('playVideo'); } pauseVideo() { this.tu('pauseVideo'); } laut() { this.leise = 0; this.tu('unMute'); this.pegel(); }
+  /* düzey: Ayarlar > Ses > TV ve sinema */
+  pegel() { this.tu('setVolume', Math.round(Math.min(1, ltStand('tv') * ltStand('all')) * 100)); }
   destroy() { this.weg = 1; clearInterval(this.iv); clearTimeout(this.kt); removeEventListener('message', this.hor); if (this.f) this.f.remove(); this.f = null; if (YTP.neu === this) YTP.neu = null; }
 }
 const ytWarum = () => UT('Bu ekranda YouTube engelli. Oyunu GitHub adresinden açarsan videolar televizyonda oynar. Aşağıdaki düğmeyle videoyu YouTube’da da izleyebilirsin.', 'YouTube is blocked on this screen. Open the game at its GitHub address to play videos on the TV. You can also watch on YouTube with the button below.');

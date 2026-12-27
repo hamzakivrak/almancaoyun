@@ -25,12 +25,12 @@ function pauseAuf() {
     B('roller', UT('Scooter getir', 'Bring a scooter'), fest ? UT('Şu an olmaz', 'Not right now') : '', '', fest) +
     B('heim', UT('Evime git', 'Go home'), W.in === 'heim' ? UT('Zaten evdesin', 'You are at home') : inJob ? UT('Önce işi bitir', 'Finish the mission first') : '', '', W.in === 'heim' || inJob) +
     B('karte', UT('Harita', 'Map')) + B('tel', UT('Telefon', 'Phone'), UT('Görevler, kelimeler', 'Missions, words')) +
-    B('ton', stumm() ? UT('Sesi aç', 'Sound on') : UT('Sesi kapat', 'Mute')) + B('set', UT('Ayarlar', 'Settings')) +
+    B('ton', stumm() ? UT('Sesi aç', 'Sound on') : UT('Sesi kapat', 'Mute')) + B('laut', UT('Ses düzeyi', 'Volume'), UT('Konuşma, araba, müzik', 'Speech, cars, music')) + B('set', UT('Ayarlar', 'Settings')) +
     B('save', UT('Kaydet', 'Save')) + B('frei', UT('Sıkıştım', 'I am stuck'), UT('Beni yola çıkar', 'Put me on the street'), '', W.in && inJob) +
     (inJob ? B('ab', UT('Şu anki işi bırak', 'Stop this mission'), '', 'v') : '') +
     B('aus', UT('Oyundan çık', 'Quit'), UT('Kaydeder, başlangıç ekranına döner', 'Saves and returns to the start screen'), 'v x') + '</div></div>'; };
   malen(); PAU.d.hidden = false; const sag = t => PAU.d.querySelector('p').textContent = t;
-  const A = { weiter: pauseZu, karte: () => { pauseZu(); openMenu('karte'); }, tel: () => { pauseZu(); openMenu(); }, set: () => { pauseZu(); openMenu('set'); },
+  const A = { weiter: pauseZu, karte: () => { pauseZu(); openMenu('karte'); }, tel: () => { pauseZu(); openMenu(); }, set: () => { pauseZu(); openMenu('set'); }, laut: () => { pauseZu(); MENU.setAuf = 'ton'; openMenu('set'); const g = document.querySelector('#menu [data-g="ton"]'); if (g) g.scrollIntoView({ block: 'start' }); },
     auto: () => { pauseZu(); if (autoHolen()) { const m = Math.round(Math.hypot(myCar.x - me.x, myCar.z - me.z)); m > 25 ? pop(UT(`Araban ${m} metre ötede`, `Your car is ${m} metres away`), UT('Daha yakına gelemedi', 'It could not get closer')) : pop(UT('Araban yanında', 'Your car is here'), ''); } else pop(UT('Buraya araba gelemiyor', 'A car cannot get here'), UT('Yola doğru yürüyüp yine dene', 'Walk towards a road and try again')); },
     roller: () => { pauseZu(); if (RIDE.on) aussteigen(); if (me.seat) standUp(); rollerRuf(0); pop(UT('Scooter önünde', 'Your scooter is here'), ''); },
     heim: () => { pauseZu(); heimGehen(); },
