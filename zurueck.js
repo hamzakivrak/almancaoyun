@@ -8,6 +8,7 @@ function zurueck() {
   const c = $('zch'); if (!c.hidden) { if (c.classList.contains('s')) zUnten(); else { const x = c.querySelector('[data-x]'); x ? x.click() : c.hidden = true; } return true; }
   if (zF) { zFilmZu(); return true; }
   if (!$('exam').hidden) { if (Date.now() - ZUR.exT < 2600) { ZUR.exT = 0; ZUR.d.hidden = true; exClose(); } else { ZUR.exT = Date.now(); zurSag(UT('Sınavdan çıkmak için bir daha bas', 'Press again to leave the exam')); } return true; }
+  if (!shQ.hidden) { shQ.hidden = true; return true; }
   if (!sheet.hidden) { const x = SB.querySelector('.shx'); if (x) x.click(); return true; }
   if (!$('menu').hidden) { const z = $('mb').querySelector('[data-z]'); z ? z.click() : closeMenu(); return true; }
   return false;
