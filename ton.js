@@ -26,3 +26,24 @@ function ltUI(box) {
   mal();
 }
 { const o = MENU.set; MENU.set = b => { o(b); const g = b.querySelector('[data-g="ton"]'); if (!g) return; for (const k of ['voice', 'fx', 'music']) { const s = g.querySelector('#o-' + k); if (s) s.closest('.card').remove(); } const d = document.createElement('div'); d.id = 'ltb'; g.querySelector('summary').after(d); ltUI(d); g.querySelector('summary small').textContent = UT('Konuşma, araba, çevre, müzik: tek tek ayarla', 'Speech, cars, surroundings, music: one by one'); }; }
+
+/* ====================================================================== ses bekçisi ======================================================================
+   Bildirim, arama ya da Bluetooth sesi yarıda kesebilir. Tarayıcı her zaman haber vermez: saniyede bir bakılır, durmuşsa uyandırılır, uyanmazsa çıkış baştan kurulur. */
+const TW = { t: -1, n: 0, neu: 0, pau: 8000, lauf: 0, rad: 0 };
+function tonNeu() { /* yeni çıkış: ses kayıtları bellekte durduğundan hemen sürer */
+  if (!AC || !started) return; const alt = AC; TW.neu = Date.now(); TW.n = 0; TW.t = -1; AC = null; engine = null; TON.sum = null; TON.g = {}; audio(); if (!AC) { AC = alt; return; } for (const f of tonNeuL) try { f(); } catch (e) { console.warn(e); } try { alt.close(); } catch (e) { } tonHor();
+}
+/* çıkışı kapatıp aç: ses aygıtı değişince (kulaklık, araba) yeni aygıta bağlanır */
+function tonWende() { if (!AC || TW.lauf || !AC.suspend) return; const c = AC; TW.lauf = 1; Promise.race([c.suspend(), new Promise(r => setTimeout(r, 700))]).catch(() => { }).then(() => c.resume()).catch(() => { }).then(() => { TW.lauf = 0; }); setTimeout(() => TW.lauf = 0, 2500); }
+function tonWeck() { if (!AC || document.hidden) return; if (AC.state !== 'running') AC.resume && AC.resume().catch(() => { }); if (synth && synth.paused) synth.resume(); }
+function tonHor() { if (AC) AC.onstatechange = () => { if (AC && AC.state !== 'running' && !document.hidden && !TW.lauf) setTimeout(tonWeck, 250); }; }
+setInterval(() => { if (!AC || !started || document.hidden || TW.lauf) return; if (!AC.onstatechange) tonHor(); const l = AC.state === 'running' && AC.currentTime !== TW.t; TW.t = AC.currentTime; if (l) { TW.n = 0; TW.pau = 8000; return; } TW.n++; if (AC.state !== 'running') tonWeck(); else if (TW.n === 2) tonWende(); if (TW.n >= 5 && Date.now() - TW.neu > TW.pau) { TW.pau = Math.min(60000, TW.pau * 2); tonNeu(); } }, 1000);
+/* ekrana dokunmak en güçlü izindir: takılıysa o anda düzelt */
+addEventListener('pointerdown', () => { if (!AC || !started || TW.lauf) return; if (AC.state !== 'running' || TW.n > 1) { if (TW.n > 4 && Date.now() - TW.neu > 3000) tonNeu(); else tonWeck(); } }, true);
+{ let weg = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { weg = Date.now(); return; } TW.t = -1; TW.n = 0; tonWeck(); if (weg && Date.now() - weg > 4000) setTimeout(tonWende, 500); }); addEventListener('pageshow', () => tonWeck()); addEventListener('focus', () => tonWeck());
+  try { let g = 0; navigator.mediaDevices.addEventListener('devicechange', () => { clearTimeout(g); g = setTimeout(() => started && !document.hidden && tonWende(), 900); }); } catch (e) { } }
+/* mikrofon Bluetooth'u telefon görüşmesi kipine geçirir: dinleme bitince ses çıkışı geri alınır */
+{ const o = listen; listen = cb => { const p = o(cb); p.then(() => setTimeout(() => started && !document.hidden && tonWende(), 900), () => { }); return p; }; Object.defineProperty(listen, 'err', { get: () => o.err, set: v => { o.err = v; } }); Object.defineProperty(listen, 'conf', { get: () => o.conf, set: v => { o.conf = v; } }); }
+{ const o = MENU.set; MENU.set = b => { o(b); const g = b.querySelector('[data-g="ton"]'); if (!g) return; const d = document.createElement('div'); d.className = 'card'; d.innerHTML = `<div><b>${UT('Ses gelmiyor mu?', 'No sound?')}</b><small>${UT('Ses çıkışını yeniden açar', 'Restarts the sound output')}</small></div><button type="button">${UT('Sesi yenile', 'Restart sound')}</button>`; d.querySelector('button').onclick = () => { try { synth && synth.cancel(); } catch (e) { } speaking = 0; audio(); tonNeu(); setTimeout(() => { good(); speak(ZE ? 'Hello! Can you hear me?' : 'Hallo! Hörst du mich?', 'krause'); }, 350); }; g.querySelector('summary').after(d); }; }
+/* harita görünümü: haritadaki seçimin aynısı */
+{ const o = MENU.set; MENU.set = b => { o(b); const g = b.querySelector('[data-g="bild"]'); if (!g) return; const d = document.createElement('div'); d.className = 'card'; d.innerHTML = `<div><b>${UT('Harita görünümü', 'Map style')}</b><small>${UT('Büyük ve küçük harita', 'Big map and mini map')}</small></div><select>${KAST().map(([v, t]) => `<option value="${v}"${kaArt() === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`; d.querySelector('select').onchange = e => kaSetz(e.target.value); g.append(d); if (typeof segs === 'function') segs(d); }; }
