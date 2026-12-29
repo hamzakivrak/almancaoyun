@@ -2,7 +2,7 @@
 const KA = { x: 0, z: 0, w: 300, i: null, pt: new Map(), hit: [], wahl: null, cv: null };
 /* üç görünüm: uydu, arazi, kroki. Resim dosyasından çizilir; telefon belleği boşaltsa da kendiliğinden yeniden açılır, inmezse yeniden denenir */
 const KAST = () => [['uydu', UT('Uydu', 'Satellite')], ['arazi', UT('Arazi', 'Terrain')], ['kroki', UT('Kroki', 'Street map')]], kaArt = () => ['uydu', 'arazi', 'kroki'].includes(S.set.karte) ? S.set.karte : 'uydu';
-function kaLade(n = 0) { const a = kaArt(); if (KA.art === a && KA.i && KA.i.complete && KA.i.naturalWidth) return; const i = new Image(); KA.lad = i; i.decoding = 'async'; i.onload = () => { if (KA.lad !== i) return; KA.i = W.mapK = i; KA.art = a; mapC.width = mapC.height = 2; /* yedek çizim artık gerekmez */ if (KA.cv) kaMal(); }; i.onerror = () => { if (KA.lad === i && n < 8) setTimeout(() => KA.lad === i && kaLade(n + 1), 1500 * (n + 1)); }; i.src = `karte/${a}.webp`; }
+function kaLade(n = 0) { const a = kaArt(); if (KA.art === a && KA.i && KA.i.complete && KA.i.naturalWidth) return; const i = new Image(); KA.lad = i; i.decoding = 'async'; i.onload = () => { if (KA.lad !== i) return; KA.i = W.mapK = i; KA.art = a; mapC.width = mapC.height = 2; /* yedek çizim artık gerekmez */ if (KA.cv) kaMal(); }; i.onerror = () => { if (KA.lad === i && n < 8) setTimeout(() => KA.lad === i && kaLade(n + 1), 1500 * (n + 1)); }; i.src = `karte/${a}2.webp`; }
 function kaSetz(a) { S.set.karte = a; save(); kaLade(); }
 kaLade(); document.addEventListener('visibilitychange', () => { if (!document.hidden) kaLade(); }); addEventListener('online', () => kaLade());
 /* ---------- görevin yeri: her zaman haritada ---------- */

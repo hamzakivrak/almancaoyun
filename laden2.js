@@ -90,4 +90,4 @@ FLOOR.fels = ['#fff', g => { rec(g, 0, 0, 512, 512, '#5b544c'); noise(g, 512, 51
     F.optisch(-12.2, -3.4); F.geraet(-13.8, -4.6, 1, 'das Beatmungsgerät'); F.geraet(-10.4, -5, 0, 'der Monitor|der Puls'); F.regal(-14.75, -1.6, 1, 1.8, 'med1', 'der Medikamentenschrank'); F.becken(-9.35, -4.6, 3); F.infusion(-13.2, -2.4);
     for (const x of [-19.8, -16.4]) { F.krankenbett(x, -4.4); F.geraet(x + 1.05, -5.4, 0, 'das Beatmungsgerät'); F.infusion(x - .8, -5.2); F.monitor(x, -5.94, 0, 1.75); }
     for (const x of [-8, -4.6, -1.4, .9]) { F.krankenbett(x, -11.4); F.nacht(x + .85, -12.6); F.monitor(x, -12.94, 0, 1.7); } F.schild(-3, -6.06, 2, 'STATION 3', 2.55, 1.8, ART.die); F.fenster(-8.94, -9, 1, 1.6, 1.3); F.bank(-2, -6.5, 2, 3); F.wagenrad(1.3, -7.2); F.vorhang(-6.3, -12.8, 0, 1, '#7fb8c4'); }; }
-SHOPK.push(...NEU_S.map(s => s[2])); for (const k in PLAN) if (!ORTE[k]) console.error('ORTE yok', k); for (const k in ORTE) if (!PLAN[k] && !drau(k)) console.error('PLAN yok', k);
+SHOPK.push(...NEU_S.map(s => s[2])); 

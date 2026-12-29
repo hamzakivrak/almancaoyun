@@ -6,7 +6,9 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 
 ## İçinde ne var
 - 24 bölümlük hikâye: A1, A2 ve B1 için sekizer bölüm
-- Şehirdeki 221 kapının hepsi açılıyor: kafe, otel, ev, okul, belediye, hastane (radyoterapi bölümü dahil), fabrika, süpermarket, eczane ve diğerleri; 26 mekânda 54 karşılıklı konuşma
+- 16 yeni dükkân türü (altı giyim mağazası, dört bar, pizzacı, müzik mağazası…), iki benzin istasyonu ve oto yıkama, katlı ve düz otoparklar, oto tamirhane
+- Hastanede doktor muayenesi ve reçete, okulda tahtada 20 dilbilgisi dersi
+- Şehirdeki 360 kapının hepsi açılıyor: kafe, otel, ev, okul, belediye, hastane (radyoterapi bölümü dahil), fabrika, süpermarket, eczane ve diğerleri; 26 mekânda 54 karşılıklı konuşma
 - Yaklaşık 2.900 kelime, 120 örnek cümle, 144 ek dilbilgisi sorusu, 24 okuma/dinleme parçası
 - Şehirdeki her nesneye dokununca Almanca adı, artikel renginde
 - Taksi, artikel yarışı, kovalamaca, dedektiflik, eşleştirme, mikrofonla tekrar

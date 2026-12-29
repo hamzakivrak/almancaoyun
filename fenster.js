@@ -1,5 +1,5 @@
 /* Saydam camlar: arkada gerçekten odanın içi görünür (derinlikli görüntü), önde gökyüzünü yansıtan cam. */
-const RAUM = Object.keys(PLAN).filter(k => k !== 'kirche' && !['stahlwerk', 'lager', 'bergwerk'].includes(k)), RC5 = 5, RR10 = 10;
+const RAUM = Object.keys(PLAN).filter(k => k !== 'kirche' && !['stahlwerk', 'lager', 'bergwerk'].includes(k)), RC5 = 5, RR10 = 13;
 const raumD = k => { const r = PLAN[k].rooms[0]; return { w: r[1] - r[0], h: r[7] || 3.1, d: r[3] - r[2] }; }, raumC = d => d * .75;
 W.raumBau = tx => {
   const p = [], n = [], a = [], b = [], gp = [], gn = [], quad = (P, N0, A, L) => { for (const i of [0, 1, 2, 0, 2, 3]) { P.push(...L[i]); N0.push(...A); } };
@@ -16,7 +16,7 @@ void main(){vR=aR;vD=aD;vec3 q=position-cameraPosition,t=vec3(normal.z,0.,-norma
   const rm = new THREE.ShaderMaterial({ fog: true, uniforms: Object.assign(fogU(), { t: { value: tx }, k: { value: 1 } }), vertexShader: V, fragmentShader: `uniform sampler2D t;uniform float k;varying vec3 vR,vD,vE;
 #include <common>
 #include <fog_pars_fragment>
-void main(){vec3 d=normalize(vE);d.z=max(d.z,.02);vec3 s=sign(d)+step(abs(d),vec3(1e-5));d=s*max(abs(d),vec3(1e-5));float a=(s.x*vD.x*.5-vR.x)/d.x,b=((s.y>0.?vD.y:0.)-vR.y)/d.y,c=vD.z/d.z;vec3 h=vec3(vR.xy,0.)+d*max(0.,min(a,min(b,c)));float C=vD.z*.75,q=C/(C+h.z);vec2 u=vec2(.5+h.x*q/vD.x,.5+(h.y-vD.y*.5)*q/vD.y);u=clamp(u,.02,.98);float i=floor(vR.z+.5);vec2 cell=vec2(mod(i,5.),floor(i/5.));vec3 col=texture2D(t,vec2((cell.x+u.x)/5.,1.-(cell.y+1.-u.y)/10.)).rgb;col=pow(col,vec3(2.2))*k;gl_FragColor=vec4(col,1.);
+void main(){vec3 d=normalize(vE);d.z=max(d.z,.02);vec3 s=sign(d)+step(abs(d),vec3(1e-5));d=s*max(abs(d),vec3(1e-5));float a=(s.x*vD.x*.5-vR.x)/d.x,b=((s.y>0.?vD.y:0.)-vR.y)/d.y,c=vD.z/d.z;vec3 h=vec3(vR.xy,0.)+d*max(0.,min(a,min(b,c)));float C=vD.z*.75,q=C/(C+h.z);vec2 u=vec2(.5+h.x*q/vD.x,.5+(h.y-vD.y*.5)*q/vD.y);u=clamp(u,.02,.98);float i=floor(vR.z+.5);vec2 cell=vec2(mod(i,5.),floor(i/5.));vec3 col=texture2D(t,vec2((cell.x+u.x)/5.,1.-(cell.y+1.-u.y)/13.)).rgb;col=pow(col,vec3(2.2))*k;gl_FragColor=vec4(col,1.);
 #include <encodings_fragment>
 #include <fog_fragment>
 }` });
@@ -29,4 +29,4 @@ void main(){vec3 d=normalize(w);if(dot(d,n)>0.)discard;float c=-dot(d,n);vec3 r=
 }` }); const G = new THREE.Mesh(gg, gm); G.renderOrder = 5; scene.add(G); W.glasM = G;
 };
 W.glasTick = () => { if (W.raumM) W.raumM.material.uniforms.k.value = lerp(.72, 1.35, W.night); };
-{ const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; W.raumBau(t); }; i.onerror = () => W.raumBau(new THREE.DataTexture(new Uint8Array([200, 170, 120, 255]), 1, 1, THREE.RGBAFormat)); i.src = 'tex/raum.webp'; }
+{ const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; W.raumBau(t); }; i.onerror = () => W.raumBau(new THREE.DataTexture(new Uint8Array([200, 170, 120, 255]), 1, 1, THREE.RGBAFormat)); i.src = 'tex/raum2.webp'; }
