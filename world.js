@@ -288,7 +288,14 @@ const CARS = {
   suv: { n: 'Geländewagen', tr: 'arazi aracı', L: 4.6, H: 1.82, hood: 1.15, back: .1, vmax: 26, ac: 13, price: 1900, belt: 1.02 },
   van: { n: 'Lieferwagen', tr: 'panelvan', L: 5.3, H: 2.25, hood: .55, back: .06, vmax: 21, ac: 9, price: 1100, belt: 1.12 },
   elektro: { n: 'Elektroauto', tr: 'elektrikli araba', L: 4.2, H: 1.52, hood: .8, back: .3, vmax: 30, ac: 19, price: 2600 },
-  sport: { n: 'Sportwagen', tr: 'spor araba', L: 4.4, H: 1.22, hood: 1.35, back: .6, vmax: 37, ac: 20, price: 3500 }
+  sport: { n: 'Sportwagen', tr: 'spor araba', L: 4.4, H: 1.22, hood: 1.35, back: .6, vmax: 37, ac: 20, price: 3500 },
+  /* lüks sınıf: yalnız galeride, basamak basamak (luxus.js) */
+  coupe: { n: 'Luxus-Coupé', tr: 'lüks coupé', art: 'das', L: 4.75, H: 1.35, hood: 1.5, back: .3, vmax: 40, ac: 21, price: 5000, lux: 1 },
+  lsuv: { n: 'Luxus-Geländewagen', tr: 'lüks arazi aracı', L: 5.0, H: 1.82, hood: 1.35, back: .08, vmax: 38, ac: 20, price: 9000, lux: 2 },
+  lux: { n: 'Luxuslimousine', tr: 'makam sınıfı lüks sedan', art: 'die', L: 5.3, H: 1.47, hood: 1.4, back: .85, vmax: 41, ac: 21, price: 15000, lux: 3 },
+  egt: { n: 'Elektro-Gran-Turismo', tr: 'elektrikli lüks gran turismo', L: 4.95, H: 1.36, hood: 1.15, back: .22, vmax: 44, ac: 29, price: 24000, lux: 4 },
+  super: { n: 'Supersportwagen', tr: 'süper spor araba', L: 4.6, H: 1.15, hood: 1.0, back: .3, vmax: 50, ac: 30, price: 40000, lux: 5 },
+  hyper: { n: 'Hypercar', tr: 'hiper spor araba, dünyanın en hızlıları', art: 'das', L: 4.75, H: 1.12, hood: .95, back: .25, vmax: 58, ac: 35, price: 70000, lux: 6 }
 };
 function carGeo(type, col, sp1) {
   const key = type + col + (sp1 || ''); if (carG[key]) return carG[key];
