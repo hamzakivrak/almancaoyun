@@ -59,7 +59,7 @@ function sprung(m, dt) {
   if (m.sw < .01 || !m.sp) return; const W0 = m.sw; H.bones[0].position.y -= m.sc; turn(H, 1, 1, 0, 0, m.sn * W0 * .5); turn(H, 3, 1, 0, 0, m.sn * W0 * .5); turn(H, 5, 1, 0, 0, -m.sn * W0 * .6); const arm = !(m.pu > 0 || m.pT > 0 || m.gibT > 0 || m.eatT > 0); spG.forEach(([g, a, b], i) => { if (g === 'B' && m.carry || (g === 'A' || g === 'B') && !arm) return; const d = m.sp[i]; aim(H, a, b, d[0], d[1], d[2], W0 * (i % 3 === 2 && i < 6 ? .85 : 1)); });
 }
 /* önce dizler bükülür, sonra havalanır; tepede süzülür, inerken biraz hızlanır */
-const G_AUF = 11.6, G_AB = 15.5; function jump() { if (paused() || P.car || me.y > 0 || me.vy || me.jw > 0) return; me.jw = me.v > 2 ? .07 : .13; me.jr = clamp((me.v - 1.5) / 3, 0, 1); me.jl = me.H && (me.H.cy || 0) < .5 ? 1 : -1; }
+const G_AUF = 11.6, G_AB = 15.5; function jump() { if (paused() || P.car || me.y > 0 || me.vy || me.jw > 0) return; me.jw = me.v > 2 ? .035 : .07; me.jr = clamp((me.v - 1.5) / 3, 0, 1); me.jl = me.H && (me.H.cy || 0) < .5 ? 1 : -1; }
 /* ---------- yumruk ---------- */
 const AUA = [['Aua! Was soll das?', 'Ah! Ne yapıyorsun?'], ['Hey! Lass das!', 'Hey! Yapma şunu!'], ['Spinnst du?', 'Deli misin?'], ['Hör sofort auf!', 'Hemen kes şunu!'], ['Das tut weh!', 'Acıyor!']], AUB = [['Ich rufe die Polizei!', 'Polisi arıyorum!'], ['Hilfe! Ein Verrückter!', 'İmdat! Bir deli!'], ['Lassen Sie mich in Ruhe!', 'Beni rahat bırakın!']]; let comboT = 0;
 function punch() {
