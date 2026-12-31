@@ -18,7 +18,7 @@ if (KID) {
   const os = speak; speak = function (t, who, slow) { const my = ++mutN, quiz = stillK; return os(t, who, slow).then(() => { if (my !== mutN || quiz || slow) return; const de = X(t); let n = NT[de] || NT[t]; if (!n) { for (const s of LASTN) if (!n) if (s[0] === t || s[0] === de) n = s[1]; } return n && speakM(n); }); };
   const LASTN = []; const note = (d, t) => { if (d && t) { LASTN.unshift([d, ME ? trE(t) : t]); LASTN.length = Math.min(LASTN.length, 12); } }; const o1 = sub; sub = (d, t, ms) => { note(d, t); o1(d, t, ms); }; const o2 = obj; obj = (d, t) => { note(d, t); o2(d, t); }; const o3 = say; say = (w, d, t) => { note(d, t); return o3(w, d, t); };
   /* oyun kuralları: vurma, polis, para derdi yok */
-  punch = () => { }; { const old = actTick; actTick = dt => { old(dt); if (!hold0) bP.hidden = true; }; } call = async () => { callT = 1e9; }; { const c0 = S.set; if (c0.speak === undefined) c0.speak = 1; }
+  call = async () => { callT = 1e9; }; { const c0 = S.set; if (c0.speak === undefined) c0.speak = 1; }
 }
 let stillK = 0;
 const lob = () => pick(ME ? ['Well done!', 'Super!', 'Great job!', 'Bravo!'] : ['Aferin!', 'Süper!', 'Harika!', 'Bravo!']);
