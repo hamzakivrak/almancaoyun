@@ -23,7 +23,7 @@ const nEb = (k, dt) => {
   if (g && g - k.y > .6) { k.x -= k.vx * dt * 1.6; k.z -= k.vz * dt * 1.6; if (Math.abs(k.v) > 4) { boom(.3, .3); shake = .2; } k.v *= -.25; k.vx *= -.25; k.vz *= -.25; P.x = me.x = k.x; P.z = me.z = k.z; }
   else if (g && k.vy <= (g - k.y) / dt + .5) { const d = (k.vx * Math.sin(k.h) + k.vz * Math.cos(k.h)); k.vy = clamp((g - k.y) / dt, 0, 9); k.y = g; k.air = null; pit = k.vy > .3 ? -Math.sign(d || 1) * .21 : (k.px || 0); }
   else if (k.y > 0 || k.vy > 0) { if (!k.air) { k.air = flat(k.x, k.z); k.vy *= 1.3; } k.vy -= 13.5 * dt; k.y += k.vy * dt; pit = clamp(-k.vy * .03, -.21, .2) * Math.sign(k.v || 1); if (k.y <= 0) { const w = Math.round(Math.hypot(k.x - k.air.x, k.z - k.air.z)), hart = k.vy < -3; k.y = k.vy = 0; k.air = null; if (hart) { boom(.32, .28, 700); shake = .22; } if (w >= 7) { const f = FR(), rec = w > (f.s || 0); if (rec) f.s = w; earn(rec ? 5 : 2); const t = rec ? L3('Neuer Rekord!', 'New record!', 'Yeni rekor!') : L3('Guter Sprung!', 'Good jump!', 'Güzel atlayış!'); pop(t.z, `${w} m, ${t.n}`); speak(t.z, 'nina'); } } }
-  k.px = lerp(k.px || 0, pit, Math.min(1, dt * 12)); k.o.position.y = groundY(k.x, k.z) + k.y; k.o.rotation.x = k.px;
+  k.px = lerp(k.px || 0, pit, Math.min(1, dt * 12)); { const g = groundY(k.x, k.z); k.gs = k.gs === undefined || Math.abs(g - k.gs) > 1.5 ? g : k.gs + (g - k.gs) * (1 - Math.exp(-dt * 16)); } /* bordür ve basamak yumuşak geçilir */ k.o.position.y = k.gs + k.y; k.o.rotation.x = k.px;
 };
 /* ---------- e-scooter ---------- */
 const RC1 = { L: 1.2, H: 1.25, vmax: 13.5, ac: 9, n: 'E-Scooter' }; let rolG = null, rolW = null;
