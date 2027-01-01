@@ -13,6 +13,7 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 - Akıcı sürüş (fahrwerk.js): arabaya sabit bağlı, gidiş yönüne bakan kamera; dengeli drift ve yol tutuşu; vitrin, yolcu ve araba modelleri önceden ya da azar azar hazırlanır; düğme kıyısındaki dokunuş düğmeye sayılır
 - Sürpriz hareketler (ulk.js): yumruk yerine insanlarla dans, havaya atıp tutma, bacak arası, baş üstü, birdirbir, sırtta taşıma, gıdıklama; tek başına takla, çember, salto, amuda kalkma, breakdance. Yumruk yalnız kum torbasına
 - Polis (sek.js): 3 yıldızda özel tim helikopterle yakalar, karakolda gece, sabah çıkış; her an atlanabilir, konuşmadan çıkış polis sürecini bitirir
+- Ekranı döndür (dreh.js): telefonun döndürmesi kapalıyken de tek düğmeyle yatay/dikey, basılı tutunca telefona bırakır
 - Okulda ayrıntılı dersler: Almancada 31 konu ve 1097 soru, İngilizcede 16 konu ve 437 soru; adım adım anlatım, seviye testi (`lektion.js`, `schule.js`). Haritada ve Mekânlar menüsünde Almanca/Türkçe arama, üç günlük altyazı geçmişi (`suche.js`)
 - Görünen her şey kullanılır: bütün banklara, taburelere oturma, yeniden sipariş, binaların içinde forklift, tekerlekli sandalye, vagon ve alışveriş arabası; inşa edilen salıncak, kaydırak, TV, duş ve eşyalar çalışır (`nutz.js`)
 - 16 yeni dükkân türü (altı giyim mağazası, dört bar, pizzacı, müzik mağazası…), iki benzin istasyonu ve oto yıkama, katlı ve düz otoparklar, oto tamirhane
