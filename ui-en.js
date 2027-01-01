@@ -1,5 +1,24 @@
 /* Arayüz: Türkçe = İngilizce. ~ ile başlayanlarda § değişken yerdir. */
-const TR_UI = `Devam = Continue
+const TR_UI = `Dur! Polis! Kimliğiniz lütfen! = Stop! Police! Your ID, please!
+Neden bu kadar hızlı sürüyorsunuz? = Why are you driving so fast?
+Bu sizin arabanız mı? = Is this your car?
+Işık kırmızıydı! = The light was red!
+Alkol aldınız mı? = Have you drunk any alcohol?
+Çok hızlı sürdünüz! = You were driving too fast!
+Neden durmadınız? = Why didn’t you stop?
+Nereye gidiyorsunuz? = Where are you going?
+Ne kadar hızlı gittiğinizi biliyor musunuz? = Do you know how fast you were going?
+Aracınız kontrol edilmeli. = Your car has to be checked.
+Ceza yiyorsunuz. = You are getting a fine.
+Buna diyeceğiniz bir şey var mı? = Do you have anything to say?
+Geç kalmak: zu spät sein = To be late: zu spät sein
+Kalıp: Das tut mir leid. = Set phrase: Das tut mir leid.
+weil → fiil sonda = weil → verb at the end
+Dolaylı soruda fiil sonda = Indirect question: verb at the end
+könnten + Dativ + yalın fiil = könnten + dative + infinitive
+Gerçek dışı geçmiş: hätte / wäre + Partizip = Unreal past: hätte / wäre + participle
+obwohl → fiil sonda = obwohl → verb at the end
+Devam = Continue
 Çık ✕ = Exit ✕
 Çık ve oyuna dön = Leave and return to the game
 Başla = Start

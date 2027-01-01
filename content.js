@@ -656,6 +656,21 @@ const POLICE = {
     ['Sie bekommen eine Strafe.', 'Ceza yiyorsunuz.', 'Wenn ich das Schild gesehen hätte, wäre ich langsamer gefahren.', 'Wenn ich das Schild gesehen hatte, war ich langsamer gefahren.', 'Wenn ich hätte das Schild gesehen, ich wäre langsamer gefahren.', 'Gerçek dışı geçmiş: hätte / wäre + Partizip'],
     ['Haben Sie etwas dazu zu sagen?', 'Buna diyeceğiniz bir şey var mı?', 'Obwohl ich es eilig hatte, war das ein Fehler.', 'Trotzdem ich es eilig hatte, war das ein Fehler.', 'Obwohl ich hatte es eilig, war das ein Fehler.', 'obwohl → fiil sonda']]
 };
+/* İngilizce öğrenenler için polis soruları */
+if (ZE) Object.assign(POLICE, {
+  A1: [['Stop! Police! Your ID, please!', 'Dur! Polis! Kimliğiniz lütfen!', 'Here is my ID card.', 'Here are my ID card.', 'Here is me ID card.', 'Tekil: here is. Benim: my.'],
+    ['Why are you driving so fast?', 'Neden bu kadar hızlı sürüyorsunuz?', 'Sorry, I am late.', 'Sorry, I have late.', 'Sorry, I is late.', 'Geç kalmak: to be late, yani I am late.'],
+    ['Is this your car?', 'Bu sizin arabanız mı?', 'No, it is my boss’s car.', 'No, it is my boss car.', 'No, it are my boss’s car.', 'Sahiplik: my boss’s car.'],
+    ['The light was red!', 'Işık kırmızıydı!', 'I am very sorry.', 'I have very sorry.', 'I am very sorrow.', 'Kalıp: I am sorry.']],
+  A2: [['Have you drunk any alcohol?', 'Alkol aldınız mı?', 'No, I have only drunk water.', 'No, I have only drank water.', 'No, I am only drunk water.', 'drink, drank, drunk: have ile üçüncü hâl gelir.'],
+    ['You were driving too fast!', 'Çok hızlı sürdünüz!', 'I am sorry, I didn’t see the sign.', 'I am sorry, I didn’t saw the sign.', 'I am sorry, I don’t saw the sign.', 'didn’t + yalın fiil: didn’t see.'],
+    ['Why didn’t you stop?', 'Neden durmadınız?', 'Because I didn’t hear you.', 'Because I didn’t heard you.', 'Because I not heard you.', 'didn’t + yalın fiil: didn’t hear.'],
+    ['Where are you going?', 'Nereye gidiyorsunuz?', 'I am going to the garage.', 'I am going at the garage.', 'I going to the garage.', 'go to; am going: şimdiki zamanda am gerekir.']],
+  B1: [['Do you know how fast you were going?', 'Ne kadar hızlı gittiğinizi biliyor musunuz?', 'No, I don’t know how fast I was going.', 'No, I don’t know how fast was I going.', 'No, I don’t know how fast did I go.', 'Dolaylı soruda düz cümle sırası: how fast I was going.'],
+    ['Your car has to be checked.', 'Aracınız kontrol edilmeli.', 'Could you tell me why, please?', 'Could you say me why, please?', 'Could you to tell me why, please?', 'tell me denir, say me denmez; could + yalın fiil.'],
+    ['You are getting a fine.', 'Ceza yiyorsunuz.', 'If I had seen the sign, I would have driven more slowly.', 'If I would have seen the sign, I had driven more slowly.', 'If I saw the sign, I would have drive more slowly.', 'Gerçek dışı geçmiş: If I had seen …, I would have driven …'],
+    ['Do you have anything to say?', 'Buna diyeceğiniz bir şey var mı?', 'Although I was in a hurry, it was a mistake.', 'Despite I was in a hurry, it was a mistake.', 'Although I was in a hurry, but it was a mistake.', 'although + cümle; ayrıca but gelmez. despite + isim.']]
+});
 const SHOUTS = [['Pass doch auf!', 'Dikkat etsene!'], ['Spinnst du?', 'Deli misin?'], ['Vorsicht!', 'Dikkat!'], ['Hilfe!', 'İmdat!'], ['Langsamer, bitte!', 'Yavaş lütfen!'], ['Das gibt’s doch nicht!', 'Olacak iş değil!'], ['Augen auf im Verkehr!', 'Trafikte gözünü aç!'], ['Mensch, so ein Verrückter!', 'Tam bir çılgın!']];
 const TAXI_SAY = {
   A1: { l: ['Links, bitte!', 'Jetzt links!'], r: ['Rechts, bitte!', 'Jetzt rechts!'], s: ['Geradeaus!', 'Immer geradeaus!'], u: ['Bitte wenden!'], x: ['Nein, das ist falsch!'], z: ['Halt! Hier ist es!'] },
