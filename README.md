@@ -17,6 +17,7 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 - İngilizce yolu (eng1–3.js, englisch.js): A1'den C2'ye 34 bölüm, 59 okul dersi, seviye testi, 175 soruluk laboratuvar; çocuklar için 18 bölüm
 - IELTS merkezi (ielts1–2.js): iki özgün deneme, yazma, konuşma, taktikler ve tahminî bant; resmî sorular değildir, IELTS ile bağı yoktur
 - Okulda ayrıntılı dersler: Almancada 31 konu ve 1097 soru, İngilizcede 16 konu ve 437 soru; adım adım anlatım, seviye testi (`lektion.js`, `schule.js`). Haritada ve Mekânlar menüsünde Almanca/Türkçe arama, üç günlük altyazı geçmişi (`suche.js`)
+- Futbol: kapalı tribünlü stadyum (hareketli seyirci, ışıklı panolar, gece projektörleri), 5'e 5 ya da 7'ye 7, 8 uydurma kulüp, kadro tanıtımı, gol yazısı, oyuncu notları, Neustadt Kupası ve seri penaltılar; sokak sahası da duruyor (`fussball.js`, `stadion.js`, `liga.js`)
 - Görünen her şey kullanılır: bütün banklara, taburelere oturma, yeniden sipariş, binaların içinde forklift, tekerlekli sandalye, vagon ve alışveriş arabası; inşa edilen salıncak, kaydırak, TV, duş ve eşyalar çalışır (`nutz.js`)
 - 16 yeni dükkân türü (altı giyim mağazası, dört bar, pizzacı, müzik mağazası…), iki benzin istasyonu ve oto yıkama, katlı ve düz otoparklar, oto tamirhane
 - Hastanede doktor muayenesi ve reçete, okulda tahtada 20 dilbilgisi dersi
