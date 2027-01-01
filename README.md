@@ -14,6 +14,8 @@ A1'den B1'e taşıyan, açık dünya 3D Almanca oyunu. Kurulum gerektirmez, tara
 - Sürpriz hareketler (ulk.js): yumruk yerine insanlarla dans, havaya atıp tutma, bacak arası, baş üstü, birdirbir, sırtta taşıma, gıdıklama; tek başına takla, çember, salto, amuda kalkma, breakdance. Yumruk yalnız kum torbasına
 - Polis (sek.js): 3 yıldızda özel tim helikopterle yakalar, karakolda gece, sabah çıkış; her an atlanabilir, konuşmadan çıkış polis sürecini bitirir
 - Ekranı döndür (dreh.js): telefonun döndürmesi kapalıyken de tek düğmeyle yatay/dikey, basılı tutunca telefona bırakır
+- İngilizce yolu (eng1–3.js, englisch.js): A1'den C2'ye 34 bölüm, 59 okul dersi, seviye testi, 175 soruluk laboratuvar; çocuklar için 18 bölüm
+- IELTS merkezi (ielts1–2.js): iki özgün deneme, yazma, konuşma, taktikler ve tahminî bant; resmî sorular değildir, IELTS ile bağı yoktur
 - Okulda ayrıntılı dersler: Almancada 31 konu ve 1097 soru, İngilizcede 16 konu ve 437 soru; adım adım anlatım, seviye testi (`lektion.js`, `schule.js`). Haritada ve Mekânlar menüsünde Almanca/Türkçe arama, üç günlük altyazı geçmişi (`suche.js`)
 - Görünen her şey kullanılır: bütün banklara, taburelere oturma, yeniden sipariş, binaların içinde forklift, tekerlekli sandalye, vagon ve alışveriş arabası; inşa edilen salıncak, kaydırak, TV, duş ve eşyalar çalışır (`nutz.js`)
 - 16 yeni dükkân türü (altı giyim mağazası, dört bar, pizzacı, müzik mağazası…), iki benzin istasyonu ve oto yıkama, katlı ve düz otoparklar, oto tamirhane

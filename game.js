@@ -4,7 +4,7 @@ const art = d => { const m = /^(der|die|das) /.exec(d); return m ? m[1] : ''; },
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- İçerik ---------- */
-const MIS = [], ITEM = {}; const LV = ['A1', 'A2', 'B1'];
+const MIS = [], ITEM = {}; const LV = ZE && !KID ? ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] : ['A1', 'A2', 'B1'];
 const addItem = (de, tr, kind, lvl, m, x) => { const k = (kind === 'q' ? 'q|' : '') + de; if (!ITEM[k]) ITEM[k] = Object.assign({ k, de, tr, kind, lvl, m }, x); return ITEM[k]; };
 const words = (s, lvl, m) => s.split(';').map(x => x.trim()).filter(Boolean).map(x => { const i = x.indexOf('='); return addItem(x.slice(0, i).trim(), x.slice(i + 1).trim(), 'w', lvl, m); });
 function parseCourse() {
@@ -54,8 +54,8 @@ const box = i => (S.srs[i.k] || [0, 0])[0], seen = i => !!S.srs[i.k];
 const meet = i => { if (!S.srs[i.k]) { S.srs[i.k] = [0, Date.now()]; } };
 function grade(i, ok) { const s = S.srs[i.k] || [0, 0]; ok ? S.right++ : S.wrong++; const early = s[1] > Date.now(); if (ok) { if (!early || s[0] < 1) s[0] = Math.min(7, s[0] + 1); } else s[0] = Math.min(1, s[0]); s[1] = Date.now() + GAP[s[0]]; S.srs[i.k] = s; const t = today(); if (!S.days.includes(t)) S.days.push(t); hud(); }
 const due = () => ALL.filter(i => S.srs[i.k] && S.srs[i.k][1] <= Date.now()).sort((a, b) => S.srs[a.k][1] - S.srs[b.k][1]);
-const curLv = () => (MIS[Math.min(S.m, MIS.length - 1)]).lv;
-function practice(n) { const d = due(), r = d.slice(0, Math.ceil(n * .75)), l = LV.indexOf(curLv()), fresh = shuffle(ALL.filter(i => !seen(i) && LV.indexOf(i.lvl) <= l && i.m < S.m)); while (r.length < n && fresh.length) r.push(fresh.pop()); for (const x of d.slice(r.length)) if (r.length < n && !r.includes(x)) r.push(x); if (r.length < n) for (const x of shuffle(ALL.filter(seen))) if (r.length < n && !r.includes(x)) r.push(x); return shuffle(r); }
+const echtLv = () => (MIS[Math.min(S.m, MIS.length - 1)]).lv, curLv = () => { const l = echtLv(); return l > 'B1' ? 'B1' : l; }; /* curLv: şehirdeki konuşma tabloları en çok B1 */
+function practice(n) { const d = due(), r = d.slice(0, Math.ceil(n * .75)), l = LV.indexOf(echtLv()), fresh = shuffle(ALL.filter(i => !seen(i) && LV.indexOf(i.lvl) <= l && i.m < S.m && i.m >= (S.estM || 0))); while (r.length < n && fresh.length) r.push(fresh.pop()); for (const x of d.slice(r.length)) if (r.length < n && !r.includes(x)) r.push(x); if (r.length < n) for (const x of shuffle(ALL.filter(seen))) if (r.length < n && !r.includes(x)) r.push(x); return shuffle(r); }
 const mastery = l => { const a = ALL.filter(i => i.lvl === l && i.kind !== 'q'); return a.filter(i => box(i) >= 3).length / a.length; };
 const lvPct = l => { const q = MIS.filter(m => m.lv === l); return q.filter(m => m.i < S.m).length / q.length * .5 + mastery(l) * .5; };
 
@@ -178,7 +178,7 @@ async function session(items, title, pay = 4) {
 }
 
 /* ---------- Arayüz ---------- */
-function hud() { const l = curLv(); $('euro').textContent = Math.round(S.eur) + ' €'; $('lv').firstElementChild.textContent = l; $('lv').querySelector('u').style.width = lvPct(l) * 100 + '%'; $('stars').textContent = '★'.repeat(want.n); }
+function hud() { const l = echtLv(); $('euro').textContent = Math.round(S.eur) + ' €'; $('lv').firstElementChild.textContent = l; $('lv').querySelector('u').style.width = lvPct(l) * 100 + '%'; $('stars').textContent = '★'.repeat(want.n); }
 const earn = e => { S.eur = Math.max(0, S.eur + e); if (e > 0) cash(); hud(); };
 let popT; function pop(a, b, html) { const p = $('pop'); p.innerHTML = (html ? a : esc(a)) + (b ? `<small>${esc(b)}</small>` : ''); p.classList.add('on'); clearTimeout(popT); popT = setTimeout(() => p.classList.remove('on'), 2300); }
 let subT; function sub(de, tr, ms) { $('sub').innerHTML = esc(nm(de)) + (tr ? `<small>${esc(nm(tr))}</small>` : ''); clearTimeout(subT); subT = setTimeout(() => $('sub').innerHTML = '', ms || 3500 + de.length * 60); }
